@@ -195,9 +195,9 @@ function renderLift(exercise, ctx, tag, showRest) {
     const rows = Array.from({ length: sets }, (_, index) => `
         <div class="set-row">
             <span>Set ${index + 1}</span>
-            <input data-set="${index}" data-field="weight" inputmode="decimal" min="0" step="0.5" aria-label="${esc(exercise.name)} set ${index + 1} weight">
+            <input type="text" data-set="${index}" data-field="weight" inputmode="decimal" min="0" step="0.5" aria-label="${esc(exercise.name)} set ${index + 1} weight">
             <span>${esc(weightLabel())}</span>
-            <input data-set="${index}" data-field="reps" inputmode="numeric" min="0" step="1" aria-label="${esc(exercise.name)} set ${index + 1} reps">
+            <input type="text" data-set="${index}" data-field="reps" inputmode="numeric" min="0" step="1" aria-label="${esc(exercise.name)} set ${index + 1} reps">
             <span>reps</span>
         </div>
     `).join("");
@@ -279,8 +279,8 @@ function renderOverview(data, today) {
     const rows = (data.weeklySchedule || []).map((item) => `
         <tr${item.day === today ? " class=\"today-row\"" : ""}>
             <th>${esc(item.day)}${item.day === today ? " · today" : ""}</th>
-            <td>${esc(item.morning)}</td>
-            <td>${esc(item.evening)}</td>
+            <td data-label="Morning">${esc(item.morning)}</td>
+            <td data-label="Evening">${esc(item.evening)}</td>
         </tr>
     `).join("");
     return `
@@ -288,7 +288,7 @@ function renderOverview(data, today) {
             <h2>Weekly overview</h2>
             <p>${esc(data.evening?.rules || "")}</p>
             <div class="table-wrap">
-                <table>
+                <table class="stack">
                     <thead><tr><th>Day</th><th>Morning</th><th>Evening</th></tr></thead>
                     <tbody>${rows}</tbody>
                 </table>

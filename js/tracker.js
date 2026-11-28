@@ -108,10 +108,10 @@ function renderWorkout(profile) {
                         <p><strong>Load:</strong> ${esc(formatLoad(ex.load))}</p>
                         <p><strong>Prescription:</strong> ${esc(ex.sets)} sets × ${esc(ex.reps)} reps</p>
                         <label class="field"><span>Weight used (${esc(weightLabel())})</span>
-                            <input data-field="weight" inputmode="decimal" min="0" step="0.5" value="${esc(displayEntered(entry))}">
+                            <input type="text" data-field="weight" inputmode="decimal" min="0" step="0.5" value="${esc(displayEntered(entry))}">
                         </label>
                         <label class="field"><span>Reps completed</span>
-                            <input data-field="reps" inputmode="numeric" min="0" step="1" value="${esc(entry.reps || "")}">
+                            <input type="text" data-field="reps" inputmode="numeric" min="0" step="1" value="${esc(entry.reps || "")}">
                         </label>
                         <label class="field"><span>Difficulty</span>
                             <select data-field="difficulty">
