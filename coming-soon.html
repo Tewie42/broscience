@@ -19,6 +19,17 @@
     </main>
     <script type="module" src="js/nav.js"></script>
     <script>
+        const redirects = {
+            chatroom: "chat.html",
+            memes: "memes.html",
+            profile: "profile.html",
+            login: "login.html",
+            signup: "signup.html"
+        };
+        const asked = new URLSearchParams(location.search).get("page");
+        if (redirects[asked]) {
+            location.replace(redirects[asked]);
+        }
         const pages = {
             chatroom: ["Chatroom", "The chatroom needs a backend, and that has not been chosen yet."],
             memes: ["Memes", "The meme page needs a backend, and that has not been chosen yet."],
