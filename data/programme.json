@@ -1,0 +1,572 @@
+{
+  "programme": "Tiaan's 5-day gym programme",
+  "source": "https://cursor.com/canvas/store-89a22ee3-bc15-461e-9f29-4403498f6833/312af00c-a3df-49cc-a522-4fc3a11884f5",
+  "athlete": {
+    "heightCm": 176,
+    "bodyMassKg": 95,
+    "benchPress": "100 kg x 5",
+    "ezBarCurl": "50 kg x 5",
+    "pullUps": "5 bodyweight",
+    "level": "intermediate",
+    "gym": "commercial"
+  },
+  "blockWeeks": 8,
+  "morningSessionMaxMin": 45,
+  "intensityRules": "Main lifts RPE 7-8 (2-3 RIR). Accessories RPE 8-9 (1-2 RIR). Prehab easy, never to failure. Start loads are conservative estimates, not day-one targets; take weight off if heavier than target RPE. Hold written rests.",
+  "shoulderWarning": "If the shoulder hurts (sharp pain, painful clicking, or pain that lingers after training), stop that movement and see a physio. A dull burn in the working muscle is normal. Every press has a swap if it feels off, including the bench.",
+  "warmUp": {
+    "durationMin": 5,
+    "rounds": 2,
+    "when": "Before every morning session, then 1-2 light ramp-up sets on the first lift",
+    "exercises": [
+      {
+        "name": "Band pull-aparts",
+        "sets": 1,
+        "reps": "15",
+        "notes": "Light, squeeze shoulder blades"
+      },
+      {
+        "name": "Face pulls",
+        "sets": 1,
+        "reps": "15",
+        "notes": "Light cable or band, pull to face, elbows high"
+      },
+      {
+        "name": "External rotations",
+        "sets": 1,
+        "reps": "12 each side",
+        "notes": "Elbow tucked at ribs, light cable or band"
+      }
+    ]
+  },
+  "weeklySchedule": [
+    {
+      "day": "Mon",
+      "morning": "Upper (~45 min)",
+      "evening": "Zone 2 20-25 min + abs"
+    },
+    {
+      "day": "Tue",
+      "morning": "Lower - squat (~45 min)",
+      "evening": "Zone 2 20-25 min + abs"
+    },
+    {
+      "day": "Wed",
+      "morning": "Rest",
+      "evening": "Harder cardio ~20-25 min + abs"
+    },
+    {
+      "day": "Thu",
+      "morning": "Push (~45 min)",
+      "evening": "Zone 2 20-25 min + abs"
+    },
+    {
+      "day": "Fri",
+      "morning": "Pull (~45 min)",
+      "evening": "Zone 2 20-30 min + abs"
+    },
+    {
+      "day": "Sat",
+      "morning": "Rest",
+      "evening": "Zone 2 30-40 min + lighter abs"
+    },
+    {
+      "day": "Sun",
+      "morning": "Legs - hinge (~45 min)",
+      "evening": "Easy 15-20 min + abs"
+    }
+  ],
+  "strengthDays": [
+    {
+      "day": "Mon",
+      "name": "Upper",
+      "durationMin": 45,
+      "warmUp": "Shoulder warm-up (5 min): two quick rounds of band pull-aparts 1x15, face pulls 1x15, external rotations 1x12 each side; then 1-2 ramp-up sets on first lift. (ramp on row)",
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Chest-supported or seated cable row",
+          "sets": 3,
+          "reps": "6-8",
+          "rest": "2 min",
+          "rpe": "7-8",
+          "startLoad": "55-65 kg (estimate)",
+          "notes": "Neutral grip, pull to ribs",
+          "swaps": [],
+          "superset": null
+        },
+        {
+          "order": 2,
+          "name": "Barbell bench press",
+          "sets": 3,
+          "reps": "6-8",
+          "rest": "2 min",
+          "rpe": "7-8",
+          "startLoad": "~80 kg (estimate), not the 100x5 load",
+          "notes": "Moderate grip, hands just outside shoulders, lower under control, light touch, no bounce",
+          "swaps": [
+            "Dumbbell bench ~26-30 kg each (estimate)",
+            "Floor press"
+          ],
+          "superset": null
+        },
+        {
+          "order": 3,
+          "name": "Neutral-grip lat pulldown",
+          "sets": 3,
+          "reps": "8-10",
+          "rest": "90 s-2 min after the pair",
+          "rpe": "7-8",
+          "startLoad": "55-65 kg (estimate)",
+          "notes": "Never behind the neck",
+          "swaps": [],
+          "superset": "A"
+        },
+        {
+          "order": 4,
+          "name": "Landmine press",
+          "sets": 3,
+          "reps": "8-10",
+          "rest": "90 s-2 min after the pair",
+          "rpe": "7",
+          "startLoad": "20-25 kg added plates (estimate)",
+          "notes": "",
+          "swaps": [
+            "Seated neutral-grip dumbbell press ~18-22 kg each (estimate)",
+            "Skip press and add a set of lateral raises"
+          ],
+          "superset": "A"
+        },
+        {
+          "order": 5,
+          "name": "Face pulls",
+          "sets": 2,
+          "reps": "10-15",
+          "rest": "60 s after the pair",
+          "rpe": "easy",
+          "startLoad": "light",
+          "notes": "Never to failure",
+          "swaps": [],
+          "superset": "B"
+        },
+        {
+          "order": 6,
+          "name": "Hammer curl",
+          "sets": 2,
+          "reps": "10-15",
+          "rest": "60 s after the pair",
+          "rpe": "8",
+          "startLoad": "16-20 kg each (estimate)",
+          "notes": "",
+          "swaps": [],
+          "superset": "B"
+        }
+      ]
+    },
+    {
+      "day": "Tue",
+      "name": "Lower (squat)",
+      "durationMin": 45,
+      "warmUp": "Shoulder warm-up (5 min): two quick rounds of band pull-aparts 1x15, face pulls 1x15, external rotations 1x12 each side; then 1-2 ramp-up sets on first lift. (ramp on squat)",
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Back squat",
+          "sets": 3,
+          "reps": "5-8",
+          "rest": "2.5 min",
+          "rpe": "7-8",
+          "startLoad": "70-80 kg (rough estimate; untested)",
+          "notes": "",
+          "swaps": [
+            "Hack squat",
+            "Safety-bar squat",
+            "Goblet squat"
+          ],
+          "superset": null
+        },
+        {
+          "order": 2,
+          "name": "Romanian deadlift",
+          "sets": 3,
+          "reps": "6-8",
+          "rest": "2 min",
+          "rpe": "7-8",
+          "startLoad": "70-80 kg (rough estimate)",
+          "notes": "Soft knees, push hips back",
+          "swaps": [],
+          "superset": null
+        },
+        {
+          "order": 3,
+          "name": "Walking lunge or leg press",
+          "sets": 3,
+          "reps": "8-12",
+          "rest": "90 s after the pair",
+          "rpe": "8",
+          "startLoad": "Lunge 16-20 kg dumbbells each, or conservative leg-press load (rough estimate)",
+          "notes": "",
+          "swaps": [],
+          "superset": "A"
+        },
+        {
+          "order": 4,
+          "name": "Leg curl",
+          "sets": 3,
+          "reps": "10-12",
+          "rest": "90 s after the pair",
+          "rpe": "8",
+          "startLoad": "Choose for RPE",
+          "notes": "",
+          "swaps": [],
+          "superset": "A"
+        },
+        {
+          "order": 5,
+          "name": "Standing calf raise",
+          "sets": 2,
+          "reps": "8-12",
+          "rest": "60 s",
+          "rpe": "8",
+          "startLoad": "Choose for RPE",
+          "notes": "Optional: skip if clock is tight",
+          "swaps": [],
+          "superset": null
+        }
+      ]
+    },
+    {
+      "day": "Thu",
+      "name": "Push",
+      "durationMin": 45,
+      "warmUp": "Shoulder warm-up (5 min): two quick rounds of band pull-aparts 1x15, face pulls 1x15, external rotations 1x12 each side; then 1-2 ramp-up sets on first lift. (ramp on incline press)",
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Incline dumbbell press",
+          "sets": 3,
+          "reps": "6-8",
+          "rest": "2 min",
+          "rpe": "7-8",
+          "startLoad": "22.5-26 kg each (estimate)",
+          "notes": "~30 degree bench, not steep",
+          "swaps": [
+            "Incline machine press"
+          ],
+          "superset": null
+        },
+        {
+          "order": 2,
+          "name": "Machine chest press",
+          "sets": 3,
+          "reps": "8-10",
+          "rest": "2 min",
+          "rpe": "7-8",
+          "startLoad": "Load with 2-3 RIR, often a little under flat dumbbell total (estimate)",
+          "notes": "Avoid deep dips",
+          "swaps": [
+            "Floor press",
+            "Flat dumbbell press"
+          ],
+          "superset": null
+        },
+        {
+          "order": 3,
+          "name": "Lateral raise",
+          "sets": 3,
+          "reps": "10-15",
+          "rest": "60-90 s after the pair",
+          "rpe": "8",
+          "startLoad": "6-10 kg (estimate)",
+          "notes": "Stop short of a shrug",
+          "swaps": [],
+          "superset": "A"
+        },
+        {
+          "order": 4,
+          "name": "Triceps pushdown",
+          "sets": 3,
+          "reps": "10-15",
+          "rest": "60-90 s after the pair",
+          "rpe": "8-9",
+          "startLoad": "Choose for RPE",
+          "notes": "Prefer over overhead extensions",
+          "swaps": [],
+          "superset": "A"
+        },
+        {
+          "order": 5,
+          "name": "Cable external rotation",
+          "sets": 2,
+          "reps": "12-15",
+          "rest": "45-60 s",
+          "rpe": "easy",
+          "startLoad": "light",
+          "notes": "Elbow tucked",
+          "swaps": [],
+          "superset": null
+        }
+      ]
+    },
+    {
+      "day": "Fri",
+      "name": "Pull",
+      "durationMin": 45,
+      "warmUp": "Shoulder warm-up (5 min): two quick rounds of band pull-aparts 1x15, face pulls 1x15, external rotations 1x12 each side; then 1-2 ramp-up sets on first lift. (easy pull-up or pulldown ramp sets)",
+      "notes": "With 5 bodyweight pull-ups, start with submaximal pull-up sets, then add pulldown or assisted work for volume.",
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Pull-ups",
+          "sets": 4,
+          "reps": "2-3",
+          "rest": "2 min",
+          "rpe": "at least 2 RIR",
+          "startLoad": "bodyweight",
+          "notes": "Neutral or shoulder-width grip, no kip, never behind the neck",
+          "swaps": [
+            "Light band or foot assist"
+          ],
+          "superset": null
+        },
+        {
+          "order": 2,
+          "name": "Lat pulldown or assisted pull-up",
+          "sets": 3,
+          "reps": "8-10",
+          "rest": "90 s-2 min",
+          "rpe": "7-8",
+          "startLoad": "Pulldown 55-65 kg (estimate)",
+          "notes": "",
+          "swaps": [],
+          "superset": null
+        },
+        {
+          "order": 3,
+          "name": "Chest-supported or barbell row",
+          "sets": 3,
+          "reps": "6-8",
+          "rest": "2 min",
+          "rpe": "7-8",
+          "startLoad": "60-70 kg (estimate)",
+          "notes": "",
+          "swaps": [],
+          "superset": null
+        },
+        {
+          "order": 4,
+          "name": "Face pulls",
+          "sets": 3,
+          "reps": "12-15",
+          "rest": "60-90 s after the pair",
+          "rpe": "easy",
+          "startLoad": "light",
+          "notes": "Never to failure",
+          "swaps": [],
+          "superset": "A"
+        },
+        {
+          "order": 5,
+          "name": "EZ-bar curl",
+          "sets": 3,
+          "reps": "8-12",
+          "rest": "60-90 s after the pair",
+          "rpe": "8-9",
+          "startLoad": "32.5-37.5 kg (estimate), not the 50x5 load",
+          "notes": "",
+          "swaps": [
+            "Incline dumbbell curl ~12-16 kg each"
+          ],
+          "superset": "A"
+        }
+      ],
+      "pullUpProgression": [
+        "Stay submaximal: keep 4 x 2-3 until every set leaves at least 2 RIR. If 3 is a grind, stay at 4 x 2 or use a light band/foot assist.",
+        "Add a set, then reps: when the morning consistently fits 45 min, add a 5th set of 2-3; then 4-5 x 3-4; then 4 x 4-5, still short of failure.",
+        "Then add load: when you can do 3 x 8 fresh strict pull-ups, add 1.25-2.5 kg and drop reps slightly."
+      ]
+    },
+    {
+      "day": "Sun",
+      "name": "Legs (hinge)",
+      "durationMin": 45,
+      "warmUp": "Shoulder warm-up (5 min): two quick rounds of band pull-aparts 1x15, face pulls 1x15, external rotations 1x12 each side; then 1-2 ramp-up sets on first lift. (ramp on trap-bar deadlift)",
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Trap-bar deadlift",
+          "sets": 3,
+          "reps": "5-8",
+          "rest": "2.5 min",
+          "rpe": "7-8",
+          "startLoad": "90-100 kg incl. bar (rough estimate; untested)",
+          "notes": "Neutral handles",
+          "swaps": [
+            "Conventional deadlift",
+            "Hack squat"
+          ],
+          "superset": null
+        },
+        {
+          "order": 2,
+          "name": "Bulgarian split squat",
+          "sets": 3,
+          "reps": "8-10 each leg",
+          "rest": "2 min after both legs",
+          "rpe": "8",
+          "startLoad": "14-18 kg each (rough estimate)",
+          "notes": "Dumbbells at sides",
+          "swaps": [],
+          "superset": null
+        },
+        {
+          "order": 3,
+          "name": "Hip thrust",
+          "sets": 3,
+          "reps": "8-12",
+          "rest": "90 s after the pair",
+          "rpe": "8",
+          "startLoad": "60-80 kg (rough estimate)",
+          "notes": "",
+          "swaps": [
+            "Glute bridge"
+          ],
+          "superset": "A"
+        },
+        {
+          "order": 4,
+          "name": "Leg extension",
+          "sets": 3,
+          "reps": "10-15",
+          "rest": "90 s after the pair",
+          "rpe": "8-9",
+          "startLoad": "Choose for RPE",
+          "notes": "",
+          "swaps": [],
+          "superset": "A"
+        },
+        {
+          "order": 5,
+          "name": "Seated calf raise",
+          "sets": 2,
+          "reps": "10-15",
+          "rest": "60 s",
+          "rpe": "8",
+          "startLoad": "Choose for RPE",
+          "notes": "Optional: skip if clock is tight",
+          "swaps": [],
+          "superset": null
+        }
+      ]
+    }
+  ],
+  "evening": {
+    "rules": "Most evenings low-impact zone 2 (bike, incline walk or rower, can still talk in sentences). One short harder session a week on Wednesday (bike or rower). No intervals Monday or Saturday evenings (nights before heavy lower-body mornings). A second short harder session may be added Thursday later in the block if sleep and legs feel good; not in the plan for now.",
+    "cardio": [
+      {
+        "day": "Mon",
+        "type": "Zone 2",
+        "durationMin": "20-25",
+        "notes": "Easy bike, incline walk or row, then abs. Keep it easy, squat in the morning."
+      },
+      {
+        "day": "Tue",
+        "type": "Zone 2",
+        "durationMin": "20-25",
+        "notes": "Easy pace after squat morning, then abs."
+      },
+      {
+        "day": "Wed",
+        "type": "Short harder session",
+        "durationMin": "20-25",
+        "notes": "5 min easy, then 6 x (1 min harder ~8/10 + 1 min easy), then 5 min easy, on bike or rower. Then abs."
+      },
+      {
+        "day": "Thu",
+        "type": "Zone 2",
+        "durationMin": "20-25",
+        "notes": "Easy pace, then abs."
+      },
+      {
+        "day": "Fri",
+        "type": "Zone 2",
+        "durationMin": "20-30",
+        "notes": "Easy pace, then abs."
+      },
+      {
+        "day": "Sat",
+        "type": "Zone 2",
+        "durationMin": "30-40",
+        "notes": "Easy only, no intervals (legs in the morning). Lighter abs circuit."
+      },
+      {
+        "day": "Sun",
+        "type": "Easy spin or walk",
+        "durationMin": "15-20",
+        "notes": "Very easy after hinge morning, then abs. Abs only is fine if legs are cooked."
+      }
+    ],
+    "absCircuit": {
+      "durationMin": "8-12",
+      "frequency": "Every evening",
+      "notes": "Shoulder-friendly. Swap hanging work for cable crunch if shoulder feels off; skip rollouts if they bother it. Monday and Saturday: stop at 2 sets, leave a little in the tank.",
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Dead bug or curl-up",
+          "sets": "2-3",
+          "reps": "8-12",
+          "notes": "Slow, lower back pressed down"
+        },
+        {
+          "order": 2,
+          "name": "Pallof press or side plank",
+          "sets": "2-3",
+          "reps": "8-12 each side (side plank 20-30 s each side)",
+          "notes": "Pallof at chest height, no twist"
+        },
+        {
+          "order": 3,
+          "name": "Hanging knee raise or cable crunch",
+          "sets": "2-3",
+          "reps": "8-12",
+          "notes": "No swing; use cable if hanging bothers the shoulder"
+        }
+      ],
+      "progression": [
+        "Start: 2 x 8-10 each move, ~1 min between exercises",
+        "Add sets then reps: 3 x 8-10, then 3 x 12-15, clean form",
+        "Then harder: add small load, lengthen side plank, stand further from cable on Pallof, or (if shoulder allows) hanging knee raise -> hanging leg raise"
+      ]
+    }
+  },
+  "progression": {
+    "method": "Double progression, 8 weeks",
+    "rules": [
+      "When every working set hits the top of the rep range at target RPE, add the smallest load possible next time (often 1-2.5 kg) and restart near the bottom of the range.",
+      "If you cannot reach the bottom of the range, keep the load or take a little off and retry next session.",
+      "If a morning overruns 45 min, trim rest on the last superset (not the first lift); don't add exercises back until the session fits comfortably.",
+      "Start loads are conservative estimates from 100x5 bench, 50x5 EZ curl and 5 pull-ups; lower-body figures are rougher (untested)."
+    ],
+    "phases": [
+      {
+        "weeks": "1-7",
+        "detail": "Add reps or load when earned. Leave prescribed reps in reserve, especially on pressing."
+      },
+      {
+        "weeks": "8",
+        "name": "Deload",
+        "detail": "Same morning exercises, 2 sets each, ~10-15% less load, RPE 5-6. Evenings zone 2 only: skip Wednesday intervals, abs 2 easy sets. Then start next block a little above week-1 loads."
+      }
+    ]
+  },
+  "foodAndSteps": {
+    "steps": "Daily count you can hold on lifting days too, often 7,000-10,000 to start; evening walks count. Add more only if recovery stays good.",
+    "proteinG": "150-210 per day (1.6-2.2 g/kg at ~95 kg), spread across the day",
+    "energyKcal": "2,600-2,900 per day to start; estimate of a modest deficit (often 200-400 kcal below maintenance); age and full daily activity not given",
+    "weighIns": "Once a week, same conditions (e.g. first thing in the morning). If weight unchanged after 2-3 weeks, trim 150-200 kcal. If losing more than ~0.5 kg/week or training feels flat, eat a little more.",
+    "aroundTraining": "Enough carbohydrate to lift well, water through the day.",
+    "sleep": "7-9 hours where possible",
+    "disclaimer": "A starting plan, not medical advice."
+  }
+}

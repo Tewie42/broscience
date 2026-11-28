@@ -4,78 +4,41 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Broscience</title>
-
-    <!-- HOMEPAGE + SIDEBAR STYLES -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230d0d0d'/%3E%3Cpath fill='%234b76ff' d='M3 13V3h2.2v7.2H11V3h2v10H3z'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="css/homepage.css">
-
-    <!-- MODAL STYLES -->
     <link rel="stylesheet" href="css/modal.css">
-
 </head>
 <body>
+    <aside class="sidebar" data-nav></aside>
 
-    <!-- SIDEBAR -->
-    <!-- MAIN CONTENT -->
     <div class="main-content">
         <div class="welcome-box">
             <h1>Welcome to Broscience</h1>
-            <p>Putting the science in Broscience .</p>
-        </div>
-     </div>   
-    <div class="sidebar">
-        <div class="logo">BROSCIENCE</div>
-        <button class="nav-btn">Calorie Calculator</button>
-        <button class="nav-btn">Chatroom</button>
-        <button class="nav-btn">Memes</button>
-        <button class="nav-btn">Macro Calculator</button>
-        <button class="nav-btn">Program Builder</button>
-        <button class="nav-btn">Profile</button>
-        
-        <div class="auth-section">
-           <button class="nav-btn">Log In</button>
-           <button class="nav-btn">Sign Up</button>
+            <p>Putting the science in Broscience.</p>
         </div>
     </div>
 
-
-    <!-- ENTRY MODAL -->
     <div class="modal-overlay" id="entryModal">
         <div class="modal-panel">
-
             <h2 class="modal-title">Choose Your Path</h2>
-
             <div class="modal-left">
                 <div class="section-label">Identity</div>
-
-                <button class="keycap" id="broBtn">BRO</button>
-                <button class="keycap" id="brodetteBtn">BRODETTE</button>
-
+                <button class="keycap" id="broBtn" type="button" aria-pressed="false">BRO</button>
+                <button class="keycap" id="brodetteBtn" type="button" aria-pressed="false">BRODETTE</button>
                 <div class="section-label">Units</div>
-
-                <button class="keycap" id="metricBtn">METRIC</button>
-                <button class="keycap" id="imperialBtn">IMPERIAL</button>
+                <button class="keycap" id="metricBtn" type="button" aria-pressed="false">METRIC</button>
+                <button class="keycap" id="imperialBtn" type="button" aria-pressed="false">IMPERIAL</button>
             </div>
-
-            <div class="modal-right">
-                <input type="text" placeholder="Username" class="bubble-input">
-                <input type="password" placeholder="Password" class="bubble-input">
-                <input type="password" placeholder="Confirm Password" class="bubble-input">
-            </div>
-
+            <p class="modal-error" id="modalError" hidden></p>
             <div class="modal-bottom">
-                <button class="link-btn">Anonymous Sesh</button>
-                <button class="link-btn red">Log In</button>
-                <button class="link-btn green">Sign Up</button>
+                <button class="link-btn" id="anonBtn" type="button">Anonymous Sesh</button>
+                <a class="link-btn red" href="coming-soon.html?page=login">Log In</a>
+                <a class="link-btn green" href="coming-soon.html?page=signup">Sign Up</a>
             </div>
-
         </div>
     </div>
-<script src="js/modal.js" defer></script>
-<script src="js/session.js" defer></script>
+
+    <script type="module" src="js/nav.js"></script>
+    <script type="module" src="js/session.js"></script>
 </body>
 </html>
-
-    <!-- JS FILES (optional for later) -->
-    <!-- <script src="js/modal.js"></script> -->
-    <!-- <script src="js/session.js"></script> -->
-

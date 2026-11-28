@@ -1,0 +1,499 @@
+import { esc } from "./html.js";
+import { readJSON, writeJSON } from "./store.js";
+import { getUnits, kgToLb, lbToKg, mountUnitToggle, round1, weightLabel } from "./units.js";
+
+const LOG_KEY = "broscience.programme.logs.v1";
+const WEEK_KEY = "broscience.programme.week";
+const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const DAY_LABEL = {
+    Sun: "Sunday",
+    Mon: "Monday",
+    Tue: "Tuesday",
+    Wed: "Wednesday",
+    Thu: "Thursday",
+    Fri: "Friday",
+    Sat: "Saturday"
+};
+
+export function localISODate(date = new Date()) {
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${date.getFullYear()}-${month}-${day}`;
+}
+
+export function weekdayKey(date = new Date()) {
+    return WEEKDAYS[date.getDay()];
+}
+
+export function parseRepTop(reps) {
+    const text = String(reps ?? "");
+    const range = text.match(/(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)/);
+    if (range) return Number(range[2]);
+    const one = text.match(/(\d+(?:\.\d+)?)/);
+    return one ? Number(one[1]) : null;
+}
+
+export function deloadWeekNumber(data) {
+    const phases = data?.progression?.phases || [];
+    const phase = phases.find((item) => /deload/i.test(item.name || "") || String(item.weeks) === "8");
+    const parsed = phase ? parseInt(phase.weeks, 10) : Number(data?.blockWeeks);
+    return Number.isFinite(parsed) ? parsed : 8;
+}
+
+export function plannedSets(exercise, { day, week, kind, deloadWeek }) {
+    if (week === deloadWeek) return 2;
+    if (kind === "abs" && (day === "Mon" || day === "Sat")) return 2;
+    if (typeof exercise.sets === "number" && exercise.sets > 0) return exercise.sets;
+    const match = String(exercise.sets ?? "").match(/(\d+)\s*-\s*(\d+)/);
+    if (match) return Number(match[2]);
+    const parsed = parseInt(exercise.sets, 10);
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : 1;
+}
+
+export function groupExercises(exercises) {
+    const sorted = [...(exercises || [])].sort((a, b) => (a.order || 0) - (b.order || 0));
+    const groups = [];
+    const byLetter = new Map();
+    sorted.forEach((exercise) => {
+        if (!exercise.superset) {
+            groups.push({ letter: null, items: [exercise] });
+            return;
+        }
+        if (!byLetter.has(exercise.superset)) {
+            const group = { letter: exercise.superset, items: [] };
+            byLetter.set(exercise.superset, group);
+            groups.push(group);
+        }
+        byLetter.get(exercise.superset).items.push(exercise);
+    });
+    return groups;
+}
+
+export function addLoadReady(sets, repTop) {
+    if (!repTop || !sets || !sets.length) return false;
+    return sets.every((set) => {
+        if (set.reps === "" || set.reps == null) return false;
+        const reps = Number(set.reps);
+        return Number.isFinite(reps) && reps >= repTop;
+    });
+}
+
+export function upsertSession(entries, entry) {
+    const list = (entries || []).filter((item) => !(item.week === entry.week && item.date === entry.date));
+    const hasData = (entry.sets || []).some((set) => set.reps || set.kg != null || set.entered);
+    if (hasData) list.push(entry);
+    return list;
+}
+
+export function selectLast(entries, week, date) {
+    return (entries || [])
+        .filter((item) => !(item.week === week && item.date === date))
+        .filter((item) => (item.sets || []).some((set) => set.reps || set.kg != null))
+        .sort((a, b) => (a.date === b.date ? b.week - a.week : a.date < b.date ? 1 : -1))[0] || null;
+}
+
+function emptyStore() {
+    return { exercises: {} };
+}
+
+function loadStore() {
+    const data = readJSON(LOG_KEY, null);
+    if (!data || typeof data !== "object" || !data.exercises) return emptyStore();
+    return data;
+}
+
+function prettyDate(iso) {
+    const [year, month, day] = String(iso).split("-").map(Number);
+    if (!year || !month || !day) return iso;
+    return new Date(year, month - 1, day).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+}
+
+function shownWeight(kg) {
+    if (kg == null || !Number.isFinite(Number(kg))) return "";
+    const amount = getUnits() === "imperial" ? kgToLb(kg) : Number(kg);
+    return `${round1(amount)} ${weightLabel()}`;
+}
+
+function displayEntered(set) {
+    if (!set || set.kg == null) return "";
+    const units = getUnits();
+    if (set.unit === units && set.entered != null && set.entered !== "") return set.entered;
+    return String(round1(units === "imperial" ? kgToLb(set.kg) : set.kg));
+}
+
+function logKey(kind, day, name) {
+    return `${kind}|${day}|${name}`;
+}
+
+function currentEntry(store, key, week, date) {
+    return (store.exercises[key] || []).find((item) => item.week === week && item.date === date) || null;
+}
+
+function formatLast(entry) {
+    if (!entry) return "";
+    const bits = (entry.sets || []).map((set) => {
+        const weight = shownWeight(set.kg);
+        if (weight && set.reps) return `${weight} × ${set.reps}`;
+        if (set.reps) return `${set.reps} reps`;
+        return weight;
+    }).filter(Boolean);
+    if (!bits.length) return "";
+    return `Last session · week ${entry.week} · ${prettyDate(entry.date)}: ${bits.join(", ")}`;
+}
+
+function foodLabel(key) {
+    return {
+        steps: "Steps",
+        proteinG: "Protein",
+        energyKcal: "Energy",
+        weighIns: "Weigh-ins",
+        aroundTraining: "Around training",
+        sleep: "Sleep"
+    }[key] || key;
+}
+
+function cardioPlan(data, day, week) {
+    const found = (data.evening?.cardio || []).find((item) => item.day === day);
+    if (!found) return null;
+    if (week !== deloadWeekNumber(data)) return found;
+    return {
+        ...found,
+        type: "Zone 2",
+        notes: "Deload: zone 2 only, skip intervals. Easy bike, incline walk or rower."
+    };
+}
+
+function rampLine(day) {
+    const match = String(day?.warmUp || "").match(/\(ramp[^)]*\)/i);
+    const base = "Then 1–2 light ramp-up sets on the first lift.";
+    return match ? `${base} ${match[0]}` : base;
+}
+
+function renderWarmup(data, day) {
+    const warm = data.warmUp;
+    if (!warm) return "";
+    const moves = (warm.exercises || []).map((exercise) => `
+        <li><strong>${esc(exercise.name)}</strong> — ${esc(exercise.sets)} × ${esc(exercise.reps)}. ${esc(exercise.notes || "")}</li>
+    `).join("");
+    return `
+        <section class="warmup">
+            <h2>Shoulder warm-up · ${esc(warm.durationMin)} min</h2>
+            <p>${esc(warm.when || "")}</p>
+            <p>${esc(warm.rounds)} rounds</p>
+            <ol>${moves}</ol>
+            <p>${esc(rampLine(day))}</p>
+        </section>
+    `;
+}
+
+function renderLift(exercise, ctx, tag, showRest) {
+    const sets = plannedSets(exercise, ctx);
+    const repTop = ctx.pullUpNote && exercise.name === "Pull-ups" ? null : parseRepTop(exercise.reps);
+    const key = logKey(ctx.kind, ctx.day, exercise.name);
+    const swaps = (exercise.swaps || []).filter(Boolean);
+    const rows = Array.from({ length: sets }, (_, index) => `
+        <div class="set-row">
+            <span>Set ${index + 1}</span>
+            <input data-set="${index}" data-field="weight" inputmode="decimal" min="0" step="0.5" aria-label="${esc(exercise.name)} set ${index + 1} weight">
+            <span>${esc(weightLabel())}</span>
+            <input data-set="${index}" data-field="reps" inputmode="numeric" min="0" step="1" aria-label="${esc(exercise.name)} set ${index + 1} reps">
+            <span>reps</span>
+        </div>
+    `).join("");
+    return `
+        <article class="lift" data-log="${esc(key)}" data-rep-top="${repTop ?? ""}" data-deload="${ctx.week === ctx.deloadWeek ? "1" : "0"}">
+            <h3><span class="tag">${esc(tag)}</span> ${esc(exercise.name)}</h3>
+            <p class="prescription">${esc(sets)} × ${esc(exercise.reps)}${exercise.rpe ? ` · RPE ${esc(exercise.rpe)}` : ""}</p>
+            ${exercise.startLoad ? `<p><strong>Start:</strong> ${esc(exercise.startLoad)}</p>` : ""}
+            ${exercise.notes ? `<p>${esc(exercise.notes)}</p>` : ""}
+            ${showRest && exercise.rest ? `<p class="rest">Rest: ${esc(exercise.rest)}</p>` : ""}
+            ${swaps.length ? `<p class="swaps"><span>Swaps</span> ${swaps.map((swap) => esc(swap)).join(" · ")}</p>` : ""}
+            ${rows}
+            <p class="last"></p>
+            <p class="hint" aria-live="polite"></p>
+        </article>
+    `;
+}
+
+function renderGroups(exercises, ctx) {
+    return groupExercises(exercises).map((group) => {
+        if (!group.letter) return renderLift(group.items[0], ctx, String(group.items[0].order || ""), true);
+        const sharedRest = group.items.every((exercise) => exercise.rest === group.items[0].rest);
+        const lifts = group.items.map((exercise, index) => renderLift(exercise, ctx, `${group.letter}${index + 1}`, !sharedRest)).join("");
+        const rest = sharedRest && group.items[0].rest ? `<p class="rest">Rest: ${esc(group.items[0].rest)}</p>` : "";
+        return `<div class="superset"><p class="superset-label">Superset ${esc(group.letter)} · do these as a pair</p>${lifts}${rest}</div>`;
+    }).join("");
+}
+
+function renderSession(data, day, week) {
+    const schedule = (data.weeklySchedule || []).find((item) => item.day === day);
+    const strength = (data.strengthDays || []).find((item) => item.day === day);
+    const deloadWeek = deloadWeekNumber(data);
+    const deload = week === deloadWeek;
+    const phase = (data.progression?.phases || []).find((item) => /deload/i.test(item.name || ""));
+    let html = `<section id="session"><h2>${esc(DAY_LABEL[day] || day)} · ${esc(schedule?.morning || (strength ? strength.name : "Rest"))}</h2>`;
+    html += `<p class="fine">Coach loads are written in kilograms. Logging is in ${esc(weightLabel())}.</p>`;
+    if (deload && phase) html += `<div class="deload">${esc(phase.detail)}</div>`;
+    if (strength) {
+        html += `<p>Keep the morning to ${esc(data.morningSessionMaxMin || strength.durationMin)} min. ${esc(strength.name)}.</p>`;
+        html += renderWarmup(data, strength);
+        html += renderGroups(strength.exercises, {
+            day,
+            week,
+            kind: "strength",
+            deloadWeek,
+            pullUpNote: Boolean(strength.pullUpProgression)
+        });
+        if (strength.pullUpProgression) {
+            html += `<section class="panel"><h3>Pull-up progression</h3><ol>${strength.pullUpProgression.map((step) => `<li>${esc(step)}</li>`).join("")}</ol></section>`;
+        }
+    } else {
+        html += `<p class="panel">Morning is a rest. No lifting today.</p>`;
+    }
+
+    const cardio = cardioPlan(data, day, week);
+    const abs = data.evening?.absCircuit;
+    html += `<section class="panel" id="evening"><h2>Evening · ${esc(schedule?.evening || "Cardio and abs")}</h2>`;
+    if (cardio) {
+        html += `<h3>${esc(cardio.type)} · ${esc(cardio.durationMin)} min</h3><p>${esc(cardio.notes || "")}</p>`;
+    }
+    if (abs) {
+        const absNote = deload
+            ? "Deload: 2 easy sets."
+            : (day === "Mon" || day === "Sat")
+                ? "Stop at 2 sets today."
+                : "";
+        html += `<h3>Abs · ${esc(abs.durationMin || "")} min</h3><p>${esc(abs.notes || "")}</p>`;
+        if (absNote) html += `<p class="fine">${esc(absNote)}</p>`;
+        html += renderGroups(abs.exercises, { day, week, kind: "abs", deloadWeek });
+        if (abs.progression) {
+            html += `<h3>Abs progression</h3><ol>${abs.progression.map((step) => `<li>${esc(step)}</li>`).join("")}</ol>`;
+        }
+    }
+    html += `</section></section>`;
+    return html;
+}
+
+function renderOverview(data, today) {
+    const rows = (data.weeklySchedule || []).map((item) => `
+        <tr${item.day === today ? " class=\"today-row\"" : ""}>
+            <th>${esc(item.day)}${item.day === today ? " · today" : ""}</th>
+            <td>${esc(item.morning)}</td>
+            <td>${esc(item.evening)}</td>
+        </tr>
+    `).join("");
+    return `
+        <section id="overview">
+            <h2>Weekly overview</h2>
+            <p>${esc(data.evening?.rules || "")}</p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Day</th><th>Morning</th><th>Evening</th></tr></thead>
+                    <tbody>${rows}</tbody>
+                </table>
+            </div>
+        </section>
+    `;
+}
+
+function renderProgression(data, week) {
+    const progression = data.progression || {};
+    const rules = (progression.rules || []).map((rule) => `<li>${esc(rule)}</li>`).join("");
+    const phases = (progression.phases || []).map((phase) => `
+        <li${week === deloadWeekNumber(data) && /deload/i.test(phase.name || "") ? " class=\"today-row\"" : ""}>
+            <strong>${esc(phase.name || `Weeks ${phase.weeks}`)}</strong> — ${esc(phase.detail)}
+        </li>
+    `).join("");
+    return `
+        <section id="progression">
+            <h2>Progression</h2>
+            <p>${esc(progression.method || "")}</p>
+            <p>${esc(data.intensityRules || "")}</p>
+            <ul>${rules}</ul>
+            <ul>${phases}</ul>
+        </section>
+    `;
+}
+
+function renderFood(data) {
+    const food = data.foodAndSteps || {};
+    const rows = Object.keys(food)
+        .filter((key) => key !== "disclaimer" && food[key])
+        .map((key) => `<h3>${esc(foodLabel(key))}</h3><p>${esc(food[key])}</p>`)
+        .join("");
+    return `<section id="food"><h2>Food and steps</h2>${rows}</section>`;
+}
+
+function athleteBlock(data) {
+    const athlete = data.athlete || {};
+    const bits = [
+        athlete.heightCm && `${athlete.heightCm} cm`,
+        athlete.bodyMassKg && `${athlete.bodyMassKg} kg`,
+        athlete.level,
+        athlete.gym && `${athlete.gym} gym`
+    ].filter(Boolean);
+    const lifts = [
+        athlete.benchPress && `Bench ${athlete.benchPress}`,
+        athlete.ezBarCurl && `EZ curl ${athlete.ezBarCurl}`,
+        athlete.pullUps && `Pull-ups ${athlete.pullUps}`
+    ].filter(Boolean);
+    return `<p class="athlete">${esc([...bits, ...lifts].join(" · "))}</p>`;
+}
+
+function pageHtml(data, state) {
+    const days = (data.weeklySchedule || []).map((item) => item.day);
+    const deloadWeek = deloadWeekNumber(data);
+    const weeks = Number(data.blockWeeks) || 8;
+    const weekButtons = Array.from({ length: weeks }, (_, index) => {
+        const number = index + 1;
+        const label = number === deloadWeek ? `${number} deload` : String(number);
+        const pressed = number === state.week ? "true" : "false";
+        return `<button type="button" class="chip" data-week="${number}" aria-pressed="${pressed}">${esc(label)}</button>`;
+    }).join("");
+    const dayButtons = days.map((day) => {
+        const pressed = day === state.day ? "true" : "false";
+        const today = day === state.today ? " today" : "";
+        return `<button type="button" class="chip${today}" data-day="${esc(day)}" aria-pressed="${pressed}" aria-label="${esc(DAY_LABEL[day] || day)}${day === state.today ? ", today" : ""}">${esc(day)}</button>`;
+    }).join("");
+    const disclaimer = data.foodAndSteps?.disclaimer || "A starting plan, not medical advice.";
+    return `
+        <div class="warn-banner" role="note"><strong>Shoulder.</strong> ${esc(data.shoulderWarning || "")}</div>
+        <p class="disclaimer">${esc(disclaimer)}</p>
+        <header>
+            <h1>${esc(data.programme || "Programme")}</h1>
+            ${athleteBlock(data)}
+        </header>
+        <div class="day-switch">${dayButtons}</div>
+        <p class="fine">Block week</p>
+        <div class="week-switch">${weekButtons}</div>
+        <div id="unitSlot"></div>
+        ${renderSession(data, state.day, state.week)}
+        <nav class="jump-row" aria-label="Programme sections">
+            <a class="chip" href="#session">Today</a>
+            <a class="chip" href="#overview">Week</a>
+            <a class="chip" href="#progression">Progression</a>
+            <a class="chip" href="#food">Food and steps</a>
+        </nav>
+        ${renderOverview(data, state.today)}
+        ${renderProgression(data, state.week)}
+        ${renderFood(data)}
+        <p class="disclaimer">${esc(disclaimer)}</p>
+        <p class="save-state" id="saveState"></p>
+    `;
+}
+
+function readCard(card) {
+    const units = getUnits();
+    const rows = {};
+    card.querySelectorAll("input").forEach((input) => {
+        const index = input.dataset.set;
+        rows[index] = rows[index] || { kg: null, entered: "", unit: units, reps: "" };
+        if (input.dataset.field === "reps") rows[index].reps = input.value.trim();
+        if (input.dataset.field === "weight") {
+            const entered = input.value.trim();
+            rows[index].entered = entered;
+            rows[index].unit = units;
+            if (entered === "") rows[index].kg = null;
+            else {
+                const amount = Number(entered);
+                rows[index].kg = Number.isFinite(amount) && amount >= 0
+                    ? (units === "imperial" ? lbToKg(amount) : amount)
+                    : null;
+            }
+        }
+    });
+    return Object.keys(rows).sort((a, b) => Number(a) - Number(b)).map((key) => rows[key]);
+}
+
+function fillCard(card, store, state) {
+    const current = currentEntry(store, card.dataset.log, state.week, state.date);
+    card.querySelectorAll("input").forEach((input) => {
+        const set = current?.sets?.[Number(input.dataset.set)] || {};
+        if (input.dataset.field === "weight") input.value = displayEntered(set);
+        if (input.dataset.field === "reps") input.value = set.reps || "";
+    });
+}
+
+function paintMeta(card, store, state) {
+    const entries = store.exercises[card.dataset.log] || [];
+    const last = card.querySelector(".last");
+    const hint = card.querySelector(".hint");
+    const lastText = formatLast(selectLast(entries, state.week, state.date));
+    if (last.textContent !== lastText) last.textContent = lastText;
+    let hintText = "";
+    if (card.dataset.deload !== "1") {
+        const repTop = Number(card.dataset.repTop);
+        if (addLoadReady(readCard(card), repTop)) {
+            hintText = "Add load next time. Every set hit the top of the rep range.";
+        }
+    }
+    if (hint.textContent !== hintText) hint.textContent = hintText;
+}
+
+function bind(root, data, state) {
+    mountUnitToggle(document.getElementById("unitSlot"), () => render(root, data, state));
+    root.querySelectorAll("[data-week]").forEach((button) => {
+        button.addEventListener("click", () => {
+            state.week = Number(button.dataset.week);
+            writeJSON(WEEK_KEY, state.week);
+            render(root, data, state);
+        });
+    });
+    root.querySelectorAll("[data-day]").forEach((button) => {
+        button.addEventListener("click", () => {
+            state.day = button.dataset.day;
+            render(root, data, state);
+        });
+    });
+    const store = loadStore();
+    root.querySelectorAll(".lift").forEach((card) => {
+        fillCard(card, store, state);
+        paintMeta(card, store, state);
+        const onEdit = () => {
+            const fresh = loadStore();
+            const key = card.dataset.log;
+            fresh.exercises[key] = upsertSession(fresh.exercises[key], {
+                date: state.date,
+                week: state.week,
+                sets: readCard(card)
+            });
+            const status = document.getElementById("saveState");
+            if (!writeJSON(LOG_KEY, fresh)) {
+                if (status) status.textContent = "Could not save on this device.";
+                return;
+            }
+            if (status && !status.textContent) status.textContent = "Saved on this device.";
+            paintMeta(card, fresh, state);
+        };
+        card.querySelectorAll("input").forEach((input) => input.addEventListener("input", onEdit));
+    });
+}
+
+function render(root, data, state) {
+    root.innerHTML = pageHtml(data, state);
+    bind(root, data, state);
+}
+
+async function init() {
+    const root = document.getElementById("app");
+    if (!root) return;
+    try {
+        const response = await fetch(new URL("../data/programme.json", import.meta.url));
+        if (!response.ok) throw new Error("load failed");
+        const data = await response.json();
+        const maxWeek = Number(data.blockWeeks) || 8;
+        const savedWeek = Number(readJSON(WEEK_KEY, 1));
+        const state = {
+            data,
+            today: weekdayKey(new Date()),
+            date: localISODate(new Date()),
+            day: weekdayKey(new Date()),
+            week: Number.isInteger(savedWeek) && savedWeek >= 1 && savedWeek <= maxWeek ? savedWeek : 1
+        };
+        render(root, data, state);
+    } catch (err) {
+        root.textContent = "Could not load the programme. Check data/programme.json.";
+    }
+}
+
+if (typeof document !== "undefined") init();

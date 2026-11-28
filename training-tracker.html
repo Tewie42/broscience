@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training Tracker · Broscience</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230d0d0d'/%3E%3Cpath fill='%234b76ff' d='M3 13V3h2.2v7.2H11V3h2v10H3z'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/homepage.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+    <aside class="sidebar" data-nav></aside>
+    <main class="page">
+        <h1>Training Tracker</h1>
+        <div id="unitSlot"></div>
+        <form class="card" id="trackerForm">
+            <label class="field" for="split"><span>Training split</span>
+                <select id="split">
+                    <option value="ppl">Push / Pull / Legs</option>
+                    <option value="upperlower">Upper / Lower</option>
+                    <option value="frontback">Front / Back</option>
+                    <option value="fullbody">Full Body</option>
+                </select>
+            </label>
+            <label class="field" for="sex"><span>Sex</span>
+                <select id="sex">
+                    <option value="female">Female</option>
+                    <option value="male">Male</option>
+                </select>
+            </label>
+            <button class="primary" type="submit">Start workout</button>
+        </form>
+
+        <form class="card" id="strengthForm">
+            <h2>Strength questionnaire</h2>
+            <p>3-rep maxes. The 1RM estimate uses the Epley formula.</p>
+            <label class="field"><span data-rm-label="Bench">Bench 3RM (kg)</span>
+                <input id="bench3rm" inputmode="decimal" min="0" step="0.5">
+            </label>
+            <label class="field"><span data-rm-label="Squat">Squat 3RM (kg)</span>
+                <input id="squat3rm" inputmode="decimal" min="0" step="0.5">
+            </label>
+            <label class="field"><span data-rm-label="Deadlift">Deadlift 3RM (kg)</span>
+                <input id="dead3rm" inputmode="decimal" min="0" step="0.5">
+            </label>
+            <p class="error" id="strengthError" hidden></p>
+            <button class="primary" type="submit">Save strength profile</button>
+        </form>
+        <p id="strengthSummary" hidden></p>
+        <div id="workoutScreen"></div>
+
+        <form class="card" id="domsForm">
+            <h2>DOMS check-in</h2>
+            <label class="field" for="domsRating"><span>Soreness from the last session, 0 to 5</span>
+                <input type="range" min="0" max="5" value="0" id="domsRating">
+            </label>
+            <button class="primary" type="submit">Save DOMS</button>
+            <p id="domsStatus" class="save-state"></p>
+        </form>
+    </main>
+    <script type="module" src="js/nav.js"></script>
+    <script type="module" src="js/tracker.js"></script>
+</body>
+</html>

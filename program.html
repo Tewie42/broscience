@@ -3,35 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Broscience Program Builder</title>
-
-    <link rel="stylesheet" href="../css/program.css">
+    <title>Program Builder · Broscience</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230d0d0d'/%3E%3Cpath fill='%234b76ff' d='M3 13V3h2.2v7.2H11V3h2v10H3z'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/homepage.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/program.css">
 </head>
-
 <body>
-
-    <div class="sidebar">
-        <div class="logo">BROSCIENCE</div>
-
-        <button class="nav-btn" onclick="location.href='../index.html'">Home</button>
-        <button class="nav-btn">Calorie Calculator</button>
-        <button class="nav-btn">Macro Calculator</button>
-        <button class="nav-btn">Program Builder</button>
-        <button class="nav-btn">Profile</button>
-
-        <div class="auth-section">
-            <button class="nav-btn">Log In</button>
-            <button class="nav-btn">Sign Up</button>
-        </div>
-    </div>
-
-    <div class="program-content">
-
+    <aside class="sidebar" data-nav></aside>
+    <main class="program-content">
         <h1 class="title">Program Builder</h1>
-
         <div class="program-box">
-
-            <label class="label">Choose Split</label>
+            <label class="label" for="splitSelect">Choose Split</label>
             <select id="splitSelect" class="input">
                 <option value="">Select Split</option>
                 <option value="brosplit">Brosplit</option>
@@ -40,8 +23,8 @@
                 <option value="justlift">Just Lift Bro</option>
             </select>
 
-            <div id="focusAreaBox" style="display:none;">
-                <label class="label">Pick Two Focus Areas</label>
+            <div id="focusAreaBox" hidden>
+                <label class="label" for="focus1">Pick Two Focus Areas</label>
                 <select id="focus1" class="input">
                     <option value="">Select Area</option>
                     <option value="chest">Chest</option>
@@ -51,7 +34,7 @@
                     <option value="legs">Legs</option>
                     <option value="glutes">Glutes</option>
                 </select>
-
+                <label class="label" for="focus2">Second area</label>
                 <select id="focus2" class="input">
                     <option value="">Select Area</option>
                     <option value="chest">Chest</option>
@@ -63,15 +46,11 @@
                 </select>
             </div>
 
-            <button id="generateBtn" class="generate-btn">Generate Program</button>
-
+            <button id="generateBtn" class="generate-btn" type="button">Generate Program</button>
         </div>
-
         <div id="programOutput" class="output-box"></div>
-
-    </div>
-
-    <script src="../js/program.js"></script>
-
+    </main>
+    <script type="module" src="js/nav.js"></script>
+    <script type="module" src="js/program.js"></script>
 </body>
 </html>
