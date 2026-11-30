@@ -207,9 +207,9 @@ function renderLift(exercise, ctx, tag, showRest) {
     const rows = Array.from({ length: sets }, (_, index) => `
         <div class="set-row">
             <span>Set ${index + 1}</span>
-            <input type="text" data-set="${index}" data-field="weight" inputmode="decimal" min="0" step="0.5" aria-label="${esc(exercise.name)} set ${index + 1} weight">
+            <input type="text" data-set="${index}" data-field="weight" inputmode="decimal" min="0" step="0.5" placeholder="0.0" aria-label="${esc(exercise.name)} set ${index + 1} weight">
             <span class="unit-label">${esc(weightLabel())}</span>
-            <input type="text" data-set="${index}" data-field="reps" inputmode="numeric" min="0" step="1" aria-label="${esc(exercise.name)} set ${index + 1} reps">
+            <input type="text" data-set="${index}" data-field="reps" inputmode="numeric" min="0" step="1" placeholder="0" aria-label="${esc(exercise.name)} set ${index + 1} reps">
             <span>reps</span>
         </div>
     `).join("");
