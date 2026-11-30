@@ -261,6 +261,80 @@ td {
     display: none;
 }
 
+.rules {
+    max-width: 720px;
+}
+
+.chat-log {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 720px;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.chat-line {
+    background: #1a1a1a;
+    border: 3px solid #000;
+    padding: 10px;
+}
+
+.chat-line p,
+.meme-card p {
+    margin: 6px 0;
+    overflow-wrap: anywhere;
+}
+
+.field textarea,
+.card textarea,
+.card input[type="text"],
+.card input[type="email"],
+.card input[type="password"],
+.card input[type="file"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    font-size: 18px;
+    font-family: inherit;
+    border: 3px solid #000;
+    background: #f2f2e8;
+    color: #111;
+}
+
+.field textarea,
+.card textarea {
+    min-height: 96px;
+}
+
+.text-btn {
+    background: transparent;
+    color: #8eabff;
+    border: none;
+    padding: 8px 0;
+    font: inherit;
+    cursor: pointer;
+}
+
+.meme-grid {
+    display: grid;
+    gap: 12px;
+    max-width: 720px;
+}
+
+.meme-card img,
+.avatar {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #000;
+    border: 3px solid #000;
+}
+
+.avatar {
+    max-width: 160px;
+}
+
 @media (max-width: 700px) {
     .day-switch {
         top: 56px;
