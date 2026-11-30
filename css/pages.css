@@ -127,7 +127,9 @@ textarea {
 }
 
 .day-switch {
-    position: static;
+    position: sticky;
+    top: 0;
+    z-index: 4;
     background: #0d0d0d;
     padding: 8px 0;
     max-width: 100%;
@@ -361,6 +363,20 @@ td {
         font-size: 20px;
     }
 
+    .day-switch {
+        top: calc(52px + env(safe-area-inset-top));
+        z-index: 8;
+        padding-bottom: 10px;
+    }
+
+    #session,
+    #overview,
+    #progression,
+    #food,
+    .lift {
+        scroll-margin-top: calc(168px + env(safe-area-inset-top));
+    }
+
     .card,
     .panel,
     .lift,
@@ -429,4 +445,52 @@ td {
         max-width: 100%;
         height: auto;
     }
+}
+
+.movement-row,
+.difficulty,
+.rpe-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0;
+}
+
+.rpe-row[hidden],
+.suggest[hidden],
+.rate[hidden],
+.shoulder[hidden],
+.use-load[hidden] {
+    display: none;
+}
+
+.movement {
+    min-height: 44px;
+    height: auto;
+    white-space: normal;
+    text-align: left;
+}
+
+.suggest-line,
+.rate-label {
+    margin: 8px 0 4px;
+    color: #f4f7ff;
+    font-size: 20px;
+}
+
+.suggest-reason,
+.suggest-warning {
+    margin: 0 0 8px;
+}
+
+.suggest-warning {
+    color: #ffb4b4;
+}
+
+.use-load,
+.difficulty .chip,
+.rpe-row .chip,
+.shoulder {
+    min-height: 44px;
+    min-width: 44px;
 }

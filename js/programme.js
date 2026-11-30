@@ -1,5 +1,6 @@
 import { esc } from "./html.js";
 import { mergeRemoteLogs, pushProgrammeSession } from "./programme-sync.js";
+import { isPressingMovement, suggestLoad, workingKg } from "./progression.js";
 import { readJSON, writeJSON } from "./store.js";
 import { getUnits, kgToLb, lbToKg, mountUnitToggle, round1, weightLabel } from "./units.js";
 
@@ -187,29 +188,71 @@ function renderWarmup(data, day) {
     `;
 }
 
+function movementButtons(exercise) {
+    const names = [exercise.name, ...(exercise.swaps || []).filter(Boolean)];
+    if (names.length < 2) return "";
+    return `<div class="movement-row">${names.map((name, index) => `
+        <button type="button" class="chip movement" data-pick-movement="${esc(name)}" aria-pressed="${index === 0 ? "true" : "false"}">${esc(name)}</button>
+    `).join("")}</div>`;
+}
+
 function renderLift(exercise, ctx, tag, showRest) {
     const sets = plannedSets(exercise, ctx);
     const repTop = ctx.pullUpNote && exercise.name === "Pull-ups" ? null : parseRepTop(exercise.reps);
     const key = logKey(ctx.kind, ctx.day, exercise.name);
-    const swaps = (exercise.swaps || []).filter(Boolean);
+    const rpeChips = Array.from({ length: 10 }, (_, index) => {
+        const value = index + 1;
+        return `<button type="button" class="chip" data-rpe="${value}">${value}</button>`;
+    }).join("");
     const rows = Array.from({ length: sets }, (_, index) => `
         <div class="set-row">
             <span>Set ${index + 1}</span>
             <input type="text" data-set="${index}" data-field="weight" inputmode="decimal" min="0" step="0.5" aria-label="${esc(exercise.name)} set ${index + 1} weight">
-            <span>${esc(weightLabel())}</span>
+            <span class="unit-label">${esc(weightLabel())}</span>
             <input type="text" data-set="${index}" data-field="reps" inputmode="numeric" min="0" step="1" aria-label="${esc(exercise.name)} set ${index + 1} reps">
             <span>reps</span>
         </div>
     `).join("");
     return `
-        <article class="lift" data-log="${esc(key)}" data-rep-top="${repTop ?? ""}" data-deload="${ctx.week === ctx.deloadWeek ? "1" : "0"}">
+        <article class="lift"
+            data-log="${esc(key)}"
+            data-kind="${esc(ctx.kind)}"
+            data-day="${esc(ctx.day)}"
+            data-movement="${esc(exercise.name)}"
+            data-programmed="${esc(exercise.name)}"
+            data-parent-start="${esc(exercise.startLoad || "")}"
+            data-start-load="${esc(exercise.startLoad || "")}"
+            data-reps="${esc(exercise.reps || "")}"
+            data-target-rpe="${esc(exercise.rpe || "")}"
+            data-deload-week="${esc(ctx.deloadWeek)}"
+            data-press="${isPressingMovement(exercise.name) ? "1" : "0"}"
+            data-rep-top="${repTop ?? ""}"
+            data-deload="${ctx.week === ctx.deloadWeek ? "1" : "0"}">
             <h3><span class="tag">${esc(tag)}</span> ${esc(exercise.name)}</h3>
             <p class="prescription">${esc(sets)} × ${esc(exercise.reps)}${exercise.rpe ? ` · RPE ${esc(exercise.rpe)}` : ""}</p>
             ${exercise.startLoad ? `<p><strong>Start:</strong> ${esc(exercise.startLoad)}</p>` : ""}
             ${exercise.notes ? `<p>${esc(exercise.notes)}</p>` : ""}
             ${showRest && exercise.rest ? `<p class="rest">Rest: ${esc(exercise.rest)}</p>` : ""}
-            ${swaps.length ? `<p class="swaps"><span>Swaps</span> ${swaps.map((swap) => esc(swap)).join(" · ")}</p>` : ""}
+            ${movementButtons(exercise)}
+            <div class="suggest" hidden>
+                <p class="suggest-line"></p>
+                <p class="suggest-reason"></p>
+                <p class="suggest-warning"></p>
+                <button type="button" class="chip use-load" data-use-load hidden>Use this load</button>
+                <p class="fine">Suggestion only. Type over it if you want a different load.</p>
+            </div>
             ${rows}
+            <div class="rate" hidden>
+                <p class="rate-label">How was it?</p>
+                <div class="difficulty" role="group" aria-label="Difficulty">
+                    <button type="button" class="chip" data-diff="easy">Easy</button>
+                    <button type="button" class="chip" data-diff="good">Good</button>
+                    <button type="button" class="chip" data-diff="grinder">Grinder</button>
+                </div>
+                <button type="button" class="chip" data-rpe-toggle aria-expanded="false">RPE</button>
+                <div class="rpe-row" hidden role="group" aria-label="RPE 1 to 10">${rpeChips}</div>
+                <button type="button" class="chip shoulder" data-shoulder hidden aria-pressed="false">Shoulder felt off</button>
+            </div>
             <p class="last"></p>
             <p class="hint" aria-live="polite"></p>
         </article>
@@ -406,6 +449,27 @@ function readCard(card) {
     return Object.keys(rows).sort((a, b) => Number(a) - Number(b)).map((key) => rows[key]);
 }
 
+function displayFromKg(kg) {
+    if (!Number.isFinite(Number(kg))) return "";
+    if (getUnits() === "imperial") return String(round1(kgToLb(kg)));
+    return String(round1(kg));
+}
+
+function readRating(card) {
+    const difficulty = card.querySelector("[data-diff][aria-pressed='true']")?.dataset.diff || null;
+    const rpeButton = card.querySelector("[data-rpe][aria-pressed='true']");
+    const shoulder = card.querySelector("[data-shoulder]");
+    return {
+        difficulty,
+        loggedRpe: rpeButton ? Number(rpeButton.dataset.rpe) : null,
+        shoulderOff: Boolean(shoulder && !shoulder.hidden && shoulder.getAttribute("aria-pressed") === "true")
+    };
+}
+
+function setsReady(sets) {
+    return sets.length > 0 && sets.every((set) => set.reps !== "" && Number.isFinite(Number(set.reps)));
+}
+
 function fillCard(card, store, state) {
     const current = currentEntry(store, card.dataset.log, state.week, state.date);
     card.querySelectorAll("input").forEach((input) => {
@@ -413,22 +477,94 @@ function fillCard(card, store, state) {
         if (input.dataset.field === "weight") input.value = displayEntered(set);
         if (input.dataset.field === "reps") input.value = set.reps || "";
     });
+    fillRating(card, current);
+}
+
+function fillRating(card, entry) {
+    card.querySelectorAll("[data-diff]").forEach((button) => {
+        button.setAttribute("aria-pressed", button.dataset.diff === entry?.difficulty ? "true" : "false");
+    });
+    card.querySelectorAll("[data-rpe]").forEach((button) => {
+        const on = entry?.loggedRpe != null && Number(button.dataset.rpe) === Number(entry.loggedRpe);
+        button.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    const row = card.querySelector(".rpe-row");
+    const toggle = card.querySelector("[data-rpe-toggle]");
+    if (row && entry?.loggedRpe != null) {
+        row.hidden = false;
+        if (toggle) toggle.setAttribute("aria-expanded", "true");
+    }
+    const shoulder = card.querySelector("[data-shoulder]");
+    if (shoulder) {
+        shoulder.hidden = card.dataset.press !== "1";
+        shoulder.setAttribute("aria-pressed", entry?.shoulderOff ? "true" : "false");
+    }
+}
+
+function suggestionHeadline(suggestion) {
+    if (!suggestion || suggestion.kind === "none" || suggestion.kg == null) return "";
+    const shown = shownWeight(suggestion.kg);
+    if (suggestion.kind === "increase" || suggestion.kind === "next-block") {
+        const deltaKg = Number(suggestion.delta);
+        const delta = getUnits() === "imperial" ? round1(kgToLb(deltaKg)) : round1(deltaKg);
+        return `Next: ${shown}  ↑ +${delta}`;
+    }
+    if (suggestion.kind === "drop" || suggestion.kind === "deload") return `Drop to ${shown}`;
+    if (suggestion.kind === "hold") return `Hold ${shown}`;
+    return `Start around ${shown}`;
+}
+
+function suggestionFor(card, store, state) {
+    const entries = store.exercises[card.dataset.log] || [];
+    const last = selectLast(entries, state.week, state.date);
+    const deloadWeek = Number(card.dataset.deloadWeek);
+    const prior = entries.filter((item) => !(item.week === state.week && item.date === state.date));
+    const byDate = (list) => list.slice().sort((a, b) => (a.date === b.date ? b.week - a.week : a.date < b.date ? 1 : -1));
+    const working = byDate(prior.filter((item) => item.week !== deloadWeek));
+    const weekOne = byDate(prior.filter((item) => item.week === 1));
+    return suggestLoad({
+        name: card.dataset.movement,
+        reps: card.dataset.reps,
+        rpe: card.dataset.targetRpe,
+        startLoad: card.dataset.startLoad,
+        last,
+        week: state.week,
+        deloadWeek,
+        lastWorkingKg: workingKg(working[0]?.sets),
+        weekOneKg: workingKg(weekOne[0]?.sets),
+        shoulderWarning: state.data?.shoulderWarning || ""
+    });
 }
 
 function paintMeta(card, store, state) {
     const entries = store.exercises[card.dataset.log] || [];
-    const last = card.querySelector(".last");
-    const hint = card.querySelector(".hint");
+    const lastLine = card.querySelector(".last");
     const lastText = formatLast(selectLast(entries, state.week, state.date));
-    if (last.textContent !== lastText) last.textContent = lastText;
-    let hintText = "";
-    if (card.dataset.deload !== "1") {
-        const repTop = Number(card.dataset.repTop);
-        if (addLoadReady(readCard(card), repTop)) {
-            hintText = "Add load next time. Every set hit the top of the rep range.";
+    if (lastLine && lastLine.textContent !== lastText) lastLine.textContent = lastText;
+
+    const suggestion = suggestionFor(card, store, state);
+    const box = card.querySelector(".suggest");
+    if (box) {
+        const line = suggestionHeadline(suggestion);
+        box.hidden = suggestion.kind === "none";
+        box.querySelector(".suggest-line").textContent = line;
+        box.querySelector(".suggest-reason").textContent = suggestion.reason || "";
+        box.querySelector(".suggest-warning").textContent = suggestion.warning || "";
+        const use = box.querySelector("[data-use-load]");
+        if (suggestion.kg == null) {
+            use.hidden = true;
+            use.removeAttribute("data-kg");
+        } else {
+            use.hidden = false;
+            use.dataset.kg = String(suggestion.kg);
+            use.textContent = `Use ${shownWeight(suggestion.kg)}`;
         }
     }
-    if (hint.textContent !== hintText) hint.textContent = hintText;
+
+    const rate = card.querySelector(".rate");
+    if (rate) rate.hidden = !setsReady(readCard(card));
+    const hint = card.querySelector(".hint");
+    if (hint && hint.textContent) hint.textContent = "";
 }
 
 function bind(root, data, state) {
@@ -448,27 +584,90 @@ function bind(root, data, state) {
     });
     const store = loadStore();
     root.querySelectorAll(".lift").forEach((card) => {
-        fillCard(card, store, state);
-        paintMeta(card, store, state);
-        const onEdit = () => {
+        const persist = () => {
             const fresh = loadStore();
             const key = card.dataset.log;
+            const rating = readRating(card);
             fresh.exercises[key] = upsertSession(fresh.exercises[key], {
                 date: state.date,
                 week: state.week,
-                sets: readCard(card)
+                sets: readCard(card),
+                difficulty: rating.difficulty,
+                loggedRpe: rating.loggedRpe,
+                shoulderOff: rating.shoulderOff
             });
             const status = document.getElementById("saveState");
             if (!writeJSON(LOG_KEY, fresh)) {
                 if (status) status.textContent = "Could not save on this device.";
-                return;
+                return null;
             }
             if (status && !status.textContent) status.textContent = "Saved on this device.";
             const saved = (fresh.exercises[key] || []).find((item) => item.date === state.date && item.week === state.week);
             pushProgrammeSession(key, saved || { date: state.date, week: state.week, sets: [] });
             paintMeta(card, fresh, state);
+            return fresh;
         };
-        card.querySelectorAll("input").forEach((input) => input.addEventListener("input", onEdit));
+
+        fillCard(card, store, state);
+        paintMeta(card, store, state);
+        card.querySelectorAll("input").forEach((input) => input.addEventListener("input", persist));
+        card.addEventListener("click", (event) => {
+            const pick = event.target.closest("[data-pick-movement]");
+            if (pick) {
+                const movement = pick.dataset.pickMovement;
+                card.dataset.movement = movement;
+                card.dataset.log = logKey(card.dataset.kind, card.dataset.day, movement);
+                card.dataset.press = isPressingMovement(movement) ? "1" : "0";
+                card.dataset.startLoad = movement === card.dataset.programmed
+                    ? card.dataset.parentStart
+                    : movement;
+                card.querySelectorAll("[data-pick-movement]").forEach((button) => {
+                    button.setAttribute("aria-pressed", button.dataset.pickMovement === movement ? "true" : "false");
+                });
+                const nextStore = loadStore();
+                fillCard(card, nextStore, state);
+                paintMeta(card, nextStore, state);
+                return;
+            }
+            const diff = event.target.closest("[data-diff]");
+            if (diff) {
+                card.querySelectorAll("[data-diff]").forEach((button) => {
+                    button.setAttribute("aria-pressed", button === diff ? "true" : "false");
+                });
+                persist();
+                return;
+            }
+            const rpeToggle = event.target.closest("[data-rpe-toggle]");
+            if (rpeToggle) {
+                const row = card.querySelector(".rpe-row");
+                row.hidden = !row.hidden;
+                rpeToggle.setAttribute("aria-expanded", row.hidden ? "false" : "true");
+                return;
+            }
+            const rpe = event.target.closest("[data-rpe]");
+            if (rpe) {
+                const on = rpe.getAttribute("aria-pressed") === "true";
+                card.querySelectorAll("[data-rpe]").forEach((button) => button.setAttribute("aria-pressed", "false"));
+                if (!on) rpe.setAttribute("aria-pressed", "true");
+                persist();
+                return;
+            }
+            const shoulder = event.target.closest("[data-shoulder]");
+            if (shoulder) {
+                const on = shoulder.getAttribute("aria-pressed") === "true";
+                shoulder.setAttribute("aria-pressed", on ? "false" : "true");
+                persist();
+                return;
+            }
+            const use = event.target.closest("[data-use-load]");
+            if (use && use.dataset.kg) {
+                const shown = displayFromKg(Number(use.dataset.kg));
+                card.querySelectorAll("[data-field=weight]").forEach((input) => {
+                    input.value = shown;
+                });
+                persist();
+            }
+        });
     });
 }
 
