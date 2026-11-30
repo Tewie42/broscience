@@ -1,0 +1,277 @@
+.page {
+    color: #e6e6e6;
+}
+
+.page h1,
+.program-content h1 {
+    color: #00b33c;
+    text-shadow: 0 0 6px #4b76ff;
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.page h2,
+.page h3 {
+    color: #4b76ff;
+    text-shadow: 0 0 6px #4b76ff;
+}
+
+.page p,
+.page li {
+    line-height: 1.4;
+}
+
+.card,
+.panel,
+.lift,
+.warmup,
+.output-box {
+    background: #1a1a1a;
+    border: 3px solid #000;
+    box-shadow: 0 0 12px #4b76ff;
+    padding: 14px;
+    margin: 12px 0;
+    max-width: 720px;
+}
+
+.field {
+    display: block;
+    margin-top: 12px;
+}
+
+.field span,
+.page label {
+    display: block;
+    margin-bottom: 6px;
+    color: #8eabff;
+}
+
+.field input,
+.field select,
+.card > input,
+.card > select {
+    width: 100%;
+    padding: 12px;
+    font-size: 18px;
+    font-family: inherit;
+    border: 3px solid #000;
+    background: #f2f2e8;
+    color: #111;
+}
+
+.split-fields {
+    display: flex;
+    gap: 8px;
+}
+
+.split-fields .field {
+    flex: 1;
+}
+
+.primary,
+.generate-btn {
+    width: 100%;
+    margin-top: 16px;
+    min-height: 48px;
+    background: #00b33c;
+    color: #fff;
+    border: 3px solid #000;
+    font-size: 18px;
+    font-family: inherit;
+    box-shadow: 0 4px #000;
+    cursor: pointer;
+}
+
+.chip {
+    min-height: 44px;
+    padding: 8px 12px;
+    background: #060605;
+    color: #dbe4ff;
+    border: 3px solid #000;
+    box-shadow: 0 4px #4b76ff;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chip[aria-pressed="true"] {
+    color: #fff;
+    box-shadow: 0 4px #00b33c;
+}
+
+.chip.today {
+    outline: 2px solid #00b33c;
+}
+
+.unit-toggle,
+.day-switch,
+.week-switch,
+.jump-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0 12px;
+}
+
+.day-switch {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    background: #0d0d0d;
+    padding: 8px 0;
+}
+
+.warn-banner {
+    background: #3a0000;
+    border: 4px solid #b30000;
+    color: #fff;
+    padding: 12px;
+    box-shadow: 0 0 18px #b30000;
+    font-size: 17px;
+    line-height: 1.35;
+    max-width: 720px;
+}
+
+.programme h1 {
+    font-size: 26px;
+    line-height: 1.15;
+    margin: 8px 0;
+}
+
+.athlete {
+    margin-top: 0;
+}
+
+#session,
+#overview,
+#progression,
+#food {
+    scroll-margin-top: 120px;
+}
+
+.disclaimer,
+.fine,
+.swaps,
+.rest,
+.last {
+    color: #c5cbe0;
+    font-size: 15px;
+}
+
+.disclaimer {
+    max-width: 720px;
+}
+
+.deload {
+    background: #102018;
+    border: 3px solid #00b33c;
+    color: #e7ffe7;
+    padding: 12px;
+    max-width: 720px;
+}
+
+.lift h3 {
+    margin: 0 0 8px;
+    color: #f4f7ff;
+    font-size: 22px;
+    overflow-wrap: anywhere;
+}
+
+.tag,
+.superset-label {
+    color: #8eabff;
+    font-size: 14px;
+}
+
+.superset {
+    border-left: 4px solid #4b76ff;
+    margin: 14px 0;
+    padding-left: 10px;
+    max-width: 730px;
+}
+
+.set-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.set-row input {
+    width: 5.5rem;
+    min-height: 44px;
+    padding: 8px;
+    font-size: 18px;
+    font-family: inherit;
+    border: 3px solid #000;
+    background: #f2f2e8;
+    color: #111;
+}
+
+.hint,
+.save-state {
+    color: #7dffa8;
+    min-height: 1.2em;
+}
+
+.error {
+    color: #ffb4b4;
+}
+
+.result {
+    margin-top: 16px;
+    padding-top: 8px;
+    border-top: 3px solid #4b76ff;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    max-width: 720px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 8px;
+    border-bottom: 1px solid #333;
+    vertical-align: top;
+}
+
+.today-row {
+    background: rgba(0, 179, 60, 0.12);
+}
+
+.warmup ol,
+.panel ol,
+.page ul {
+    padding-left: 1.2rem;
+}
+
+.hidden {
+    display: none;
+}
+
+@media (max-width: 700px) {
+    .day-switch {
+        top: 56px;
+    }
+
+    .page h1,
+    .program-content h1 {
+        font-size: 26px;
+    }
+
+    .lift h3 {
+        font-size: 20px;
+    }
+}

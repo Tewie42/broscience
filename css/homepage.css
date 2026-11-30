@@ -2,13 +2,16 @@
    GLOBAL PAGE STYLING
    ================================ */
 
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     background: #0d0d0d;
-    font-family: 'digital-7', courier new;
+    font-family: 'digital-7', courier new, monospace;
     color: #577df7;
     display: flex;
-    overflow-x: hidden;
 }
 
 /* ================================
@@ -26,6 +29,8 @@ body {
     gap: 12px;
     position: fixed;
     height: 100vh;
+    overflow-y: auto;
+    z-index: 10;
     box-shadow: 0 0 20px #4b76ff;
 }
 
@@ -37,6 +42,7 @@ body {
     margin-bottom: 10px;
     color: #4b76ff;
     text-shadow: 0 0 8px #4b76ff;
+    text-decoration: none;
 }
 
 /* ================================
@@ -56,6 +62,9 @@ body {
     box-shadow: 0 6px #4b76ff;
     transition: 0.1s;
     text-align: right;
+    display: inline-block;
+    text-decoration: none;
+    font-family: inherit;
 }
 
 .nav-btn:hover {
@@ -67,9 +76,12 @@ body {
 /* Auth buttons at bottom */
 .auth-section {
     margin-left: 5px;
-
-    margin-top:40px;
+    margin-top: auto;
     padding-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
 }
 
 /* ================================
@@ -82,8 +94,8 @@ body {
     width: calc(100% - 90px);
     min-height: 100vh;
     background: #0d0d0d;
-    background-image: url('../assets/halftone.png');
-    background-size: cover;
+    background-image: radial-gradient(circle, rgba(75, 118, 255, 0.18) 1px, transparent 1px);
+    background-size: 7px 7px;
 }
 
 /* Comic-style welcome box */
@@ -116,24 +128,94 @@ body {
    MOBILE RESPONSIVE
    ================================ */
 
-@media (max-width: 600px) {
+.page,
+.program-content {
+    margin-left: 180px;
+    padding: 20px 16px 64px;
+    min-height: 100vh;
+    flex: 1;
+    min-width: 0;
+    max-width: 100%;
+}
 
-    .sidebar {
-        width: 70px;
+.nav-btn.active {
+    color: #f2f2f2;
+    box-shadow: 0 6px #00b33c;
+}
+
+.nav-btn:focus-visible,
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid #f2f2f2;
+    outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+
+    body {
+        display: block;
     }
 
-    .nav-btn {
-        width: 60px;
-        font-size: 11px;
+    .sidebar {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        height: auto;
+        max-height: none;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 8px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        border-right: none;
+        border-bottom: 4px solid #000;
         padding: 8px;
     }
 
-    .main-content {
-        margin-left: 70px;
-        width: calc(100% - 70px);
+    .logo {
+        writing-mode: horizontal-tb;
+        transform: none;
+        font-size: 14px;
+        margin: 0 4px 0 0;
+        flex: 0 0 auto;
     }
 
-    .welcome-box {
-        max-width: 80%;
+    .nav-btn {
+        width: auto;
+        flex: 0 0 auto;
+        text-align: center;
+        white-space: nowrap;
+        font-size: 13px;
+        padding: 8px 10px;
+    }
+
+    .nav-btn:hover {
+        transform: none;
+    }
+
+    .auth-section {
+        margin: 0;
+        flex-direction: row;
+        padding: 0;
+        gap: 8px;
+    }
+
+    .main-content,
+    .page,
+    .program-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 16px 12px 48px;
+    }
+
+    .welcome-box,
+    .welcome-box h1,
+    .welcome-box p {
+        margin-left: 0;
+        max-width: 100%;
     }
 }

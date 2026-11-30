@@ -1,0 +1,67 @@
+.program-content {
+    color: #e6e6e6;
+}
+
+.program-box {
+    background: #1a1a1a;
+    border: 3px solid #000;
+    box-shadow: 0 0 12px #4b76ff;
+    padding: 14px;
+    max-width: 520px;
+}
+
+.program-box .label {
+    display: block;
+    margin-top: 12px;
+    color: #8eabff;
+}
+
+.program-box .input {
+    width: 100%;
+    margin-top: 6px;
+    padding: 12px;
+    font-size: 16px;
+    font-family: inherit;
+    border: 3px solid #000;
+    background: #f2f2e8;
+    color: #111;
+}
+
+.program-title {
+    color: #00b33c;
+    text-shadow: 0 0 6px #4b76ff;
+}
+
+.sub {
+    color: #c5cbe0;
+}
+
+.program-list {
+    display: grid;
+    gap: 12px;
+}
+
+.day-box {
+    background: #1a1a1a;
+    border: 3px solid #000;
+    box-shadow: 0 0 12px #4b76ff;
+    padding: 12px;
+    max-width: 520px;
+}
+
+.day-box h3 {
+    margin: 0 0 8px;
+    color: #f4f7ff;
+}
+
+.day-box li {
+    margin: 4px 0;
+}
+
+@media (max-width: 700px) {
+    .program-box,
+    .day-box,
+    .output-box {
+        max-width: none;
+    }
+}

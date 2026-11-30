@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coming soon · Broscience</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230d0d0d'/%3E%3Cpath fill='%234b76ff' d='M3 13V3h2.2v7.2H11V3h2v10H3z'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/homepage.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+    <aside class="sidebar" data-nav></aside>
+    <main class="page">
+        <h1 id="soonTitle">Coming soon</h1>
+        <div class="panel">
+            <p id="soonBody">This part of Broscience is not built yet.</p>
+            <p>Nothing is collected on this page.</p>
+        </div>
+    </main>
+    <script type="module" src="js/nav.js"></script>
+    <script>
+        const pages = {
+            chatroom: ["Chatroom", "The chatroom needs a backend, and that has not been chosen yet."],
+            memes: ["Memes", "The meme page needs a backend, and that has not been chosen yet."],
+            profile: ["Profile", "Profiles need a backend, and that has not been chosen yet."],
+            login: ["Log in", "Accounts are not available yet. This page does not ask for a password."],
+            signup: ["Sign up", "Accounts are not available yet. This page does not ask for a password."]
+        };
+        const picked = pages[new URLSearchParams(location.search).get("page")]
+            || ["Coming soon", "This part of Broscience is not built yet."];
+        document.title = picked[0] + " · Broscience";
+        document.getElementById("soonTitle").textContent = picked[0];
+        document.getElementById("soonBody").textContent = picked[1];
+    </script>
+</body>
+</html>
