@@ -575,7 +575,7 @@ function bind(root, data, state) {
             render(root, data, state);
         });
     });
-    root.querySelectorAll("[data-day]").forEach((button) => {
+    root.querySelectorAll("button[data-day]").forEach((button) => {
         button.addEventListener("click", () => {
             state.day = button.dataset.day;
             render(root, data, state);
@@ -607,63 +607,62 @@ function bind(root, data, state) {
 
         fillCard(card, store, state);
         paintMeta(card, store, state);
+        // iOS Safari will not focus an input when an ancestor has a click listener.
+        // Keep listeners on the buttons so the set boxes can open the keyboard.
         card.querySelectorAll("input").forEach((input) => input.addEventListener("input", persist));
-        card.addEventListener("click", (event) => {
-            const pick = event.target.closest("[data-pick-movement]");
-            if (pick) {
-                const movement = pick.dataset.pickMovement;
+        card.querySelectorAll("[data-pick-movement]").forEach((button) => {
+            button.addEventListener("click", () => {
+                const movement = button.dataset.pickMovement;
                 card.dataset.movement = movement;
                 card.dataset.log = logKey(card.dataset.kind, card.dataset.day, movement);
                 card.dataset.press = isPressingMovement(movement) ? "1" : "0";
                 card.dataset.startLoad = movement === card.dataset.programmed
                     ? card.dataset.parentStart
                     : movement;
-                card.querySelectorAll("[data-pick-movement]").forEach((button) => {
-                    button.setAttribute("aria-pressed", button.dataset.pickMovement === movement ? "true" : "false");
+                card.querySelectorAll("[data-pick-movement]").forEach((choice) => {
+                    choice.setAttribute("aria-pressed", choice === button ? "true" : "false");
                 });
                 const nextStore = loadStore();
                 fillCard(card, nextStore, state);
                 paintMeta(card, nextStore, state);
-                return;
-            }
-            const diff = event.target.closest("[data-diff]");
-            if (diff) {
-                card.querySelectorAll("[data-diff]").forEach((button) => {
-                    button.setAttribute("aria-pressed", button === diff ? "true" : "false");
+            });
+        });
+        card.querySelectorAll("[data-diff]").forEach((button) => {
+            button.addEventListener("click", () => {
+                card.querySelectorAll("[data-diff]").forEach((choice) => {
+                    choice.setAttribute("aria-pressed", choice === button ? "true" : "false");
                 });
                 persist();
-                return;
-            }
-            const rpeToggle = event.target.closest("[data-rpe-toggle]");
-            if (rpeToggle) {
-                const row = card.querySelector(".rpe-row");
-                row.hidden = !row.hidden;
-                rpeToggle.setAttribute("aria-expanded", row.hidden ? "false" : "true");
-                return;
-            }
-            const rpe = event.target.closest("[data-rpe]");
-            if (rpe) {
-                const on = rpe.getAttribute("aria-pressed") === "true";
-                card.querySelectorAll("[data-rpe]").forEach((button) => button.setAttribute("aria-pressed", "false"));
-                if (!on) rpe.setAttribute("aria-pressed", "true");
+            });
+        });
+        const rpeToggle = card.querySelector("[data-rpe-toggle]");
+        rpeToggle?.addEventListener("click", () => {
+            const row = card.querySelector(".rpe-row");
+            row.hidden = !row.hidden;
+            rpeToggle.setAttribute("aria-expanded", row.hidden ? "false" : "true");
+        });
+        card.querySelectorAll("[data-rpe]").forEach((button) => {
+            button.addEventListener("click", () => {
+                const on = button.getAttribute("aria-pressed") === "true";
+                card.querySelectorAll("[data-rpe]").forEach((choice) => choice.setAttribute("aria-pressed", "false"));
+                if (!on) button.setAttribute("aria-pressed", "true");
                 persist();
-                return;
-            }
-            const shoulder = event.target.closest("[data-shoulder]");
-            if (shoulder) {
-                const on = shoulder.getAttribute("aria-pressed") === "true";
-                shoulder.setAttribute("aria-pressed", on ? "false" : "true");
-                persist();
-                return;
-            }
-            const use = event.target.closest("[data-use-load]");
-            if (use && use.dataset.kg) {
-                const shown = displayFromKg(Number(use.dataset.kg));
-                card.querySelectorAll("[data-field=weight]").forEach((input) => {
-                    input.value = shown;
-                });
-                persist();
-            }
+            });
+        });
+        card.querySelector("[data-shoulder]")?.addEventListener("click", () => {
+            const shoulder = card.querySelector("[data-shoulder]");
+            const on = shoulder.getAttribute("aria-pressed") === "true";
+            shoulder.setAttribute("aria-pressed", on ? "false" : "true");
+            persist();
+        });
+        card.querySelector("[data-use-load]")?.addEventListener("click", () => {
+            const use = card.querySelector("[data-use-load]");
+            if (!use.dataset.kg) return;
+            const shown = displayFromKg(Number(use.dataset.kg));
+            card.querySelectorAll("[data-field=weight]").forEach((input) => {
+                input.value = shown;
+            });
+            persist();
         });
     });
 }
