@@ -51,20 +51,20 @@ function renderForm(root, mode) {
     ).join("");
     const height = units === "imperial"
         ? `<div class="split-fields">
-            ${field("Feet", `<input id="heightFt" inputmode="numeric" min="0" step="1" value="${esc(form.heightFt)}">`)}
-            ${field("Inches", `<input id="heightIn" inputmode="decimal" min="0" step="0.1" value="${esc(form.heightIn)}">`)}
+            ${field("Feet", `<input id="heightFt" type="text" inputmode="numeric" min="0" step="1" value="${esc(form.heightFt)}">`)}
+            ${field("Inches", `<input id="heightIn" type="text" inputmode="decimal" min="0" step="0.1" value="${esc(form.heightIn)}">`)}
            </div>`
-        : field("Height (cm)", `<input id="heightCm" inputmode="decimal" min="0" step="0.1" value="${esc(form.heightCm)}">`);
+        : field("Height (cm)", `<input id="heightCm" type="text" inputmode="decimal" min="0" step="0.1" value="${esc(form.heightCm)}">`);
     const weightUnit = units === "imperial" ? "lb" : "kg";
 
     root.innerHTML = `
         <form class="card" id="calcForm">
             <div id="unitSlot"></div>
             ${field("Sex", `<select id="sex">${sexOptions}</select>`)}
-            ${field("Age", `<input id="age" inputmode="numeric" min="0" step="1" value="${esc(form.age)}">`)}
+            ${field("Age", `<input id="age" type="text" inputmode="numeric" min="0" step="1" value="${esc(form.age)}">`)}
             ${height}
-            ${field(`Weight (${weightUnit})`, `<input id="weight" inputmode="decimal" min="0" step="0.1" value="${esc(form.weight)}">`)}
-            ${field(`Goal weight (${weightUnit})`, `<input id="goal" inputmode="decimal" min="0" step="0.1" value="${esc(form.goal)}">`)}
+            ${field(`Weight (${weightUnit})`, `<input id="weight" type="text" inputmode="decimal" min="0" step="0.1" value="${esc(form.weight)}">`)}
+            ${field(`Goal weight (${weightUnit})`, `<input id="goal" type="text" inputmode="decimal" min="0" step="0.1" value="${esc(form.goal)}">`)}
             ${field("Activity", `<select id="activity">${activityOptions}</select>`)}
             <button class="primary" type="submit">${mode === "macro" ? "Calculate macros" : "Calculate calories"}</button>
             <p class="error" id="calcError" hidden></p>
@@ -76,7 +76,7 @@ function renderForm(root, mode) {
                     <tr><th>Level</th><th>Factor</th><th>Description</th></tr>
                 </thead>
                 <tbody>
-                    ${ACTIVITY_LEVELS.map((level) => `<tr><td>${esc(level.label)}</td><td>${level.factor}</td><td>${esc(level.description)}</td></tr>`).join("")}
+                    ${ACTIVITY_LEVELS.map((level) => `<tr><td data-label="Level">${esc(level.label)}</td><td data-label="Factor">${level.factor}</td><td data-label="Description">${esc(level.description)}</td></tr>`).join("")}
                 </tbody>
             </table>
         </div>

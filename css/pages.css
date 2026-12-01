@@ -46,13 +46,21 @@
     color: #8eabff;
 }
 
+input,
+select,
+textarea {
+    font-size: 16px;
+}
+
 .field input,
 .field select,
 .card > input,
-.card > select {
+.card > select,
+.program-box .input {
     width: 100%;
+    min-height: 44px;
     padding: 12px;
-    font-size: 18px;
+    font-size: 16px;
     font-family: inherit;
     border: 3px solid #000;
     background: #f2f2e8;
@@ -83,6 +91,7 @@
 }
 
 .chip {
+    min-width: 44px;
     min-height: 44px;
     padding: 8px 12px;
     background: #060605;
@@ -123,6 +132,7 @@
     z-index: 4;
     background: #0d0d0d;
     padding: 8px 0;
+    max-width: 100%;
 }
 
 .warn-banner {
@@ -149,8 +159,9 @@
 #session,
 #overview,
 #progression,
-#food {
-    scroll-margin-top: 120px;
+#food,
+.lift {
+    scroll-margin-top: calc(64px + env(safe-area-inset-top));
 }
 
 .disclaimer,
@@ -206,11 +217,16 @@
     width: 5.5rem;
     min-height: 44px;
     padding: 8px;
-    font-size: 18px;
+    font-size: 16px;
     font-family: inherit;
     border: 3px solid #000;
     background: #f2f2e8;
     color: #111;
+}
+
+input[type="range"] {
+    width: 100%;
+    min-height: 44px;
 }
 
 .hint,
@@ -261,11 +277,83 @@ td {
     display: none;
 }
 
-@media (max-width: 700px) {
-    .day-switch {
-        top: 56px;
-    }
+.rules {
+    max-width: 720px;
+}
 
+.chat-log {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 720px;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.chat-line {
+    background: #1a1a1a;
+    border: 3px solid #000;
+    padding: 10px;
+}
+
+.chat-line p,
+.meme-card p {
+    margin: 6px 0;
+    overflow-wrap: anywhere;
+}
+
+.field textarea,
+.card textarea,
+.card input[type="text"],
+.card input[type="email"],
+.card input[type="password"],
+.card input[type="file"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    font-size: 18px;
+    font-family: inherit;
+    border: 3px solid #000;
+    background: #f2f2e8;
+    color: #111;
+}
+
+.field textarea,
+.card textarea {
+    min-height: 96px;
+}
+
+.text-btn {
+    background: transparent;
+    color: #8eabff;
+    border: none;
+    min-height: 44px;
+    padding: 10px 0;
+    font: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.meme-grid {
+    display: grid;
+    gap: 12px;
+    max-width: 720px;
+}
+
+.meme-card img,
+.avatar {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #000;
+    border: 3px solid #000;
+}
+
+.avatar {
+    max-width: 160px;
+}
+
+@media (max-width: 900px) {
     .page h1,
     .program-content h1 {
         font-size: 26px;
@@ -273,6 +361,89 @@ td {
 
     .lift h3 {
         font-size: 20px;
+    }
+
+    .day-switch {
+        top: calc(52px + env(safe-area-inset-top));
+        z-index: 8;
+        padding-bottom: 10px;
+    }
+
+    #session,
+    #overview,
+    #progression,
+    #food,
+    .lift {
+        scroll-margin-top: calc(168px + env(safe-area-inset-top));
+    }
+
+    .card,
+    .panel,
+    .lift,
+    .warmup,
+    .output-box,
+    .warn-banner,
+    .disclaimer,
+    .deload,
+    .superset,
+    .table-wrap,
+    .chat-log,
+    .meme-grid {
+        max-width: 100%;
+    }
+
+    .table-wrap {
+        overflow: visible;
+    }
+
+    table.stack,
+    .activity-table {
+        display: block;
+    }
+
+    table.stack thead,
+    .activity-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+    }
+
+    table.stack tr,
+    .activity-table tr {
+        display: block;
+        margin: 0 0 12px;
+        border: 3px solid #000;
+        background: #1a1a1a;
+        padding: 8px 10px;
+    }
+
+    table.stack th,
+    table.stack td,
+    .activity-table td {
+        display: block;
+        border: none;
+        padding: 4px 0;
+    }
+
+    table.stack td::before,
+    .activity-table td::before {
+        content: attr(data-label);
+        display: block;
+        color: #8eabff;
+        font-size: 13px;
+    }
+
+    .split-fields {
+        flex-direction: column;
+    }
+
+    img,
+    canvas,
+    svg {
+        max-width: 100%;
+        height: auto;
     }
 }
 
