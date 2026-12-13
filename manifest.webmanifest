@@ -1,7 +1,7 @@
 {
   "name": "Broscience",
   "short_name": "Broscience",
-  "description": "Training, calculators, and the gym programme.",
+  "description": "Build a gym programme, log your sets, and use the group chat.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

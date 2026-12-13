@@ -1,5 +1,6 @@
 import { esc } from "./html.js";
 import { mergeRemoteLogs, pushProgrammeSession } from "./programme-sync.js";
+import { renderUserProgramme } from "./user-programme.js";
 import { isPressingMovement, suggestLoad, workingKg } from "./progression.js";
 import { readJSON, writeJSON } from "./store.js";
 import { getUnits, kgToLb, lbToKg, mountUnitToggle, round1, weightLabel } from "./units.js";
@@ -678,6 +679,11 @@ function render(root, data, state) {
 async function init() {
     const root = document.getElementById("app");
     if (!root) return;
+    try {
+        if (await renderUserProgramme(root)) return;
+    } catch (err) {
+        /* The built-in template still loads. */
+    }
     try {
         const response = await fetch(new URL("../data/programme.json", import.meta.url));
         if (!response.ok) throw new Error("load failed");
