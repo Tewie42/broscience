@@ -65,19 +65,34 @@ if (root) {
     let label = "";
 
     const paint = () => {
+        const open = document.body.classList.contains("nav-open");
         root.innerHTML = `
-            <a class="logo" href="index.html">BROSCIENCE</a>
-            ${LINKS.map(linkHtml).join("")}
-            <div class="auth-section">${authHtml(session)}</div>
+            <div class="nav-bar">
+                <a class="logo" href="index.html">BROSCIENCE</a>
+                <button type="button" class="nav-toggle" aria-expanded="${open ? "true" : "false"}" aria-controls="nav-panel">${open ? "Close" : "Menu"}</button>
+            </div>
+            <div id="nav-panel" class="nav-panel">
+                ${LINKS.map(linkHtml).join("")}
+                <div class="auth-section">${authHtml(session)}</div>
+            </div>
         `;
         const who = root.querySelector("[data-who]");
         if (who) who.textContent = label;
     };
 
     root.addEventListener("click", async (event) => {
+        const toggle = event.target.closest(".nav-toggle");
+        if (toggle) {
+            const open = document.body.classList.toggle("nav-open");
+            toggle.setAttribute("aria-expanded", open ? "true" : "false");
+            toggle.textContent = open ? "Close" : "Menu";
+            return;
+        }
+        if (event.target.closest("a")) document.body.classList.remove("nav-open");
         const button = event.target.closest("[data-logout]");
         if (!button) return;
         event.preventDefault();
+        document.body.classList.remove("nav-open");
         try {
             const supabase = await getSupabase();
             if (supabase) await supabase.auth.signOut();

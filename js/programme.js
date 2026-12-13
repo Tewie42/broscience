@@ -322,8 +322,8 @@ function renderOverview(data, today) {
     const rows = (data.weeklySchedule || []).map((item) => `
         <tr${item.day === today ? " class=\"today-row\"" : ""}>
             <th>${esc(item.day)}${item.day === today ? " · today" : ""}</th>
-            <td>${esc(item.morning)}</td>
-            <td>${esc(item.evening)}</td>
+            <td data-label="Morning">${esc(item.morning)}</td>
+            <td data-label="Evening">${esc(item.evening)}</td>
         </tr>
     `).join("");
     return `
@@ -331,7 +331,7 @@ function renderOverview(data, today) {
             <h2>Weekly overview</h2>
             <p>${esc(data.evening?.rules || "")}</p>
             <div class="table-wrap">
-                <table>
+                <table class="stack">
                     <thead><tr><th>Day</th><th>Morning</th><th>Evening</th></tr></thead>
                     <tbody>${rows}</tbody>
                 </table>
