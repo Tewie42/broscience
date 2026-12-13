@@ -143,6 +143,16 @@ body {
     box-shadow: 0 6px #00b33c;
 }
 
+.nav-user {
+    color: #7dffa8;
+    font-size: 12px;
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: center;
+}
+
 .nav-btn:focus-visible,
 button:focus-visible,
 a:focus-visible,

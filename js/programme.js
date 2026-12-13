@@ -1,4 +1,5 @@
 import { esc } from "./html.js";
+import { mergeRemoteLogs, pushProgrammeSession } from "./programme-sync.js";
 import { isPressingMovement, suggestLoad, workingKg } from "./progression.js";
 import { readJSON, writeJSON } from "./store.js";
 import { getUnits, kgToLb, lbToKg, mountUnitToggle, round1, weightLabel } from "./units.js";
@@ -601,6 +602,8 @@ function bind(root, data, state) {
                 return null;
             }
             if (status && !status.textContent) status.textContent = "Saved on this device.";
+            const saved = (fresh.exercises[key] || []).find((item) => item.date === state.date && item.week === state.week);
+            pushProgrammeSession(key, saved || { date: state.date, week: state.week, sets: [] });
             paintMeta(card, fresh, state);
             return fresh;
         };
@@ -688,6 +691,8 @@ async function init() {
             day: weekdayKey(new Date()),
             week: Number.isInteger(savedWeek) && savedWeek >= 1 && savedWeek <= maxWeek ? savedWeek : 1
         };
+        const merged = await mergeRemoteLogs(loadStore());
+        if (merged.changed) writeJSON(LOG_KEY, merged.store);
         render(root, data, state);
     } catch (err) {
         root.textContent = "Could not load the programme. Check data/programme.json.";

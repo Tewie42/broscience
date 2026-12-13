@@ -1,0 +1,53 @@
+# Supabase setup for Broscience
+
+The site stays static. Accounts, chat, and memes talk to the Supabase project `irxpmisvqfcbtrzrwhka`. The publishable key is missing on purpose. Until it is pasted in, every community page says **Community features not set up yet.**
+
+Do not put the service-role key in the repo, in GitHub, or in any file the site loads.
+
+## 1. Paste the publishable key
+
+In the Supabase dashboard open **Project Settings → API Keys**. Copy the **publishable** key (the anon key). Open `js/supabase-config.js` and replace only this value:
+
+```js
+export const SUPABASE_PUBLISHABLE_KEY = "PASTE_PUBLISHABLE_KEY_HERE";
+```
+
+Leave `SUPABASE_URL` as `https://irxpmisvqfcbtrzrwhka.supabase.co`. Commit that change if you want GitHub Pages to pick it up. The publishable key is meant to be public. Row Level Security is what keeps data private.
+
+## 2. Run the SQL
+
+In the dashboard open **SQL Editor → New query**. Paste the entire file `supabase/migrations/20261128120000_community.sql` and run it. It is safe to run again.
+
+That file creates:
+
+- `profiles`, filled by a trigger when someone signs up
+- `messages` (500 character limit, one general room, realtime, rate limit)
+- `reports`
+- `memes`, `meme_likes`, and the public `memes` storage bucket (2 MB, images, each user uploads only into their own folder)
+- `programme_logs` for optional set-log sync
+- RLS policies and grants for `anon` and `authenticated`
+
+Confirm **Data API** is on, and that new tables keep **RLS enabled**. This project should keep automatic grants off; the SQL grants the roles it needs.
+
+## 3. Auth settings
+
+**Authentication → Sign In / Providers → Email**
+
+- Email provider: on
+- Confirm email: on
+- Minimum password length: 8
+
+**Authentication → URL Configuration**
+
+- Site URL: `https://tewie42.github.io/broscience/`
+- Redirect URLs, add each of these:
+  - `https://tewie42.github.io/broscience/`
+  - `https://tewie42.github.io/broscience/**`
+
+Open confirmation and password-reset links in the same browser you used to sign up. The client stores a short-lived code there.
+
+## 4. What you do by hand after that
+
+Reports show up in **Table Editor → reports**. There is no admin screen. Delete a user's auth account from **Authentication → Users** if you need to remove them; their profile, messages, memes, and logs go with them.
+
+Realtime for chat is turned on by the SQL (the `messages` table is added to the `supabase_realtime` publication). If live updates never arrive, open **Database → Publications → supabase_realtime** and make sure `messages` is listed.
