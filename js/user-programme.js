@@ -1,7 +1,7 @@
 import { getUnits, lbToKg, weightLabel } from "./units.js";
 import { readJSON, writeJSON } from "./store.js";
 import { pushProgrammeSession } from "./programme-sync.js";
-import { loadActiveProgramme } from "./programme-data.js";
+import { loadTrainingProgramme } from "./programme-data.js";
 
 const LOG_KEY = "broscience.programme.logs.v1";
 
@@ -23,8 +23,9 @@ function loadStore() {
 }
 
 export async function renderUserProgramme(root) {
-    const programme = await loadActiveProgramme();
-    if (!programme) return false;
+    const training = await loadTrainingProgramme();
+    if (!training) return false;
+    const programme = training.programme;
     const date = today();
     const store = loadStore();
     let dayId = programme.days[0]?.id || "";
@@ -35,7 +36,9 @@ export async function renderUserProgramme(root) {
         const title = document.createElement("h1");
         title.textContent = programme.name;
         const note = document.createElement("p");
-        note.textContent = programme.description || "Your active programme.";
+        note.textContent = training.source === "shared"
+            ? `${programme.description || "Shared programme."} Log sets on this phone, or copy it from the library to make it yours.`
+            : (programme.description || "Your active programme.");
         const days = document.createElement("div");
         days.className = "tool-row";
         programme.days.forEach((item) => {

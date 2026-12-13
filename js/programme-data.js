@@ -3,6 +3,12 @@ import { getSupabase, isCommunityConfigured } from "./supabase-client.js";
 const LOCAL_KEY = "broscience.my-programmes.v1";
 const DEMO_KEY = "broscience.programmeDemo";
 const BUILTIN_ID = "builtin";
+const TEMPLATE_NAME = "Tewie's program";
+
+export function sameProgrammeName(left, right) {
+    const normal = (value) => String(value || "").trim().toLowerCase().replace(/[’‘]/g, "'");
+    return normal(left) === normal(right);
+}
 
 export function tablesMissing(error) {
     if (!error) return false;
@@ -122,7 +128,7 @@ function fromRows(row) {
         description: row.description || "",
         shared: Boolean(row.shared),
         isActive: Boolean(row.is_active),
-        author: profile.display_name || profile.username || "Member",
+        author: profile.display_name || profile.username || (sameProgrammeName(row.name, TEMPLATE_NAME) ? "Tewie" : "Member"),
         builtin: false,
         days: (row.programme_days || []).map((day) => ({
             id: day.id,
@@ -283,7 +289,7 @@ export async function libraryState() {
     if (where === "remote") {
         try {
             const remote = await remoteShared();
-            const items = remote.some((item) => item.name === builtin.name)
+            const items = remote.some((item) => sameProgrammeName(item.name, builtin.name))
                 ? remote.map(summary)
                 : [builtin, ...remote.map(summary)];
             return { comingSoon: false, phonePreview: false, items };
@@ -374,6 +380,20 @@ export async function copyProgramme(id) {
     copy.persisted = false;
     await persist(copy);
     return { programme: copy };
+}
+
+export async function loadTrainingProgramme() {
+    const active = await loadActiveProgramme();
+    if (active) return { programme: active, source: "active" };
+    if (await backend() !== "remote") return null;
+    try {
+        const shared = await remoteShared();
+        const template = shared.find((item) => sameProgrammeName(item.name, TEMPLATE_NAME));
+        if (!template) return null;
+        return { programme: template, source: "shared" };
+    } catch (err) {
+        return null;
+    }
 }
 
 export async function loadActiveProgramme() {
