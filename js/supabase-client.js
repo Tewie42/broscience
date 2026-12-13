@@ -54,8 +54,16 @@ export function getSupabase() {
     return clientPromise;
 }
 
+// Host comes from the open page, so broscience.fit and /broscience/ on GitHub Pages both work.
 export function pageUrl(file) {
-    return new URL(file, window.location.href).href.split("#")[0].split("?")[0];
+    const here = new URL(window.location.href);
+    const directory = here.pathname.endsWith("/")
+        ? here.pathname
+        : here.pathname.slice(0, here.pathname.lastIndexOf("/") + 1);
+    const url = new URL(directory + String(file || "").replace(/^\//, ""), here.origin);
+    url.search = "";
+    url.hash = "";
+    return url.href;
 }
 
 export function safeProjectUrl(value) {

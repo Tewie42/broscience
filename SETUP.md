@@ -39,9 +39,12 @@ Confirm **Data API** is on, and that new tables keep **RLS enabled**. This proje
 
 **Authentication → URL Configuration**
 
-- Site URL: `https://tewie42.github.io/broscience/`
-- Redirect URLs, add each of these:
-  - `https://tewie42.github.io/broscience/`
+Confirmation and password-reset links are built in the browser from `window.location.origin` plus the directory the page was opened from, then `login.html`. On https://broscience.fit/ that is `https://broscience.fit/login.html`. On the GitHub Pages address it stays under `/broscience/`. Supabase rejects the link unless that host is in the allow list.
+
+- Site URL: `https://broscience.fit/`
+- Redirect URLs:
+  - `https://broscience.fit/**`
+  - `https://www.broscience.fit/**`
   - `https://tewie42.github.io/broscience/**`
 
 Open confirmation and password-reset links in the same browser you used to sign up. The client stores a short-lived code there.
