@@ -4,6 +4,7 @@ import { getSupabase, isCommunityConfigured } from "./supabase-client.js";
 const LINKS = [
     { href: "index.html", label: "Home" },
     { href: "programme.html", label: "My Programme" },
+    { href: "library.html", label: "Library" },
     { href: "program.html", label: "Program Builder" },
     { href: "training-tracker.html", label: "Training Tracker" },
     { href: "calorie.html", label: "Calorie Calculator" },

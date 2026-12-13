@@ -49,7 +49,11 @@ Confirmation and password-reset links are built in the browser from `window.loca
 
 Open confirmation and password-reset links in the same browser you used to sign up. The client stores a short-lived code there.
 
-## 4. What you do by hand after that
+## 4. Programme library
+
+Run `supabase/migrations/20261213160000_programmes.sql`, then optionally `supabase/seed/tewie-program.sql` after you replace `PASTE_USER_ID_HERE` with your user id. Details are in `supabase/README.md`. The site keeps working if you have not run it yet.
+
+## 5. What you do by hand after that
 
 Reports show up in **Table Editor → reports**. There is no admin screen. Delete a user's auth account from **Authentication → Users** if you need to remove them; their profile, messages, memes, and logs go with them.
 

@@ -1,0 +1,142 @@
+import { getUnits, lbToKg, weightLabel } from "./units.js";
+import { readJSON, writeJSON } from "./store.js";
+import { pushProgrammeSession } from "./programme-sync.js";
+import { loadActiveProgramme } from "./programme-data.js";
+
+const LOG_KEY = "broscience.programme.logs.v1";
+
+function today() {
+    const date = new Date();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${date.getFullYear()}-${month}-${day}`;
+}
+
+function logKey(programmeId, exerciseId) {
+    return `custom|${programmeId}|${exerciseId}`;
+}
+
+function loadStore() {
+    const data = readJSON(LOG_KEY, { exercises: {} });
+    if (!data.exercises) data.exercises = {};
+    return data;
+}
+
+export async function renderUserProgramme(root) {
+    const programme = await loadActiveProgramme();
+    if (!programme) return false;
+    const date = today();
+    const store = loadStore();
+    let dayId = programme.days[0]?.id || "";
+
+    const paint = () => {
+        const day = programme.days.find((item) => item.id === dayId) || programme.days[0];
+        root.replaceChildren();
+        const title = document.createElement("h1");
+        title.textContent = programme.name;
+        const note = document.createElement("p");
+        note.textContent = programme.description || "Your active programme.";
+        const days = document.createElement("div");
+        days.className = "tool-row";
+        programme.days.forEach((item) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "chip";
+            button.textContent = item.name;
+            button.setAttribute("aria-pressed", item.id === day?.id ? "true" : "false");
+            button.addEventListener("click", () => {
+                dayId = item.id;
+                paint();
+            });
+            days.append(button);
+        });
+        root.append(title, note, days);
+        if (!day) {
+            const empty = document.createElement("p");
+            empty.textContent = "This programme has no days yet.";
+            root.append(empty);
+            return;
+        }
+        day.exercises.forEach((exercise) => {
+            const card = document.createElement("article");
+            card.className = "card";
+            const heading = document.createElement("h2");
+            heading.textContent = exercise.name;
+            card.append(heading);
+            if (exercise.notes) {
+                const notes = document.createElement("p");
+                notes.className = "fine";
+                notes.textContent = exercise.notes;
+                card.append(notes);
+            }
+            const key = logKey(programme.id, exercise.id);
+            const current = (store.exercises[key] || []).find((item) => item.date === date && item.week === 1);
+            const count = Math.min(20, Math.max(1, Number(exercise.sets) || 1));
+            for (let index = 0; index < count; index += 1) {
+                const row = document.createElement("div");
+                row.className = "set-row";
+                const label = document.createElement("span");
+                label.textContent = `Set ${index + 1}`;
+                const weight = document.createElement("input");
+                weight.type = "text";
+                weight.inputMode = "decimal";
+                weight.autocomplete = "off";
+                weight.setAttribute("aria-label", `${exercise.name} set ${index + 1} weight`);
+                weight.value = current?.sets?.[index]?.entered || "";
+                const unit = document.createElement("span");
+                unit.textContent = weightLabel();
+                const reps = document.createElement("input");
+                reps.type = "text";
+                reps.inputMode = "numeric";
+                reps.autocomplete = "off";
+                reps.setAttribute("aria-label", `${exercise.name} set ${index + 1} reps`);
+                reps.value = current?.sets?.[index]?.reps || "";
+                const repsLabel = document.createElement("span");
+                repsLabel.textContent = "reps";
+                const save = () => {
+                    const sets = [];
+                    card.querySelectorAll(".set-row").forEach((line, setIndex) => {
+                        const inputs = line.querySelectorAll("input");
+                        const entered = inputs[0].value.trim();
+                        const amount = Number(entered);
+                        const units = getUnits();
+                        sets[setIndex] = {
+                            entered,
+                            unit: units,
+                            kg: entered === "" || !Number.isFinite(amount) ? null : (units === "imperial" ? lbToKg(amount) : amount),
+                            reps: inputs[1].value.trim()
+                        };
+                    });
+                    const fresh = loadStore();
+                    const list = fresh.exercises[key] || [];
+                    const entry = { date, week: 1, sets };
+                    const existing = list.findIndex((item) => item.date === date && item.week === 1);
+                    if (existing === -1) list.push(entry);
+                    else list[existing] = entry;
+                    fresh.exercises[key] = list;
+                    writeJSON(LOG_KEY, fresh);
+                    Object.assign(store, fresh);
+                    pushProgrammeSession(key, entry);
+                };
+                weight.addEventListener("input", save);
+                reps.addEventListener("input", save);
+                row.append(label, weight, unit, reps, repsLabel);
+                card.append(row);
+            }
+            const target = document.createElement("p");
+            target.className = "fine";
+            target.textContent = exercise.reps ? `Plan: ${exercise.sets} × ${exercise.reps}` : "";
+            card.append(target);
+            root.append(card);
+        });
+        const library = document.createElement("p");
+        const libraryLink = document.createElement("a");
+        libraryLink.href = "library.html";
+        libraryLink.textContent = "Programme library";
+        library.append(libraryLink);
+        root.append(library);
+    };
+
+    paint();
+    return true;
+}

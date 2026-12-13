@@ -1,7 +1,7 @@
 {
   "name": "Broscience",
   "short_name": "Broscience",
-  "description": "Tewie's program: a free gym plan, set logging, and the group chat.",
+  "description": "Build a gym programme, log your sets, and use the group chat.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
