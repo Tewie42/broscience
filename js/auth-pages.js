@@ -7,6 +7,7 @@ import {
     setupMessage
 } from "./supabase-client.js";
 import { compressImage } from "./images.js";
+import { generateStrongPassword } from "./password.js";
 
 const USERNAME = /^[A-Za-z0-9_]{3,20}$/;
 
@@ -62,6 +63,116 @@ function linkLine(href, label) {
     a.textContent = label;
     p.append(a);
     return p;
+}
+
+function eyeIcon(hidden) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", "22");
+    svg.setAttribute("height", "22");
+    svg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("fill", "currentColor");
+    path.setAttribute("d", hidden
+        ? "M3.3 2.3 2 3.6l3.2 3.2A12.6 12.6 0 0 0 1 12c1.8 4.2 6.1 7 11 7 2 0 3.9-.5 5.6-1.4l3.1 3.1 1.3-1.3L3.3 2.3zM12 17c-3.7 0-7-2.2-8.6-5 .7-1.2 1.7-2.3 2.9-3.1l2.1 2.1A4 4 0 0 0 12 16c.4 0 .8 0 1.1-.1l1.6 1.6c-.8.3-1.7.5-2.7.5zm9.6-2.2-1.5-1.5c.6-.7 1.1-1.5 1.5-2.3-1.6-2.8-4.9-5-8.6-5-.7 0-1.3.1-1.9.2l-1.7-1.7C10.2 4.2 11.1 4 12 4c4.9 0 9.2 2.8 11 7-.5 1.2-1.2 2.3-2 3.3z"
+        : "M12 5C7.1 5 2.8 7.8 1 12c1.8 4.2 6.1 7 11 7s9.2-2.8 11-7c-1.8-4.2-6.1-7-11-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8z");
+    svg.append(path);
+    return svg;
+}
+
+let passwordHintId = 0;
+
+function passwordTools(inputs) {
+    inputs.forEach((node) => {
+        node.spellcheck = false;
+        node.autocapitalize = "off";
+        if (!node.autocomplete) node.autocomplete = "new-password";
+    });
+
+    const wrap = document.createElement("div");
+    wrap.className = "password-tools";
+    const hintId = `password-hint-${passwordHintId}`;
+    passwordHintId += 1;
+
+    const suggest = document.createElement("button");
+    suggest.type = "button";
+    suggest.className = "chip suggest-password";
+    suggest.textContent = "Suggest strong password";
+
+    const hint = document.createElement("p");
+    hint.className = "fine password-hint";
+    hint.id = hintId;
+    hint.textContent = "Save it in your password manager. This page does not store it.";
+
+    const actions = document.createElement("div");
+    actions.className = "password-actions";
+    actions.hidden = true;
+
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "chip";
+    const toggleLabel = document.createElement("span");
+
+    const copy = document.createElement("button");
+    copy.type = "button";
+    copy.className = "chip";
+    copy.textContent = "Copy";
+
+    const live = document.createElement("p");
+    live.className = "password-live";
+    live.setAttribute("aria-live", "polite");
+
+    const setVisible = (shown) => {
+        inputs.forEach((node) => {
+            node.type = shown ? "text" : "password";
+        });
+        toggle.setAttribute("aria-pressed", shown ? "true" : "false");
+        toggle.setAttribute("aria-label", shown ? "Hide password" : "Show password");
+        toggleLabel.textContent = shown ? "Hide" : "Show";
+        toggle.replaceChildren(eyeIcon(!shown), toggleLabel);
+    };
+
+    suggest.addEventListener("click", () => {
+        const value = generateStrongPassword();
+        inputs.forEach((node) => {
+            node.value = value;
+        });
+        actions.hidden = false;
+        setVisible(true);
+        live.textContent = "";
+    });
+
+    toggle.addEventListener("click", () => {
+        setVisible(inputs[0].type === "password");
+    });
+
+    copy.addEventListener("click", async () => {
+        const value = inputs[0].value;
+        if (!value) return;
+        let copied = false;
+        try {
+            await navigator.clipboard.writeText(value);
+            copied = true;
+        } catch (err) {
+            copied = false;
+        }
+        live.textContent = copied ? "Copied" : "Could not copy. Select the password and copy it.";
+        if (copied) {
+            window.setTimeout(() => {
+                if (live.textContent === "Copied") live.textContent = "";
+            }, 2000);
+        }
+    });
+
+    inputs.forEach((node) => {
+        const described = node.getAttribute("aria-describedby");
+        node.setAttribute("aria-describedby", described ? `${described} ${hintId}` : hintId);
+    });
+
+    setVisible(false);
+    actions.append(toggle, copy, live);
+    wrap.append(suggest, hint, actions);
+    return wrap;
 }
 
 async function init() {
@@ -139,7 +250,7 @@ async function renderLogin(root, supabase) {
     const newPassword = input("password", "password", "new-password");
     newPassword.minLength = 8;
     const nextStatus = statusNode();
-    next.append(field("New password", newPassword), button("Save new password"), nextStatus);
+    next.append(field("New password", newPassword), passwordTools([newPassword]), button("Save new password"), nextStatus);
     next.addEventListener("submit", async (event) => {
         event.preventDefault();
         const { error } = await supabase.auth.updateUser({ password: newPassword.value });
@@ -190,6 +301,7 @@ function renderSignup(root, supabase) {
         field("Username (letters, numbers, underscore)", username),
         field("Display name (optional)", display),
         field("Password", password),
+        passwordTools([password]),
         button("Sign up"),
         status
     );
