@@ -141,20 +141,24 @@ function fromRows(row) {
     return sortParts(programme);
 }
 
-const NEST = "id, name, description, shared, is_active, owner_id, profiles(username, display_name), programme_days(id, name, position, programme_exercises(id, name, sets, reps, notes, position))";
+const WITH_AUTHOR = "id, name, description, shared, is_active, owner_id, profiles(username, display_name), programme_days(id, name, position, programme_exercises(id, name, sets, reps, notes, position))";
+const WITHOUT_AUTHOR = "id, name, description, shared, is_active, owner_id, programme_days(id, name, position, programme_exercises(id, name, sets, reps, notes, position))";
+
+async function remoteRows(apply) {
+    const supabase = await getSupabase();
+    const { data: auth } = await supabase.auth.getSession();
+    const columns = auth.session ? WITH_AUTHOR : WITHOUT_AUTHOR;
+    const result = await apply(supabase.from("programmes").select(columns));
+    if (result.error) throw result.error;
+    return (result.data || []).map(fromRows);
+}
 
 async function remoteMine(ownerId) {
-    const supabase = await getSupabase();
-    const { data, error } = await supabase.from("programmes").select(NEST).eq("owner_id", ownerId);
-    if (error) throw error;
-    return (data || []).map(fromRows);
+    return remoteRows((query) => query.eq("owner_id", ownerId));
 }
 
 async function remoteShared() {
-    const supabase = await getSupabase();
-    const { data, error } = await supabase.from("programmes").select(NEST).eq("shared", true);
-    if (error) throw error;
-    return (data || []).map(fromRows);
+    return remoteRows((query) => query.eq("shared", true));
 }
 
 async function replaceChildren(supabase, programme) {
