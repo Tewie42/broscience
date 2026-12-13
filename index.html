@@ -4,43 +4,141 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#0d0d0d">
+    <meta name="description" content="Tewie's program is a free 5-day gym plan, a set log that stays on your phone, and a chat and meme wall when you want the group.">
+    <link rel="canonical" href="https://broscience.fit/">
+    <meta property="og:title" content="Tewie's program · Broscience">
+    <meta property="og:description" content="A free 5-day gym plan, set logging, and a chat and meme wall. No subscription.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://broscience.fit/">
+    <meta property="og:image" content="https://broscience.fit/icons/icon-512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Tewie's program · Broscience">
+    <meta name="twitter:description" content="A free 5-day gym plan, set logging, and a chat and meme wall. No subscription.">
+    <meta name="twitter:image" content="https://broscience.fit/icons/icon-512.png">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="apple-touch-icon" href="icons/icon-192.png">
-    <title>Broscience</title>
+    <title>Tewie's program · Broscience</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230d0d0d'/%3E%3Cpath fill='%234b76ff' d='M3 13V3h2.2v7.2H11V3h2v10H3z'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="css/homepage.css">
     <link rel="stylesheet" href="css/modal.css">
+    <link rel="stylesheet" href="css/landing.css">
 </head>
 <body>
     <aside class="sidebar" data-nav></aside>
-
-    <div class="main-content">
-        <div class="welcome-box">
-            <h1>Welcome to Broscience</h1>
-            <p>Putting the science in Broscience.</p>
-        </div>
-    </div>
-
-    <div class="modal-overlay" id="entryModal">
-        <div class="modal-panel">
-            <h2 class="modal-title">Choose Your Path</h2>
-            <div class="modal-left">
-                <div class="section-label">Identity</div>
-                <button class="keycap" id="broBtn" type="button" aria-pressed="false">BRO</button>
-                <button class="keycap" id="brodetteBtn" type="button" aria-pressed="false">BRODETTE</button>
-                <div class="section-label">Units</div>
-                <button class="keycap" id="metricBtn" type="button" aria-pressed="false">METRIC</button>
-                <button class="keycap" id="imperialBtn" type="button" aria-pressed="false">IMPERIAL</button>
+    <main class="page landing">
+        <section class="hero">
+            <p class="eyebrow">Free gym programme</p>
+            <h1>Train on Tewie's program.</h1>
+            <p class="lede">A 5-day lift plan, a log that stays on your phone, and a chat and meme wall if you want the group. Putting the science in broscience, loosely.</p>
+            <div class="cta-row">
+                <a class="landing-cta" href="programme.html">Start the programme</a>
+                <a class="landing-cta secondary" href="signup.html">Create a free account</a>
             </div>
-            <p class="modal-error" id="modalError" hidden></p>
-            <div class="modal-bottom">
-                <button class="link-btn" id="anonBtn" type="button">Anonymous Sesh</button>
-                <a class="link-btn red" href="login.html">Log In</a>
-                <a class="link-btn green" href="signup.html">Sign Up</a>
-            </div>
-        </div>
-    </div>
+        </section>
 
+        <section class="band" aria-labelledby="get-heading">
+            <h2 id="get-heading">What you get</h2>
+            <div class="card-grid">
+                <article class="offer">
+                    <h3>The programme</h3>
+                    <p>Five days, a short warm-up, and a swap when a press feels wrong. Shoulder warning included, because ego is not a physio.</p>
+                </article>
+                <article class="offer">
+                    <h3>The log</h3>
+                    <p>Write the weight and the reps. They stay on this device. Easy, Good, or Grinder can suggest the next load.</p>
+                </article>
+                <article class="offer">
+                    <h3>The chat</h3>
+                    <p>One room, after you sign up. Be decent. You can delete your own messages and report the rest.</p>
+                </article>
+                <article class="offer">
+                    <h3>The memes</h3>
+                    <p>Pictures the group posts. Likes, a size limit, and a report button. The plan itself does not need an account.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="band" aria-labelledby="steps-heading">
+            <h2 id="steps-heading">How it works</h2>
+            <ol class="steps">
+                <li>
+                    <span>1</span>
+                    <div>
+                        <h3>Open today's session</h3>
+                        <p>The programme already knows the day. Warm up, then the lifts.</p>
+                    </div>
+                </li>
+                <li>
+                    <span>2</span>
+                    <div>
+                        <h3>Log the sets you did</h3>
+                        <p>Not the sets you meant to do. The phone keeps them.</p>
+                    </div>
+                </li>
+                <li>
+                    <span>3</span>
+                    <div>
+                        <h3>Sign up for the room</h3>
+                        <p>Chat and memes need an account. The plan does not.</p>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <section class="band preview" aria-labelledby="room-heading">
+            <h2 id="room-heading">The room, not a review</h2>
+            <p>No member count and no quotes from people who did not write them. This is what is actually there.</p>
+            <div class="preview-grid">
+                <article class="offer">
+                    <h3>Chat rule</h3>
+                    <p>One room. No harassment, slurs, threats, or sexual content. Report what breaks that.</p>
+                </article>
+                <article class="offer">
+                    <h3>Meme wall</h3>
+                    <p>Images only, posted into your own folder, with likes and a way to report one.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="band session landing-session modal-overlay" id="entryModal" aria-labelledby="session-heading">
+            <div class="modal-panel">
+                <div class="modal-left">
+                    <h2 id="session-heading">For the calculators</h2>
+                    <p class="session-note">Bro or brodette picks the calorie estimate. Metric or imperial is the unit everywhere else. You can change both later.</p>
+                    <div class="section-label">Identity</div>
+                    <button class="keycap" id="broBtn" type="button" aria-pressed="false">BRO</button>
+                    <button class="keycap" id="brodetteBtn" type="button" aria-pressed="false">BRODETTE</button>
+                    <div class="section-label">Units</div>
+                    <button class="keycap" id="metricBtn" type="button" aria-pressed="false">METRIC</button>
+                    <button class="keycap" id="imperialBtn" type="button" aria-pressed="false">IMPERIAL</button>
+                </div>
+                <p class="modal-error" id="modalError" hidden></p>
+                <div class="modal-bottom">
+                    <button class="link-btn" id="anonBtn" type="button">Save session</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="band closer">
+            <h2>Start with today's session.</h2>
+            <p>The account can wait until you want to talk.</p>
+            <div class="cta-row">
+                <a class="landing-cta" href="programme.html">Start the programme</a>
+                <a class="landing-cta secondary" href="login.html">Log in</a>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+            <p>Broscience · Tewie's program</p>
+            <nav aria-label="Footer">
+                <a href="programme.html">Programme</a>
+                <a href="signup.html">Sign up</a>
+                <a href="login.html">Log in</a>
+                <a href="chat.html">Chat</a>
+            </nav>
+            <p class="fine">Training notes, not medical advice. Sharp pain means stop and see a physio.</p>
+        </footer>
+    </main>
     <script type="module" src="js/nav.js"></script>
     <script type="module" src="js/session.js"></script>
 </body>
