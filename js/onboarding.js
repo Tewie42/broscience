@@ -69,6 +69,11 @@ function currentTab() {
     return location.hash === "#checkin" ? "checkin" : "intake";
 }
 
+function redraw(state) {
+    const root = document.getElementById("onboardingApp");
+    if (root) paint(root, state);
+}
+
 async function requireUser(root) {
     if (isIntakeDemo()) return { id: "demo-user", demo: true };
     if (!isCommunityConfigured()) {
@@ -260,7 +265,7 @@ function renderIntake(root, state) {
     mountUnitToggle(unitSlot, () => {
         const draft = readForm();
         state.intake = { ...state.intake, ...draft };
-        paint(root, state);
+        redraw(state);
     });
 }
 
@@ -414,7 +419,7 @@ function renderCheckin(root, state) {
             const freshChecks = await loadCheckins();
             state.intake = freshIntake.intake;
             state.checkins = freshChecks.checkins;
-            paint(root, state);
+            redraw(state);
         } catch (err) {
             error.hidden = false;
             error.textContent = err.message || "Could not save that check-in.";
@@ -422,7 +427,7 @@ function renderCheckin(root, state) {
         }
     });
     root.append(form);
-    mountUnitToggle(unitSlot, () => paint(root, state));
+    mountUnitToggle(unitSlot, () => redraw(state));
 
     const history = el("section", "card history-card");
     history.append(el("h2", "", "Recent check-ins"));

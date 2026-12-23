@@ -70,10 +70,18 @@
 .onboarding-page input,
 .onboarding-page select,
 .onboarding-page textarea,
-.intake-card input,
-.checkin-card input,
-.intake-card textarea,
-.checkin-card textarea {
+.onboarding-page .field input,
+.onboarding-page .field select,
+.onboarding-page .field textarea,
+.onboarding-page .card input,
+.onboarding-page .card select,
+.onboarding-page .card textarea,
+.onboarding-page .card input[type="text"],
+.onboarding-page .card input[type="date"],
+.onboarding-page .intake-card input,
+.onboarding-page .checkin-card input,
+.onboarding-page .intake-card textarea,
+.onboarding-page .checkin-card textarea {
     color-scheme: dark;
     width: 100%;
     min-height: 48px;
@@ -97,8 +105,9 @@
 
 .onboarding-page input[inputmode="decimal"],
 .onboarding-page input[inputmode="numeric"],
-.onboarding-page input[type="date"] {
-    font-family: "DSEG7-Classic", "Courier New", monospace;
+.onboarding-page .card input[inputmode="decimal"],
+.onboarding-page .card input[inputmode="numeric"] {
+    font-family: inherit;
     font-size: 22px;
 }
 
@@ -149,7 +158,7 @@
 
 .match-name,
 .calc-readout {
-    font-family: "DSEG7-Classic", "Courier New", monospace;
+    font-family: inherit;
     color: #d6ff4a;
     text-shadow: 0 0 6px rgba(214, 255, 74, 0.45);
 }
@@ -211,6 +220,47 @@
 
 .onboarding-page a {
     color: #d6ff4a;
+}
+
+#calculator input,
+#calculator select,
+#calculator textarea,
+#calculator .field input,
+#calculator .field select,
+#calculator .card input,
+#calculator .card select,
+#calculator .card input[type="text"] {
+    color-scheme: dark;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 18px;
+    color: #d6ff4a;
+    -webkit-text-fill-color: #d6ff4a;
+    caret-color: #d6ff4a;
+    background: #000;
+    border: 3px solid #147a38;
+    border-radius: 0;
+}
+
+#calculator input:-webkit-autofill,
+#calculator select:-webkit-autofill {
+    -webkit-text-fill-color: #d6ff4a;
+    box-shadow: 0 0 0 1000px #000 inset;
+}
+
+#calculator select option {
+    color: #d6ff4a;
+    background: #000;
+}
+
+#calculator .chip,
+#calculator .primary {
+    background: #050505;
+    color: #d6ff4a;
+    border: 3px solid #147a38;
 }
 
 @media (max-width: 900px) {

@@ -489,8 +489,9 @@ export function progressSummary(intake, checkins) {
     const currentKg = latest?.weightKg ?? row.currentWeightKg;
     const startKg = row.startingWeightKg ?? currentKg;
     const goalKg = row.goalWeightKg;
-    const deltaKg = latest && previous ? latest.weightKg - previous.weightKg : null;
-    const remainingKg = currentKg != null && goalKg != null ? goalKg - currentKg : null;
+    const baselineKg = previous?.weightKg ?? (latest && startKg != null && startKg !== latest.weightKg ? startKg : null);
+    const deltaKg = latest && baselineKg != null ? latest.weightKg - baselineKg : null;
+    const remainingKg = currentKg != null && goalKg != null ? Math.abs(goalKg - currentKg) : null;
     const show = (kg) => (kg == null ? "—" : `${displayWeight(Math.abs(kg), units)} ${units === "imperial" ? "lb" : "kg"}`);
     const signed = (kg) => {
         if (kg == null) return "—";
@@ -504,7 +505,7 @@ export function progressSummary(intake, checkins) {
         current: show(currentKg),
         goal: show(goalKg),
         delta: signed(deltaKg),
-        remaining: remainingKg == null ? "—" : signed(remainingKg),
+        remaining: remainingKg == null ? "—" : show(remainingKg),
         latestDate: latest?.date || ""
     };
 }
