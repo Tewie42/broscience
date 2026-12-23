@@ -49,10 +49,10 @@ function mainExercises(file, kind) {
     names.forEach((name) => {
         const hit = visuals.lookup(name);
         assert.ok(hit, `${file} exercise did not resolve: ${name}`);
-        assert.match(hit.src, /^assets\/exercises\/[a-z0-9-]+\.webp$/);
+        assert.match(hit.src, /^assets\/exercises\/[a-z0-9-]+\.webp\?v=anime1$/);
         assert.ok(hit.label);
         assert.ok(hit.slug);
-        assertWebp(path.basename(hit.src), name);
+        assertWebp(path.basename(hit.src.split("?")[0]), name);
     });
 });
 

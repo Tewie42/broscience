@@ -1,4 +1,5 @@
-/* Exercise form visuals lookup. Classic script + CommonJS. */
+/* Exercise form visuals lookup. Classic script + CommonJS.
+   Custom anime START/FINISH illustrations (Tewie and Brodette characters). */
 (function (root) {
     "use strict";
 
@@ -438,6 +439,7 @@
 };
 
     const ASSET_DIR = "assets/exercises/";
+    const ASSET_VERSION = "anime1";
 
     function exactKey(name) {
         return String(name || "").trim().toLowerCase();
@@ -463,10 +465,11 @@
     }
 
     function visualFromFile(file) {
-        const slug = String(file || "").replace(/\.webp$/i, "");
+        const clean = String(file || "").split("?")[0];
+        const slug = clean.replace(/\.webp$/i, "");
         const meta = LOOKUP.exercises[slug] || {};
         return {
-            src: ASSET_DIR + (meta.file || file),
+            src: ASSET_DIR + (meta.file || clean) + "?v=" + ASSET_VERSION,
             label: meta.label || slug,
             slug: slug
         };
