@@ -128,7 +128,7 @@ export async function builtinHotelProgramme() {
     return {
         id: HOTEL_ID,
         name,
-        description: `${data.audience || "Hotel room bodyweight plan"}. ${data.daysPerWeek || 3} days, ${data.durationMin || "25-30"} min.`,
+        description: `Zero-equipment hotel room plan. ${data.daysPerWeek || 3} days, ${data.durationMin || "25-30"} min.`,
         author: data.credit || HOTEL_CREDIT,
         credit: data.credit || HOTEL_CREDIT,
         audience: data.audience || "",
