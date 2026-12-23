@@ -1,4 +1,5 @@
-/* Exercise form visuals lookup. Classic script + CommonJS. */
+/* Exercise form visuals lookup. Classic script + CommonJS.
+   START/FINISH photos: yuhonas/free-exercise-db (Unlicense / Public Domain). */
 (function (root) {
     "use strict";
 

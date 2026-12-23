@@ -1,28 +1,49 @@
 {
   "status": "COMPLETE",
   "scope": "Main workout exercises (day exercises + Tewie's evening abs circuit) across data/programme.json, data/hotel-programme.json, data/brodette-built.json. Warm-ups and swap alternatives not included.",
-  "format": "800x450 WebP, 2-panel START | FINISH, dark style",
+  "format": "800x450 WebP, 2-panel START | FINISH, real photos, dark frame",
   "exercises": {
     "back-extension-45": {
       "file": "back-extension-45.webp",
       "label": "45-degree Back Extension",
       "aliases": [
         "45-degree back extension (glute-biased)"
-      ]
+      ],
+      "sourceId": "Hyperextensions_Back_Extensions",
+      "sourceName": "Hyperextensions (Back Extensions)",
+      "sourceImages": [
+        "Hyperextensions_Back_Extensions/0.jpg",
+        "Hyperextensions_Back_Extensions/1.jpg"
+      ],
+      "substitute": false
     },
     "back-squat": {
       "file": "back-squat.webp",
       "label": "Back Squat",
       "aliases": [
         "Back squat"
-      ]
+      ],
+      "sourceId": "Barbell_Squat",
+      "sourceName": "Barbell Squat",
+      "sourceImages": [
+        "Barbell_Squat/0.jpg",
+        "Barbell_Squat/1.jpg"
+      ],
+      "substitute": false
     },
     "barbell-bench-press": {
       "file": "barbell-bench-press.webp",
       "label": "Barbell Bench Press",
       "aliases": [
         "Barbell bench press"
-      ]
+      ],
+      "sourceId": "Barbell_Bench_Press_-_Medium_Grip",
+      "sourceName": "Barbell Bench Press - Medium Grip",
+      "sourceImages": [
+        "Barbell_Bench_Press_-_Medium_Grip/0.jpg",
+        "Barbell_Bench_Press_-_Medium_Grip/1.jpg"
+      ],
+      "substitute": false
     },
     "bulgarian-split-squat": {
       "file": "bulgarian-split-squat.webp",
@@ -30,14 +51,28 @@
       "aliases": [
         "Bulgarian split squat",
         "Bulgarian split squats"
-      ]
+      ],
+      "sourceId": "Smith_Single-Leg_Split_Squat",
+      "sourceName": "Smith Single-Leg Split Squat",
+      "sourceImages": [
+        "Smith_Single-Leg_Split_Squat/0.jpg",
+        "Smith_Single-Leg_Split_Squat/1.jpg"
+      ],
+      "substitute": true
     },
     "cable-external-rotation": {
       "file": "cable-external-rotation.webp",
       "label": "Cable External Rotation",
       "aliases": [
         "Cable external rotation"
-      ]
+      ],
+      "sourceId": "External_Rotation_with_Cable",
+      "sourceName": "External Rotation with Cable",
+      "sourceImages": [
+        "External_Rotation_with_Cable/0.jpg",
+        "External_Rotation_with_Cable/1.jpg"
+      ],
+      "substitute": false
     },
     "chest-supported-row": {
       "file": "chest-supported-row.webp",
@@ -45,35 +80,70 @@
       "aliases": [
         "Chest-supported or seated cable row",
         "Chest-supported or barbell row"
-      ]
+      ],
+      "sourceId": "Dumbbell_Incline_Row",
+      "sourceName": "Dumbbell Incline Row",
+      "sourceImages": [
+        "Dumbbell_Incline_Row/0.jpg",
+        "Dumbbell_Incline_Row/1.jpg"
+      ],
+      "substitute": true
     },
     "close-grip-push-ups": {
       "file": "close-grip-push-ups.webp",
       "label": "Close-grip Push-ups",
       "aliases": [
         "Close-grip push-ups (or desk triceps extensions)"
-      ]
+      ],
+      "sourceId": "Push-Ups_-_Close_Triceps_Position",
+      "sourceName": "Push-Ups - Close Triceps Position",
+      "sourceImages": [
+        "Push-Ups_-_Close_Triceps_Position/0.jpg",
+        "Push-Ups_-_Close_Triceps_Position/1.jpg"
+      ],
+      "substitute": false
     },
     "dead-bug": {
       "file": "dead-bug.webp",
       "label": "Dead Bug",
       "aliases": [
         "Dead bug or curl-up"
-      ]
+      ],
+      "sourceId": "Dead_Bug",
+      "sourceName": "Dead Bug",
+      "sourceImages": [
+        "Dead_Bug/0.jpg",
+        "Dead_Bug/1.jpg"
+      ],
+      "substitute": false
     },
     "dumbbell-push-press": {
       "file": "dumbbell-push-press.webp",
       "label": "Dumbbell Push Press",
       "aliases": [
         "Dumbbell push press (or seated overhead press)"
-      ]
+      ],
+      "sourceId": "Dumbbell_Shoulder_Press",
+      "sourceName": "Dumbbell Shoulder Press",
+      "sourceImages": [
+        "Dumbbell_Shoulder_Press/0.jpg",
+        "Dumbbell_Shoulder_Press/1.jpg"
+      ],
+      "substitute": true
     },
     "ez-bar-curl": {
       "file": "ez-bar-curl.webp",
       "label": "EZ-bar Curl",
       "aliases": [
         "EZ-bar curl"
-      ]
+      ],
+      "sourceId": "EZ-Bar_Curl",
+      "sourceName": "EZ-Bar Curl",
+      "sourceImages": [
+        "EZ-Bar_Curl/0.jpg",
+        "EZ-Bar_Curl/1.jpg"
+      ],
+      "substitute": false
     },
     "face-pulls": {
       "file": "face-pulls.webp",
@@ -81,14 +151,28 @@
       "aliases": [
         "Face pulls",
         "Cable face pulls"
-      ]
+      ],
+      "sourceId": "Face_Pull",
+      "sourceName": "Face Pull",
+      "sourceImages": [
+        "Face_Pull/0.jpg",
+        "Face_Pull/1.jpg"
+      ],
+      "substitute": false
     },
     "goblet-squat": {
       "file": "goblet-squat.webp",
       "label": "Goblet Squat",
       "aliases": [
         "Kettlebell or dumbbell goblet squat"
-      ]
+      ],
+      "sourceId": "Goblet_Squat",
+      "sourceName": "Goblet Squat",
+      "sourceImages": [
+        "Goblet_Squat/0.jpg",
+        "Goblet_Squat/1.jpg"
+      ],
+      "substitute": false
     },
     "hammer-curl": {
       "file": "hammer-curl.webp",
@@ -96,28 +180,56 @@
       "aliases": [
         "Hammer curl",
         "Dumbbell hammer curls"
-      ]
+      ],
+      "sourceId": "Hammer_Curls",
+      "sourceName": "Hammer Curls",
+      "sourceImages": [
+        "Hammer_Curls/0.jpg",
+        "Hammer_Curls/1.jpg"
+      ],
+      "substitute": false
     },
     "hanging-knee-raise": {
       "file": "hanging-knee-raise.webp",
       "label": "Hanging Knee Raise",
       "aliases": [
         "Hanging knee raise or cable crunch"
-      ]
+      ],
+      "sourceId": "Wind_Sprints",
+      "sourceName": "Alternating Hanging Knee Raises",
+      "sourceImages": [
+        "Wind_Sprints/0.jpg",
+        "Wind_Sprints/1.jpg"
+      ],
+      "substitute": true
     },
     "hanging-leg-raises": {
       "file": "hanging-leg-raises.webp",
       "label": "Hanging Leg Raises",
       "aliases": [
         "Hanging leg raises"
-      ]
+      ],
+      "sourceId": "Hanging_Leg_Raise",
+      "sourceName": "Hanging Leg Raise",
+      "sourceImages": [
+        "Hanging_Leg_Raise/0.jpg",
+        "Hanging_Leg_Raise/1.jpg"
+      ],
+      "substitute": false
     },
     "hip-abduction-machine": {
       "file": "hip-abduction-machine.webp",
       "label": "Hip Abduction Machine",
       "aliases": [
         "Hip abduction machine"
-      ]
+      ],
+      "sourceId": "Thigh_Abductor",
+      "sourceName": "Thigh Abductor",
+      "sourceImages": [
+        "Thigh_Abductor/0.jpg",
+        "Thigh_Abductor/1.jpg"
+      ],
+      "substitute": false
     },
     "hip-thrust": {
       "file": "hip-thrust.webp",
@@ -125,28 +237,56 @@
       "aliases": [
         "Hip thrust",
         "Barbell hip thrust"
-      ]
+      ],
+      "sourceId": "Barbell_Hip_Thrust",
+      "sourceName": "Barbell Hip Thrust",
+      "sourceImages": [
+        "Barbell_Hip_Thrust/0.jpg",
+        "Barbell_Hip_Thrust/1.jpg"
+      ],
+      "substitute": false
     },
     "hollow-body-hold": {
       "file": "hollow-body-hold.webp",
       "label": "Hollow-body Hold",
       "aliases": [
         "Hollow-body hold"
-      ]
+      ],
+      "sourceId": "Jackknife_Sit-Up",
+      "sourceName": "Jackknife Sit-Up",
+      "sourceImages": [
+        "Jackknife_Sit-Up/0.jpg",
+        "Jackknife_Sit-Up/1.jpg"
+      ],
+      "substitute": true
     },
     "incline-dumbbell-press": {
       "file": "incline-dumbbell-press.webp",
       "label": "Incline Dumbbell Press",
       "aliases": [
         "Incline dumbbell press"
-      ]
+      ],
+      "sourceId": "Incline_Dumbbell_Press",
+      "sourceName": "Incline Dumbbell Press",
+      "sourceImages": [
+        "Incline_Dumbbell_Press/0.jpg",
+        "Incline_Dumbbell_Press/1.jpg"
+      ],
+      "substitute": false
     },
     "landmine-press": {
       "file": "landmine-press.webp",
       "label": "Landmine Press",
       "aliases": [
         "Landmine press"
-      ]
+      ],
+      "sourceId": "Single-Arm_Linear_Jammer",
+      "sourceName": "Single-Arm Linear Jammer",
+      "sourceImages": [
+        "Single-Arm_Linear_Jammer/0.jpg",
+        "Single-Arm_Linear_Jammer/1.jpg"
+      ],
+      "substitute": true
     },
     "lat-pulldown": {
       "file": "lat-pulldown.webp",
@@ -154,7 +294,14 @@
       "aliases": [
         "Neutral-grip lat pulldown",
         "Lat pulldown or assisted pull-up"
-      ]
+      ],
+      "sourceId": "V-Bar_Pulldown",
+      "sourceName": "V-Bar Pulldown",
+      "sourceImages": [
+        "V-Bar_Pulldown/1.jpg",
+        "V-Bar_Pulldown/0.jpg"
+      ],
+      "substitute": false
     },
     "lateral-raise": {
       "file": "lateral-raise.webp",
@@ -163,7 +310,14 @@
         "Lateral raise",
         "Dumbbell lateral raises",
         "Lateral raises + rear delt flyes"
-      ]
+      ],
+      "sourceId": "Side_Lateral_Raise",
+      "sourceName": "Side Lateral Raise",
+      "sourceImages": [
+        "Side_Lateral_Raise/0.jpg",
+        "Side_Lateral_Raise/1.jpg"
+      ],
+      "substitute": false
     },
     "leg-curl": {
       "file": "leg-curl.webp",
@@ -171,28 +325,56 @@
       "aliases": [
         "Leg curl",
         "Seated or lying leg curl"
-      ]
+      ],
+      "sourceId": "Seated_Leg_Curl",
+      "sourceName": "Seated Leg Curl",
+      "sourceImages": [
+        "Seated_Leg_Curl/0.jpg",
+        "Seated_Leg_Curl/1.jpg"
+      ],
+      "substitute": false
     },
     "leg-extension": {
       "file": "leg-extension.webp",
       "label": "Leg Extension",
       "aliases": [
         "Leg extension"
-      ]
+      ],
+      "sourceId": "Leg_Extensions",
+      "sourceName": "Leg Extensions",
+      "sourceImages": [
+        "Leg_Extensions/0.jpg",
+        "Leg_Extensions/1.jpg"
+      ],
+      "substitute": false
     },
     "lunge-squat-complex": {
       "file": "lunge-squat-complex.webp",
       "label": "Lunge + Squat Complex",
       "aliases": [
         "Lunge + squat complex"
-      ]
+      ],
+      "sourceId": "Crossover_Reverse_Lunge",
+      "sourceName": "Reverse Lunge with Torso Rotation",
+      "sourceImages": [
+        "Crossover_Reverse_Lunge/1.jpg",
+        "Crossover_Reverse_Lunge/0.jpg"
+      ],
+      "substitute": true
     },
     "machine-chest-press": {
       "file": "machine-chest-press.webp",
       "label": "Machine Chest Press",
       "aliases": [
         "Machine chest press"
-      ]
+      ],
+      "sourceId": "Leverage_Chest_Press",
+      "sourceName": "Leverage Chest Press",
+      "sourceImages": [
+        "Leverage_Chest_Press/0.jpg",
+        "Leverage_Chest_Press/1.jpg"
+      ],
+      "substitute": false
     },
     "pallof-press": {
       "file": "pallof-press.webp",
@@ -200,28 +382,56 @@
       "aliases": [
         "Pallof press or side plank",
         "Cable Pallof press"
-      ]
+      ],
+      "sourceId": "Pallof_Press",
+      "sourceName": "Pallof Press",
+      "sourceImages": [
+        "Pallof_Press/0.jpg",
+        "Pallof_Press/1.jpg"
+      ],
+      "substitute": false
     },
     "pike-push-ups": {
       "file": "pike-push-ups.webp",
       "label": "Pike Push-ups",
       "aliases": [
         "Pike push-ups"
-      ]
+      ],
+      "sourceId": "Decline_Push-Up",
+      "sourceName": "Decline Push-Up",
+      "sourceImages": [
+        "Decline_Push-Up/0.jpg",
+        "Decline_Push-Up/1.jpg"
+      ],
+      "substitute": true
     },
     "prone-towel-lat-pulldowns": {
       "file": "prone-towel-lat-pulldowns.webp",
       "label": "Prone Towel Lat Pull-downs",
       "aliases": [
         "Prone towel lat pull-downs"
-      ]
+      ],
+      "sourceId": "Superman",
+      "sourceName": "Superman",
+      "sourceImages": [
+        "Superman/0.jpg",
+        "Superman/1.jpg"
+      ],
+      "substitute": true
     },
     "prone-y-t-w-raises": {
       "file": "prone-y-t-w-raises.webp",
       "label": "Prone Y-T-W Raises",
       "aliases": [
         "Prone Y-T-W raises"
-      ]
+      ],
+      "sourceId": "Lying_Rear_Delt_Raise",
+      "sourceName": "Lying Rear Delt Raise",
+      "sourceImages": [
+        "Lying_Rear_Delt_Raise/0.jpg",
+        "Lying_Rear_Delt_Raise/1.jpg"
+      ],
+      "substitute": true
     },
     "pull-ups": {
       "file": "pull-ups.webp",
@@ -229,42 +439,84 @@
       "aliases": [
         "Pull-ups",
         "Pull-ups (bodyweight or assisted)"
-      ]
+      ],
+      "sourceId": "Pullups",
+      "sourceName": "Pullups",
+      "sourceImages": [
+        "Pullups/0.jpg",
+        "Pullups/1.jpg"
+      ],
+      "substitute": false
     },
     "push-up-shoulder-tap": {
       "file": "push-up-shoulder-tap.webp",
       "label": "Push-up to Shoulder Tap",
       "aliases": [
         "Push-up to shoulder tap"
-      ]
+      ],
+      "sourceId": "Pushups",
+      "sourceName": "Pushups",
+      "sourceImages": [
+        "Pushups/0.jpg",
+        "Pushups/1.jpg"
+      ],
+      "substitute": false
     },
     "quiet-emom": {
       "file": "quiet-emom.webp",
       "label": "8-minute Quiet EMOM",
       "aliases": [
         "8-minute quiet EMOM"
-      ]
+      ],
+      "sourceId": "Plank",
+      "sourceName": "Plank",
+      "sourceImages": [
+        "Plank/0.jpg",
+        "Plank/1.jpg"
+      ],
+      "substitute": true
     },
     "reverse-lunges": {
       "file": "reverse-lunges.webp",
       "label": "Reverse Lunges",
       "aliases": [
         "Reverse lunges"
-      ]
+      ],
+      "sourceId": "Crossover_Reverse_Lunge",
+      "sourceName": "Reverse Lunge with Torso Rotation",
+      "sourceImages": [
+        "Crossover_Reverse_Lunge/1.jpg",
+        "Crossover_Reverse_Lunge/0.jpg"
+      ],
+      "substitute": true
     },
     "ring-rollouts": {
       "file": "ring-rollouts.webp",
       "label": "Gymnastic Ring Rollouts",
       "aliases": [
         "Gymnastic ring rollouts"
-      ]
+      ],
+      "sourceId": "Ab_Roller",
+      "sourceName": "Ab Roller",
+      "sourceImages": [
+        "Ab_Roller/0.jpg",
+        "Ab_Roller/1.jpg"
+      ],
+      "substitute": true
     },
     "ring-rows": {
       "file": "ring-rows.webp",
       "label": "Gymnastic Ring Rows",
       "aliases": [
         "Gymnastic ring rows (or single-arm DB row)"
-      ]
+      ],
+      "sourceId": "Suspended_Row",
+      "sourceName": "Suspended Row",
+      "sourceImages": [
+        "Suspended_Row/0.jpg",
+        "Suspended_Row/1.jpg"
+      ],
+      "substitute": true
     },
     "romanian-deadlift": {
       "file": "romanian-deadlift.webp",
@@ -272,70 +524,140 @@
       "aliases": [
         "Romanian deadlift",
         "Romanian deadlift (barbell or dumbbell)"
-      ]
+      ],
+      "sourceId": "Romanian_Deadlift",
+      "sourceName": "Romanian Deadlift",
+      "sourceImages": [
+        "Romanian_Deadlift/1.jpg",
+        "Romanian_Deadlift/0.jpg"
+      ],
+      "substitute": false
     },
     "seated-calf-raise": {
       "file": "seated-calf-raise.webp",
       "label": "Seated Calf Raise",
       "aliases": [
         "Seated calf raise"
-      ]
+      ],
+      "sourceId": "Seated_Calf_Raise",
+      "sourceName": "Seated Calf Raise",
+      "sourceImages": [
+        "Seated_Calf_Raise/0.jpg",
+        "Seated_Calf_Raise/1.jpg"
+      ],
+      "substitute": false
     },
     "side-plank": {
       "file": "side-plank.webp",
       "label": "Side Plank",
       "aliases": [
         "Side plank"
-      ]
+      ],
+      "sourceId": "Side_Bridge",
+      "sourceName": "Side Bridge",
+      "sourceImages": [
+        "Side_Bridge/0.jpg",
+        "Side_Bridge/1.jpg"
+      ],
+      "substitute": false
     },
     "single-leg-calf-raises": {
       "file": "single-leg-calf-raises.webp",
       "label": "Single-leg Calf Raises",
       "aliases": [
         "Single-leg calf raises"
-      ]
+      ],
+      "sourceId": "Dumbbell_Seated_One-Leg_Calf_Raise",
+      "sourceName": "Dumbbell Seated One-Leg Calf Raise",
+      "sourceImages": [
+        "Dumbbell_Seated_One-Leg_Calf_Raise/0.jpg",
+        "Dumbbell_Seated_One-Leg_Calf_Raise/1.jpg"
+      ],
+      "substitute": true
     },
     "single-leg-glute-bridge": {
       "file": "single-leg-glute-bridge.webp",
       "label": "Single-leg Glute Bridge",
       "aliases": [
         "Single-leg glute bridge (or bed hip thrust)"
-      ]
+      ],
+      "sourceId": "Single_Leg_Glute_Bridge",
+      "sourceName": "Single Leg Glute Bridge",
+      "sourceImages": [
+        "Single_Leg_Glute_Bridge/0.jpg",
+        "Single_Leg_Glute_Bridge/1.jpg"
+      ],
+      "substitute": false
     },
     "slow-mountain-climbers": {
       "file": "slow-mountain-climbers.webp",
       "label": "Slow Mountain Climbers",
       "aliases": [
         "Slow mountain climbers"
-      ]
+      ],
+      "sourceId": "Mountain_Climbers",
+      "sourceName": "Mountain Climbers",
+      "sourceImages": [
+        "Mountain_Climbers/0.jpg",
+        "Mountain_Climbers/1.jpg"
+      ],
+      "substitute": false
     },
     "standing-calf-raise": {
       "file": "standing-calf-raise.webp",
       "label": "Standing Calf Raise",
       "aliases": [
         "Standing calf raise"
-      ]
+      ],
+      "sourceId": "Standing_Calf_Raises",
+      "sourceName": "Standing Calf Raises",
+      "sourceImages": [
+        "Standing_Calf_Raises/0.jpg",
+        "Standing_Calf_Raises/1.jpg"
+      ],
+      "substitute": false
     },
     "tempo-air-squats": {
       "file": "tempo-air-squats.webp",
       "label": "Tempo Air Squats",
       "aliases": [
         "Tempo air squats"
-      ]
+      ],
+      "sourceId": "Bodyweight_Squat",
+      "sourceName": "Bodyweight Squat",
+      "sourceImages": [
+        "Bodyweight_Squat/0.jpg",
+        "Bodyweight_Squat/1.jpg"
+      ],
+      "substitute": false
     },
     "tempo-push-ups": {
       "file": "tempo-push-ups.webp",
       "label": "Tempo Push-ups",
       "aliases": [
         "Tempo push-ups"
-      ]
+      ],
+      "sourceId": "Pushups",
+      "sourceName": "Pushups",
+      "sourceImages": [
+        "Pushups/0.jpg",
+        "Pushups/1.jpg"
+      ],
+      "substitute": false
     },
     "trap-bar-deadlift": {
       "file": "trap-bar-deadlift.webp",
       "label": "Trap-bar Deadlift",
       "aliases": [
         "Trap-bar deadlift"
-      ]
+      ],
+      "sourceId": "Trap_Bar_Deadlift",
+      "sourceName": "Trap Bar Deadlift",
+      "sourceImages": [
+        "Trap_Bar_Deadlift/0.jpg",
+        "Trap_Bar_Deadlift/1.jpg"
+      ],
+      "substitute": false
     },
     "triceps-pushdown": {
       "file": "triceps-pushdown.webp",
@@ -343,7 +665,14 @@
       "aliases": [
         "Triceps pushdown",
         "Cable triceps pushdown"
-      ]
+      ],
+      "sourceId": "Triceps_Pushdown",
+      "sourceName": "Triceps Pushdown",
+      "sourceImages": [
+        "Triceps_Pushdown/0.jpg",
+        "Triceps_Pushdown/1.jpg"
+      ],
+      "substitute": false
     },
     "walking-lunge": {
       "file": "walking-lunge.webp",
@@ -351,21 +680,42 @@
       "aliases": [
         "Walking lunge or leg press",
         "Walking lunges"
-      ]
+      ],
+      "sourceId": "Bodyweight_Walking_Lunge",
+      "sourceName": "Bodyweight Walking Lunge",
+      "sourceImages": [
+        "Bodyweight_Walking_Lunge/0.jpg",
+        "Bodyweight_Walking_Lunge/1.jpg"
+      ],
+      "substitute": false
     },
     "wall-sit-high-knee-march": {
       "file": "wall-sit-high-knee-march.webp",
       "label": "Wall Sit + High-knee March",
       "aliases": [
         "Quiet hotel finisher: wall sit + high-knee march"
-      ]
+      ],
+      "sourceId": "Fast_Skipping",
+      "sourceName": "Fast Skipping",
+      "sourceImages": [
+        "Fast_Skipping/0.jpg",
+        "Fast_Skipping/1.jpg"
+      ],
+      "substitute": true
     },
     "weighted-cable-crunch": {
       "file": "weighted-cable-crunch.webp",
       "label": "Weighted Cable Crunch",
       "aliases": [
         "Weighted cable crunch"
-      ]
+      ],
+      "sourceId": "Cable_Crunch",
+      "sourceName": "Cable Crunch",
+      "sourceImages": [
+        "Cable_Crunch/0.jpg",
+        "Cable_Crunch/1.jpg"
+      ],
+      "substitute": false
     }
   },
   "byExactName": {
@@ -440,5 +790,6 @@
   "excluded": {
     "warmUps": "Warm-up exercises are not illustrated (out of scope per earlier batches)",
     "swaps": "Swap alternatives are not illustrated"
-  }
+  },
+  "source": "yuhonas/free-exercise-db (Unlicense / Public Domain)"
 }
