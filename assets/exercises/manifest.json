@@ -1,7 +1,7 @@
 {
   "status": "COMPLETE",
   "scope": "Main workout exercises (day exercises + Tewie's evening abs circuit) across data/programme.json, data/hotel-programme.json, data/brodette-built.json. Warm-ups and swap alternatives not included.",
-  "format": "800x450 WebP, 2-panel START | FINISH, real photos, dark frame",
+  "format": "800x450 WebP, 2-panel START | FINISH, anime style, black background",
   "exercises": {
     "back-extension-45": {
       "file": "back-extension-45.webp",
@@ -791,5 +791,5 @@
     "warmUps": "Warm-up exercises are not illustrated (out of scope per earlier batches)",
     "swaps": "Swap alternatives are not illustrated"
   },
-  "source": "yuhonas/free-exercise-db (Unlicense / Public Domain)"
+  "source": "Custom anime START/FINISH illustrations (Tewie & Brodette characters)"
 }
