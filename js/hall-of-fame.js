@@ -14,7 +14,6 @@ const BOARDS = [
     { id: "deadlift", label: "Deadlift" }
 ];
 const MOCK_KEY = "broscience.hof.v1";
-const DEMO_KEY = "broscience.hofDemo";
 const COMING_SOON = "Hall of Fame coming soon. The lift tables are not on the server yet.";
 
 function panel(text) {
@@ -38,9 +37,7 @@ function tablesMissing(error) {
 
 function isDemo() {
     try {
-        const params = new URLSearchParams(location.search);
-        if (params.get("demo") === "1") sessionStorage.setItem(DEMO_KEY, "1");
-        return sessionStorage.getItem(DEMO_KEY) === "1";
+        return new URLSearchParams(location.search).get("demo") === "1";
     } catch (err) {
         return false;
     }
@@ -331,11 +328,16 @@ async function init() {
     const status = document.createElement("p");
     status.className = "error";
     status.hidden = true;
+    status.setAttribute("role", "alert");
 
-    function setStatus(message, ok) {
-        status.hidden = !message;
-        status.textContent = message || "";
-        status.className = ok ? "save-state" : "error";
+    function setStatus(message, ok, where) {
+        const node = where === "form" && state.formStatus ? state.formStatus : status;
+        node.hidden = !message;
+        node.textContent = message || "";
+        node.className = ok ? "save-state" : "error";
+        if (where === "form" && message) {
+            node.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
     }
 
     function convertDraftForUnits() {
@@ -467,12 +469,6 @@ async function init() {
             note.value = state.editing.note || "";
         }
 
-        const unitHost = document.createElement("div");
-        mountUnitToggle(unitHost, () => {
-            convertDraftForUnits();
-            paint();
-        });
-
         const imperial = getUnits() === "imperial";
         weight.min = imperial ? "2.2" : "1";
         body.min = imperial ? "66.1" : "30";
@@ -504,17 +500,23 @@ async function init() {
         save.type = "submit";
         save.textContent = state.editing ? "Save lift" : "Add to the board";
 
+        const formStatus = document.createElement("p");
+        formStatus.className = "error";
+        formStatus.hidden = true;
+        formStatus.setAttribute("role", "alert");
+        state.formStatus = formStatus;
+
         form.append(
             heading,
             intro,
-            unitHost,
             field("Lift", lift),
             field(`Weight lifted (${weightLabel()})`, weight),
             field(`Bodyweight that day (${weightLabel()})`, body),
             field("Date", date),
             field("Video proof URL", video),
             field("Note (optional)", note),
-            save
+            save,
+            formStatus
         );
 
         if (state.editing) {
@@ -532,24 +534,24 @@ async function init() {
 
         form.addEventListener("submit", async (event) => {
             event.preventDefault();
-            setStatus("");
+            setStatus("", false, "form");
             const parsed = parseVideo(video.value);
             if (!parsed) {
-                setStatus("Use an https video link, 500 characters or fewer.");
+                setStatus("Use an https video link, 500 characters or fewer.", false, "form");
                 return;
             }
             const weightKg = toKg(weight.value);
             const bodyKg = toKg(body.value);
             if (!(weightKg >= 1 && weightKg <= 600)) {
-                setStatus(`Weight must be between ${showWeight(1)} and ${showWeight(600)}.`);
+                setStatus(`Weight must be between ${showWeight(1)} and ${showWeight(600)}.`, false, "form");
                 return;
             }
             if (!(bodyKg >= 30 && bodyKg <= 300)) {
-                setStatus(`Bodyweight must be between ${showWeight(30)} and ${showWeight(300)}.`);
+                setStatus(`Bodyweight must be between ${showWeight(30)} and ${showWeight(300)}.`, false, "form");
                 return;
             }
             if (!date.value || date.value > todayIso()) {
-                setStatus("Pick the date you lifted, today or earlier.");
+                setStatus("Pick the date you lifted, today or earlier.", false, "form");
                 return;
             }
             const payload = {
@@ -583,23 +585,23 @@ async function init() {
                 } else if (state.editing) {
                     const { error } = await supabase.from("lift_entries").update(payload).eq("id", state.editing.id);
                     if (error) {
-                        setStatus(communityError(error));
+                        setStatus(communityError(error), false, "form");
                         return;
                     }
                 } else {
                     const { error } = await supabase.from("lift_entries").insert({ ...payload, user_id: me });
                     if (error) {
-                        setStatus(tablesMissing(error) ? COMING_SOON : communityError(error));
+                        setStatus(tablesMissing(error) ? COMING_SOON : communityError(error), false, "form");
                         return;
                     }
                 }
                 state.editing = null;
                 state.draft = null;
                 await loadEntries();
-                setStatus("Saved.", true);
                 paint();
+                setStatus("Saved.", true, "form");
             } catch (err) {
-                setStatus(err.message || "Could not save that lift.");
+                setStatus(err.message || "Could not save that lift.", false, "form");
             }
         });
         return form;
@@ -838,15 +840,12 @@ async function init() {
         return bits.join(" · ");
     }
 
-    function firstProof(person) {
-        return person.deadlift || person.squat || person.bench || null;
-    }
-
     function paint() {
         if (state.missing) {
             root.replaceChildren(panel(COMING_SOON));
             return;
         }
+        state.formStatus = null;
 
         const lead = document.createElement("p");
         lead.className = "hof-lead";
@@ -897,28 +896,6 @@ async function init() {
         });
 
         const nodes = [lead, rules, unitHost, filters, boards, status, renderProof()];
-
-        if (me) nodes.push(renderForm());
-        else {
-            const login = document.createElement("p");
-            const a = document.createElement("a");
-            a.href = "login.html";
-            a.textContent = "Log in to submit a lift, edit your entries, or report one.";
-            login.append(a);
-            nodes.push(login);
-        }
-
-        if (me && profile && !profile.division && !demo) {
-            const hint = document.createElement("p");
-            hint.className = "fine";
-            hint.append("Set Bro or Brodette on your ");
-            const a = document.createElement("a");
-            a.href = "profile.html";
-            a.textContent = "profile";
-            hint.append(a, " to appear in those filters.");
-            nodes.push(hint);
-        }
-
         const boardData = boardsFrom(state.entries, state.division);
         const heading = document.createElement("h2");
         heading.textContent = BOARDS.find((board) => board.id === state.board)?.label || "Board";
@@ -979,6 +956,27 @@ async function init() {
                     row
                 ));
             });
+        }
+
+        if (me) nodes.push(renderForm());
+        else {
+            const login = document.createElement("p");
+            const a = document.createElement("a");
+            a.href = "login.html";
+            a.textContent = "Log in to submit a lift, edit your entries, or report one.";
+            login.append(a);
+            nodes.push(login);
+        }
+
+        if (me && profile && !profile.division && !demo) {
+            const hint = document.createElement("p");
+            hint.className = "fine";
+            hint.append("Set Bro or Brodette on your ");
+            const a = document.createElement("a");
+            a.href = "profile.html";
+            a.textContent = "profile";
+            hint.append(a, " to appear in those filters.");
+            nodes.push(hint);
         }
 
         if (me) {

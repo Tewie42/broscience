@@ -100,6 +100,11 @@
     border: 0;
 }
 
+.hof-form .error,
+.hof-form .save-state {
+    margin: 12px 0 4px;
+}
+
 .hof-proof[hidden],
 .hof-form[hidden] {
     display: none;
