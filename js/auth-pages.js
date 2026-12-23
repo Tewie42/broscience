@@ -82,11 +82,75 @@ function eyeIcon(hidden) {
 }
 
 let passwordHintId = 0;
+let passwordFieldId = 0;
+const passwordVisibility = new WeakMap();
+
+function preparePasswordInput(node) {
+    node.spellcheck = false;
+    node.autocapitalize = "off";
+    node.classList.add("password-input");
+}
+
+function withPasswordToggle(input) {
+    preparePasswordInput(input);
+    if (!input.id) {
+        input.id = `password-field-${passwordFieldId}`;
+        passwordFieldId += 1;
+    }
+
+    const wrap = document.createElement("div");
+    wrap.className = "password-wrap";
+
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "password-toggle";
+    toggle.setAttribute("aria-controls", input.id);
+
+    const setVisible = (shown) => {
+        const start = input.selectionStart;
+        const end = input.selectionEnd;
+        input.type = shown ? "text" : "password";
+        toggle.setAttribute("aria-pressed", shown ? "true" : "false");
+        toggle.setAttribute("aria-label", shown ? "Hide password" : "Show password");
+        toggle.replaceChildren(eyeIcon(!shown));
+        if (document.activeElement === input && start != null) {
+            try {
+                input.setSelectionRange(start, end);
+            } catch (err) {
+                // Some browsers block selection on password inputs.
+            }
+        }
+    };
+
+    toggle.addEventListener("click", (event) => {
+        setVisible(input.type === "password");
+        // Pointer users can keep typing. Keyboard users stay on the toggle.
+        if (event.detail !== 0) input.focus();
+    });
+
+    setVisible(false);
+    passwordVisibility.set(input, setVisible);
+    wrap.append(input, toggle);
+    return wrap;
+}
+
+function passwordField(label, input) {
+    const wrap = document.createElement("div");
+    wrap.className = "field";
+    if (!input.id) {
+        input.id = `password-field-${passwordFieldId}`;
+        passwordFieldId += 1;
+    }
+    const lab = document.createElement("label");
+    lab.htmlFor = input.id;
+    lab.textContent = label;
+    wrap.append(lab, withPasswordToggle(input));
+    return wrap;
+}
 
 function passwordTools(inputs) {
     inputs.forEach((node) => {
-        node.spellcheck = false;
-        node.autocapitalize = "off";
+        preparePasswordInput(node);
         if (!node.autocomplete) node.autocomplete = "new-password";
     });
 
@@ -109,11 +173,6 @@ function passwordTools(inputs) {
     actions.className = "password-actions";
     actions.hidden = true;
 
-    const toggle = document.createElement("button");
-    toggle.type = "button";
-    toggle.className = "chip";
-    const toggleLabel = document.createElement("span");
-
     const copy = document.createElement("button");
     copy.type = "button";
     copy.className = "chip";
@@ -125,12 +184,10 @@ function passwordTools(inputs) {
 
     const setVisible = (shown) => {
         inputs.forEach((node) => {
-            node.type = shown ? "text" : "password";
+            const reveal = passwordVisibility.get(node);
+            if (reveal) reveal(shown);
+            else node.type = shown ? "text" : "password";
         });
-        toggle.setAttribute("aria-pressed", shown ? "true" : "false");
-        toggle.setAttribute("aria-label", shown ? "Hide password" : "Show password");
-        toggleLabel.textContent = shown ? "Hide" : "Show";
-        toggle.replaceChildren(eyeIcon(!shown), toggleLabel);
     };
 
     suggest.addEventListener("click", () => {
@@ -141,10 +198,6 @@ function passwordTools(inputs) {
         actions.hidden = false;
         setVisible(true);
         live.textContent = "";
-    });
-
-    toggle.addEventListener("click", () => {
-        setVisible(inputs[0].type === "password");
     });
 
     copy.addEventListener("click", async () => {
@@ -170,8 +223,7 @@ function passwordTools(inputs) {
         node.setAttribute("aria-describedby", described ? `${described} ${hintId}` : hintId);
     });
 
-    setVisible(false);
-    actions.append(toggle, copy, live);
+    actions.append(copy, live);
     wrap.append(suggest, hint, actions);
     return wrap;
 }
@@ -211,7 +263,7 @@ async function renderLogin(root, supabase) {
     const password = input("password", "password", "current-password");
     password.minLength = 8;
     const status = statusNode();
-    form.append(field("Email", email), field("Password", password), button("Log in"), status);
+    form.append(field("Email", email), passwordField("Password", password), button("Log in"), status);
     form.addEventListener("submit", async (event) => {
         event.preventDefault();
         show(status, "");
@@ -251,7 +303,7 @@ async function renderLogin(root, supabase) {
     const newPassword = input("password", "password", "new-password");
     newPassword.minLength = 8;
     const nextStatus = statusNode();
-    next.append(field("New password", newPassword), passwordTools([newPassword]), button("Save new password"), nextStatus);
+    next.append(passwordField("New password", newPassword), passwordTools([newPassword]), button("Save new password"), nextStatus);
     next.addEventListener("submit", async (event) => {
         event.preventDefault();
         const { error } = await supabase.auth.updateUser({ password: newPassword.value });
@@ -301,7 +353,7 @@ function renderSignup(root, supabase) {
         field("Email", email),
         field("Username (letters, numbers, underscore)", username),
         field("Display name (optional)", display),
-        field("Password", password),
+        passwordField("Password", password),
         passwordTools([password]),
         button("Sign up"),
         status
