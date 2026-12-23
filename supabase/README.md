@@ -4,6 +4,8 @@ Run `migrations/20261213160000_programmes.sql` in the Supabase SQL editor after 
 
 Hall of Fame: run `migrations/20261223100000_hall_of_fame.sql` after that. Anyone can read lift entries and boards. Only the owner can insert, update, or delete their own lifts. Author names on the boards come from the `hall_of_fame_entries` view (`username`, `display_name`, `division` only).
 
+Questionnaire: run `migrations/20261223120000_onboarding_and_checkins.sql` after the community file. `user_intake` and `weekly_checkins` are private to the signed-in owner.
+
 Until that SQL has been run, the site still loads. The library shows the built-in template and a "Library coming soon" note. Programmes built while the tables are missing stay on that phone.
 
 ## Access

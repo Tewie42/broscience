@@ -61,8 +61,14 @@ Until that SQL has been run, the Hall of Fame page says **Hall of Fame coming so
 
 Weights and bodyweight are stored in kilograms. Only rows with an https video URL appear on the boards. Overall and power-to-weight need all three lifts. Power-to-weight uses bodyweight from the lifter's most recent qualifying entry.
 
-## 6. What you do by hand after that
+## 6. Questionnaire and weekly check-in
 
-Reports show up in **Table Editor → reports**. There is no admin screen. Delete a user's auth account from **Authentication → Users** if you need to remove them; their profile, messages, memes, lifts, and logs go with them.
+Run `supabase/migrations/20261223120000_onboarding_and_checkins.sql` after the community file. It adds private `user_intake` and `weekly_checkins` tables. Only the signed-in owner can read or write those rows.
+
+Until that SQL has been run, the questionnaire still works and keeps answers on that phone.
+
+## 7. What you do by hand after that
+
+Reports show up in **Table Editor → reports**. There is no admin screen. Delete a user's auth account from **Authentication → Users** if you need to remove them; their profile, messages, memes, lifts, intake, check-ins, and logs go with them.
 
 Realtime for chat is turned on by the SQL (the `messages` table is added to the `supabase_realtime` publication). If live updates never arrive, open **Database → Publications → supabase_realtime** and make sure `messages` is listed.

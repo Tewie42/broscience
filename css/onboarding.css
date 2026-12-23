@@ -1,0 +1,227 @@
+.onboarding-page,
+.onboarding-page input,
+.onboarding-page select,
+.onboarding-page textarea,
+.onboarding-page button {
+    color-scheme: dark;
+}
+
+.onboarding-lead {
+    max-width: 720px;
+    color: #c5cbe0;
+}
+
+.onboarding-page .card,
+.onboarding-page .panel,
+.checkin-nudge {
+    background: #0b0d10;
+    color: #d6ff4a;
+}
+
+.onboarding-page h2,
+.onboarding-page .field-label,
+.onboarding-page .field span {
+    color: #d6ff4a;
+    text-shadow: 0 0 6px rgba(214, 255, 74, 0.35);
+}
+
+.field-label {
+    display: block;
+    margin: 14px 0 6px;
+}
+
+.chip-row,
+.tab-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0 12px;
+}
+
+.onboarding-page .chip,
+.onboarding-page .primary,
+.onboarding-page .skip-btn,
+.checkin-nudge .chip {
+    background: #050505;
+    color: #d6ff4a;
+    -webkit-text-fill-color: #d6ff4a;
+    border: 3px solid #147a38;
+    box-shadow: 0 4px #000;
+    font-family: inherit;
+    text-shadow: 0 0 5px rgba(214, 255, 74, 0.45);
+}
+
+.onboarding-page .chip[aria-pressed="true"],
+.onboarding-page .primary {
+    background: #07140c;
+    border-color: #d6ff4a;
+    color: #d6ff4a;
+    box-shadow: 0 0 12px rgba(214, 255, 74, 0.35);
+}
+
+.onboarding-page .primary,
+.onboarding-page .skip-btn {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 12px;
+    font-size: 18px;
+}
+
+.onboarding-page input,
+.onboarding-page select,
+.onboarding-page textarea,
+.intake-card input,
+.checkin-card input,
+.intake-card textarea,
+.checkin-card textarea {
+    color-scheme: dark;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.2;
+    color: #d6ff4a;
+    -webkit-text-fill-color: #d6ff4a;
+    caret-color: #d6ff4a;
+    background: #000;
+    border: 3px solid #147a38;
+    border-radius: 0;
+    box-shadow: inset 0 0 10px rgba(0, 255, 80, 0.08);
+    text-shadow: 0 0 5px rgba(214, 255, 74, 0.45);
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.onboarding-page input[inputmode="decimal"],
+.onboarding-page input[inputmode="numeric"],
+.onboarding-page input[type="date"] {
+    font-family: "DSEG7-Classic", "Courier New", monospace;
+    font-size: 22px;
+}
+
+.onboarding-page textarea {
+    min-height: 96px;
+    resize: vertical;
+    font-size: 16px;
+    font-family: inherit;
+}
+
+.onboarding-page input::placeholder,
+.onboarding-page textarea::placeholder {
+    color: #2f7a40;
+    -webkit-text-fill-color: #2f7a40;
+    text-shadow: none;
+    opacity: 1;
+}
+
+.onboarding-page input:focus,
+.onboarding-page select:focus,
+.onboarding-page textarea:focus {
+    outline: none;
+    border-color: #d6ff4a;
+    box-shadow: 0 0 12px rgba(214, 255, 74, 0.55), inset 0 0 8px rgba(214, 255, 74, 0.18);
+}
+
+.onboarding-page input:-webkit-autofill,
+.onboarding-page input:-webkit-autofill:hover,
+.onboarding-page input:-webkit-autofill:focus,
+.onboarding-page textarea:-webkit-autofill,
+.onboarding-page select:-webkit-autofill {
+    -webkit-text-fill-color: #d6ff4a;
+    caret-color: #d6ff4a;
+    box-shadow: 0 0 0 1000px #000 inset;
+    transition: background-color 9999s ease-out;
+}
+
+.onboarding-page input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    filter: invert(0.85) sepia(1) saturate(4) hue-rotate(50deg);
+    opacity: 0.95;
+}
+
+.onboarding-page select option {
+    color: #d6ff4a;
+    background: #000;
+}
+
+.match-name,
+.calc-readout {
+    font-family: "DSEG7-Classic", "Courier New", monospace;
+    color: #d6ff4a;
+    text-shadow: 0 0 6px rgba(214, 255, 74, 0.45);
+}
+
+.match-name {
+    font-size: 20px;
+    margin: 8px 0;
+}
+
+.progress-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+}
+
+.progress-cell {
+    background: #000;
+    border: 3px solid #147a38;
+    padding: 10px;
+}
+
+.progress-cell strong {
+    display: block;
+    margin-top: 6px;
+    font-size: 20px;
+}
+
+.checkin-history {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.checkin-history li {
+    background: #000;
+    border: 3px solid #147a38;
+    padding: 10px;
+    margin: 8px 0;
+    color: #d6ff4a;
+}
+
+.checkin-nudge {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    max-width: 720px;
+    margin: 0 0 12px;
+    padding: 12px;
+    border: 3px solid #147a38;
+    box-shadow: 0 0 12px rgba(214, 255, 74, 0.18);
+}
+
+.checkin-nudge p {
+    flex: 1 1 220px;
+    margin: 0;
+    color: #d6ff4a;
+}
+
+.onboarding-page a {
+    color: #d6ff4a;
+}
+
+@media (max-width: 900px) {
+    .onboarding-page .card,
+    .onboarding-lead,
+    .checkin-nudge {
+        max-width: 100%;
+    }
+
+    .onboarding-page input,
+    .onboarding-page textarea {
+        font-size: 18px;
+    }
+}
