@@ -59,6 +59,15 @@
 }
 
 .builder input,
-.builder textarea {
+.builder textarea,
+.builder select {
     width: 100%;
+    min-height: 44px;
+    padding: 12px;
+    box-sizing: border-box;
+    color: #d6ff4a;
+    -webkit-text-fill-color: #d6ff4a;
+    caret-color: #d6ff4a;
+    background: #000;
+    border: 3px solid #147a38;
 }
