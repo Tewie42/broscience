@@ -1,7 +1,7 @@
 import { getUnits, lbToKg, weightLabel } from "./units.js";
 import { readJSON, writeJSON } from "./store.js";
 import { pushProgrammeSession } from "./programme-sync.js";
-import { isHotelProgrammeName, loadTrainingProgramme, sameProgrammeName } from "./programme-data.js";
+import { isBrodetteProgrammeName, isFeaturedBuiltinName, isHotelProgrammeName, loadTrainingProgramme, sameProgrammeName } from "./programme-data.js";
 
 const LOG_KEY = "broscience.programme.logs.v1";
 
@@ -57,10 +57,11 @@ export async function renderUserProgramme(root) {
             days.append(button);
         });
         root.append(title, note, days);
-        if (isHotelProgrammeName(programme.name)) {
+        if (isFeaturedBuiltinName(programme.name)) {
             const credit = document.createElement("p");
             credit.className = "fine";
-            credit.textContent = `By ${programme.credit || programme.author || "Tewie / Coach"}`;
+            const fallbackCredit = isBrodetteProgrammeName(programme.name) ? "Brodette / Coach" : "Tewie / Coach";
+            credit.textContent = `By ${programme.credit || programme.author || fallbackCredit}`;
             root.append(credit);
             if (programme.intensityRules) {
                 const intensity = document.createElement("p");
@@ -187,6 +188,26 @@ export async function renderUserProgramme(root) {
             });
             habits.append(list);
             root.append(habits);
+        }
+        if (isBrodetteProgrammeName(programme.name) && programme.nutritionAndRecovery) {
+            const food = programme.nutritionAndRecovery;
+            const nutrition = document.createElement("section");
+            nutrition.className = "card";
+            const nutritionTitle = document.createElement("h2");
+            nutritionTitle.textContent = "Nutrition and recovery";
+            nutrition.append(nutritionTitle);
+            [
+                food.caloriesKcal,
+                food.proteinG,
+                food.stepsPerDay ? `${food.stepsPerDay} steps/day` : "",
+                food.hydration,
+                food.healthGuardrail ? `Health guardrail: ${food.healthGuardrail}` : ""
+            ].filter(Boolean).forEach((line) => {
+                const text = document.createElement("p");
+                text.textContent = line;
+                nutrition.append(text);
+            });
+            root.append(nutrition);
         }
         const library = document.createElement("p");
         const libraryLink = document.createElement("a");

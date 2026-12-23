@@ -4,9 +4,12 @@ const LOCAL_KEY = "broscience.my-programmes.v1";
 const DEMO_KEY = "broscience.programmeDemo";
 const BUILTIN_ID = "builtin";
 const HOTEL_ID = "builtin-hotel";
+const BRODETTE_ID = "builtin-brodette";
 const TEMPLATE_NAME = "Tewie's program";
 const HOTEL_NAME = "Bros on the Move — Hotel Room Bodyweight";
 const HOTEL_CREDIT = "Tewie / Coach";
+const BRODETTE_NAME = "Brodette Built — 4-Day Athletic Strength & Core Sculpt";
+const BRODETTE_CREDIT = "Brodette / Coach";
 
 export function sameProgrammeName(left, right) {
     const normal = (value) => String(value || "").trim().toLowerCase().replace(/[’‘—–]/g, (ch) => (ch === "—" || ch === "–" ? "-" : "'"));
@@ -15,6 +18,14 @@ export function sameProgrammeName(left, right) {
 
 export function isHotelProgrammeName(name) {
     return sameProgrammeName(name, HOTEL_NAME) || sameProgrammeName(name, `${HOTEL_NAME} copy`);
+}
+
+export function isBrodetteProgrammeName(name) {
+    return sameProgrammeName(name, BRODETTE_NAME) || sameProgrammeName(name, `${BRODETTE_NAME} copy`);
+}
+
+export function isFeaturedBuiltinName(name) {
+    return isHotelProgrammeName(name) || isBrodetteProgrammeName(name);
 }
 
 function storeReps(reps) {
@@ -88,7 +99,10 @@ function summary(programme) {
         author: programme.author || "Member",
         shared: Boolean(programme.shared),
         builtin: Boolean(programme.builtin),
-        featured: Boolean(programme.featured) || isHotelProgrammeName(programme.name)
+        featured: Boolean(programme.featured) || isFeaturedBuiltinName(programme.name),
+        featuredLabel: programme.featuredLabel
+            || (isHotelProgrammeName(programme.name) ? "Featured travel programme" : "")
+            || (isBrodetteProgrammeName(programme.name) ? "Featured programme" : "")
     };
 }
 
@@ -141,6 +155,7 @@ export async function builtinHotelProgramme() {
         shared: true,
         builtin: true,
         featured: true,
+        featuredLabel: "Featured travel programme",
         isActive: false,
         days: (data.days || []).map((day, dayIndex) => ({
             id: `${HOTEL_ID}-${day.day}`,
@@ -202,8 +217,108 @@ async function withHotelDetails(programme) {
         warmUp: programme.warmUp || hotel.warmUp,
         dailyTravelHabits: programme.dailyTravelHabits?.length ? programme.dailyTravelHabits : hotel.dailyTravelHabits,
         featured: true,
+        featuredLabel: "Featured travel programme",
         days
     };
+}
+
+export async function builtinBrodetteProgramme() {
+    const response = await fetch(new URL("../data/brodette-built.json", import.meta.url));
+    if (!response.ok) throw new Error("load failed");
+    const data = await response.json();
+    const name = data.programme || BRODETTE_NAME;
+    const duration = data.sessionDurationMin || data.durationMin || "45-55";
+    return {
+        id: BRODETTE_ID,
+        name,
+        description: `Athletic strength and core sculpt. ${data.daysPerWeek || 4} days, ${duration} min.`,
+        author: data.credit || BRODETTE_CREDIT,
+        credit: data.credit || BRODETTE_CREDIT,
+        audience: data.audience || "",
+        blockWeeks: data.blockWeeks || 8,
+        durationMin: duration,
+        sessionDurationMin: duration,
+        daysPerWeek: data.daysPerWeek || 4,
+        equipment: data.equipment || [],
+        intensityRules: data.intensityRules || "",
+        warmUp: data.warmUp || null,
+        weeklySchedule: data.weeklySchedule || [],
+        nutritionAndRecovery: data.nutritionAndRecovery || null,
+        shared: true,
+        builtin: true,
+        featured: true,
+        featuredLabel: "Featured programme",
+        isActive: false,
+        days: (data.days || []).map((day, dayIndex) => ({
+            id: `${BRODETTE_ID}-${day.day}`,
+            name: `${day.day} · ${day.name}`,
+            suggestedDay: "",
+            durationMin: day.durationMin || "",
+            position: dayIndex,
+            exercises: (day.exercises || []).map((exercise, exerciseIndex) => ({
+                id: `${BRODETTE_ID}-${day.day}-${exerciseIndex}`,
+                name: exercise.name,
+                sets: Number(exercise.sets) || 3,
+                reps: exercise.reps || "",
+                storeReps: storeReps(exercise.reps),
+                notes: exercise.notes || "",
+                rest: exercise.rest || "",
+                rpe: exercise.rpe || "",
+                swaps: exercise.swaps || [],
+                superset: exercise.superset || null,
+                position: exerciseIndex
+            }))
+        }))
+    };
+}
+
+async function withBrodetteDetails(programme) {
+    if (!programme || !isBrodetteProgrammeName(programme.name)) return programme;
+    const brodette = await builtinBrodetteProgramme();
+    const days = (programme.days || []).map((day, dayIndex) => {
+        const source = brodette.days[dayIndex];
+        return {
+            ...day,
+            suggestedDay: day.suggestedDay || source?.suggestedDay || "",
+            durationMin: day.durationMin || source?.durationMin || "",
+            exercises: (day.exercises || []).map((exercise, exerciseIndex) => {
+                const match = (source?.exercises || []).find((item) => item.name === exercise.name)
+                    || source?.exercises?.[exerciseIndex];
+                if (!match) return exercise;
+                return {
+                    ...exercise,
+                    reps: match.reps || exercise.reps,
+                    notes: match.notes || exercise.notes,
+                    rest: exercise.rest || match.rest,
+                    rpe: exercise.rpe || match.rpe,
+                    swaps: (exercise.swaps && exercise.swaps.length) ? exercise.swaps : match.swaps,
+                    superset: exercise.superset || match.superset
+                };
+            })
+        };
+    });
+    return {
+        ...programme,
+        author: BRODETTE_CREDIT,
+        credit: brodette.credit,
+        audience: programme.audience || brodette.audience,
+        blockWeeks: programme.blockWeeks || brodette.blockWeeks,
+        durationMin: programme.durationMin || brodette.durationMin,
+        sessionDurationMin: programme.sessionDurationMin || brodette.sessionDurationMin,
+        daysPerWeek: programme.daysPerWeek || brodette.daysPerWeek,
+        equipment: programme.equipment?.length ? programme.equipment : brodette.equipment,
+        intensityRules: programme.intensityRules || brodette.intensityRules,
+        warmUp: programme.warmUp || brodette.warmUp,
+        weeklySchedule: programme.weeklySchedule?.length ? programme.weeklySchedule : brodette.weeklySchedule,
+        nutritionAndRecovery: programme.nutritionAndRecovery || brodette.nutritionAndRecovery,
+        featured: true,
+        featuredLabel: "Featured programme",
+        days
+    };
+}
+
+async function withBuiltinDetails(programme) {
+    return withBrodetteDetails(await withHotelDetails(programme));
 }
 
 async function currentOwner() {
@@ -244,7 +359,9 @@ function fromRows(row) {
         isActive: Boolean(row.is_active),
         author: sameProgrammeName(row.name, HOTEL_NAME)
             ? HOTEL_CREDIT
-            : (profile.display_name || profile.username || (sameProgrammeName(row.name, TEMPLATE_NAME) ? "Tewie" : "Member")),
+            : sameProgrammeName(row.name, BRODETTE_NAME)
+                ? BRODETTE_CREDIT
+                : (profile.display_name || profile.username || (sameProgrammeName(row.name, TEMPLATE_NAME) ? "Tewie" : "Member")),
         builtin: false,
         days: (row.programme_days || []).map((day) => ({
             id: day.id,
@@ -402,7 +519,11 @@ async function persist(programme) {
 }
 
 async function builtinSummaries() {
-    return [summary(await builtinProgramme()), summary(await builtinHotelProgramme())];
+    return [
+        summary(await builtinProgramme()),
+        summary(await builtinHotelProgramme()),
+        summary(await builtinBrodetteProgramme())
+    ];
 }
 
 function missingBuiltins(builtins, existing) {
@@ -427,17 +548,18 @@ export async function libraryState() {
 export async function getProgramme(id) {
     if (id === BUILTIN_ID) return builtinProgramme();
     if (id === HOTEL_ID) return builtinHotelProgramme();
+    if (id === BRODETTE_ID) return builtinBrodetteProgramme();
     const where = await backend();
     if (where === "local") {
         const found = readLocal().programmes.find((item) => item.id === id);
-        return found ? withHotelDetails(sortParts(found)) : null;
+        return found ? withBuiltinDetails(sortParts(found)) : null;
     }
     const supabase = await getSupabase();
     const { data: auth } = await supabase.auth.getSession();
     const columns = auth.session ? WITH_AUTHOR : WITHOUT_AUTHOR;
     const { data, error } = await supabase.from("programmes").select(columns).eq("id", id).maybeSingle();
     if (error) throw error;
-    return data ? withHotelDetails(fromRows(data)) : null;
+    return data ? withBuiltinDetails(fromRows(data)) : null;
 }
 
 export async function listMine() {
@@ -447,11 +569,11 @@ export async function listMine() {
     if (where === "local") {
         const programmes = await Promise.all(readLocal().programmes
             .filter((item) => item.ownerId === owner.id)
-            .map((item) => withHotelDetails(sortParts(item))));
+            .map((item) => withBuiltinDetails(sortParts(item))));
         return { owner, programmes, comingSoon: !isDemo(), phonePreview: isDemo() };
     }
     try {
-        const programmes = await Promise.all((await remoteMine(owner.id)).map((item) => withHotelDetails(item)));
+        const programmes = await Promise.all((await remoteMine(owner.id)).map((item) => withBuiltinDetails(item)));
         programmes.forEach((item) => {
             item.persisted = true;
         });
@@ -528,12 +650,12 @@ export async function loadActiveProgramme() {
     const where = await backend();
     if (where === "local") {
         const found = readLocal().programmes.find((item) => item.ownerId === owner.id && item.isActive) || null;
-        return found ? withHotelDetails(found) : null;
+        return found ? withBuiltinDetails(found) : null;
     }
     try {
         const mine = await remoteMine(owner.id);
         const found = mine.find((item) => item.isActive) || null;
-        return found ? withHotelDetails(found) : null;
+        return found ? withBuiltinDetails(found) : null;
     } catch (err) {
         return null;
     }
