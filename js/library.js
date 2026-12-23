@@ -15,11 +15,19 @@ function card(item) {
     link.href = `library.html?id=${encodeURIComponent(item.id)}`;
     link.textContent = item.name;
     title.append(link);
+    if (item.featured) {
+        const featured = document.createElement("p");
+        featured.className = "featured";
+        featured.textContent = "Featured travel programme";
+        article.append(title, featured);
+    } else {
+        article.append(title);
+    }
     const by = document.createElement("p");
     by.textContent = `By ${item.author}`;
     const description = document.createElement("p");
     description.textContent = item.description || "No description.";
-    article.append(title, by, description);
+    article.append(by, description);
     return article;
 }
 
@@ -29,7 +37,10 @@ function exerciseLine(exercise) {
     title.textContent = exercise.name;
     item.append(title);
     const detail = document.createElement("span");
-    detail.textContent = ` ${exercise.sets} × ${exercise.reps || "reps"}`;
+    const bits = [` ${exercise.sets} × ${exercise.reps || "reps"}`];
+    if (exercise.rpe) bits.push(`RPE ${exercise.rpe}`);
+    if (exercise.rest) bits.push(`rest ${exercise.rest}`);
+    detail.textContent = bits.join(" · ");
     item.append(detail);
     if (exercise.notes) {
         const notes = document.createElement("p");
@@ -37,7 +48,22 @@ function exerciseLine(exercise) {
         notes.textContent = exercise.notes;
         item.append(notes);
     }
+    if ((exercise.swaps || []).length) {
+        const swaps = document.createElement("p");
+        swaps.className = "fine";
+        swaps.textContent = `Swap: ${exercise.swaps.join("; ")}`;
+        item.append(swaps);
+    }
     return item;
+}
+
+function section(titleText) {
+    const node = document.createElement("section");
+    node.className = "card";
+    const heading = document.createElement("h2");
+    heading.textContent = titleText;
+    node.append(heading);
+    return node;
 }
 
 async function showDetail(root, id) {
@@ -59,16 +85,58 @@ async function showDetail(root, id) {
     const description = document.createElement("p");
     description.textContent = programme.description || "";
     root.append(back, title, by, description);
+    if (programme.audience) {
+        const audience = document.createElement("p");
+        audience.textContent = programme.audience;
+        root.append(audience);
+    }
+    if (programme.intensityRules) {
+        const intensity = section("Intensity");
+        const text = document.createElement("p");
+        text.textContent = programme.intensityRules;
+        intensity.append(text);
+        root.append(intensity);
+    }
+    if (programme.warmUp) {
+        const warm = section(`Warm-up · ${programme.warmUp.durationMin || ""} min`.replace(" ·  min", ""));
+        if (programme.warmUp.rounds) {
+            const rounds = document.createElement("p");
+            rounds.textContent = `${programme.warmUp.rounds} rounds`;
+            warm.append(rounds);
+        }
+        const list = document.createElement("ul");
+        (programme.warmUp.exercises || []).forEach((exercise) => {
+            const item = document.createElement("li");
+            item.textContent = `${exercise.name} · ${exercise.reps}${exercise.notes ? `. ${exercise.notes}` : ""}`;
+            list.append(item);
+        });
+        warm.append(list);
+        root.append(warm);
+    }
     (programme.days || []).forEach((day) => {
-        const section = document.createElement("section");
-        section.className = "card";
-        const heading = document.createElement("h2");
-        heading.textContent = day.name;
+        const block = section(day.suggestedDay ? `${day.name} · suggested ${day.suggestedDay}` : day.name);
+        if (day.durationMin) {
+            const duration = document.createElement("p");
+            duration.className = "fine";
+            duration.textContent = `${day.durationMin} min`;
+            block.append(duration);
+        }
         const list = document.createElement("ul");
         day.exercises.forEach((exercise) => list.append(exerciseLine(exercise)));
-        section.append(heading, list);
-        root.append(section);
+        block.append(list);
+        root.append(block);
     });
+    if ((programme.dailyTravelHabits || []).length) {
+        const habits = section("Daily travel habits");
+        const list = document.createElement("ul");
+        programme.dailyTravelHabits.forEach((habit) => {
+            const item = document.createElement("li");
+            item.textContent = habit;
+            list.append(item);
+        });
+        habits.append(list);
+        root.append(habits);
+    }
     const status = document.createElement("p");
     status.className = "save-state";
     status.hidden = true;
@@ -98,8 +166,8 @@ async function showList(root) {
     const intro = document.createElement("p");
     intro.textContent = "Shared programmes. Open one and copy it if you want your own version.";
     root.append(title, intro);
-    if (state.comingSoon) root.append(panel("Library coming soon. Shared programmes from other people show up here after the programme tables are added. The built-in plan is below."));
-    if (state.phonePreview) root.append(panel("Phone preview. Shared plans from this browser are listed with the built-in template."));
+    if (state.comingSoon) root.append(panel("Library coming soon. Shared programmes from other people show up here after the programme tables are added. The built-in plans are below."));
+    if (state.phonePreview) root.append(panel("Phone preview. Shared plans from this browser are listed with the built-in templates."));
     if (!state.items.length) root.append(panel("Nothing shared yet."));
     state.items.forEach((item) => root.append(card(item)));
 }

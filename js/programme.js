@@ -3,7 +3,7 @@ import { mergeRemoteLogs, pushProgrammeSession } from "./programme-sync.js";
 import { renderUserProgramme } from "./user-programme.js";
 import { isPressingMovement, suggestLoad, workingKg } from "./progression.js";
 import { readJSON, writeJSON } from "./store.js";
-import { getUnits, kgToLb, lbToKg, mountUnitToggle, round1, weightLabel } from "./units.js";
+import { cmToInches, getUnits, kgToLb, lbToKg, mountUnitToggle, round1, weightLabel } from "./units.js";
 
 const LOG_KEY = "broscience.programme.logs.v1";
 const WEEK_KEY = "broscience.programme.week";
@@ -117,6 +117,35 @@ function shownWeight(kg) {
     return `${round1(amount)} ${weightLabel()}`;
 }
 
+function shownHeight(cm) {
+    if (cm == null || !Number.isFinite(Number(cm))) return "";
+    if (getUnits() !== "imperial") return `${cm} cm`;
+    const inches = cmToInches(cm);
+    const feet = Math.floor(inches / 12);
+    const rest = round1(inches - feet * 12);
+    return `${feet} ft ${rest} in`;
+}
+
+function convertKgText(text) {
+    const value = String(text ?? "");
+    if (getUnits() !== "imperial") return value;
+    return value.replace(/(\d+(?:\.\d+)?)(?:\s*-\s*(\d+(?:\.\d+)?))?\s*kg/gi, (_, first, second) => {
+        const start = `${round1(kgToLb(Number(first)))}`;
+        if (second == null) return `${start} lb`;
+        return `${start}-${round1(kgToLb(Number(second)))} lb`;
+    });
+}
+
+function prettyLongDate(iso) {
+    const [year, month, day] = String(iso).split("-").map(Number);
+    if (!year || !month || !day) return iso;
+    return new Date(year, month - 1, day).toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+    });
+}
+
 function displayEntered(set) {
     if (!set || set.kg == null) return "";
     const units = getUnits();
@@ -151,7 +180,8 @@ function foodLabel(key) {
         energyKcal: "Energy",
         weighIns: "Weigh-ins",
         aroundTraining: "Around training",
-        sleep: "Sleep"
+        sleep: "Sleep",
+        cardio: "Cardio"
     }[key] || key;
 }
 
@@ -364,7 +394,7 @@ function renderFood(data) {
     const food = data.foodAndSteps || {};
     const rows = Object.keys(food)
         .filter((key) => key !== "disclaimer" && food[key])
-        .map((key) => `<h3>${esc(foodLabel(key))}</h3><p>${esc(food[key])}</p>`)
+        .map((key) => `<h3>${esc(foodLabel(key))}</h3><p>${esc(convertKgText(food[key]))}</p>`)
         .join("");
     return `<section id="food"><h2>Food and steps</h2>${rows}</section>`;
 }
@@ -372,17 +402,68 @@ function renderFood(data) {
 function athleteBlock(data) {
     const athlete = data.athlete || {};
     const bits = [
-        athlete.heightCm && `${athlete.heightCm} cm`,
-        athlete.bodyMassKg && `${athlete.bodyMassKg} kg`,
+        athlete.heightCm && shownHeight(athlete.heightCm),
+        athlete.bodyMassKg && shownWeight(athlete.bodyMassKg),
+        athlete.age && `age ${athlete.age}`,
         athlete.level,
         athlete.gym && `${athlete.gym} gym`
     ].filter(Boolean);
+    const scan = [
+        athlete.scanDate && `${prettyLongDate(athlete.scanDate)} scan`,
+        athlete.bodyFatPct && `${athlete.bodyFatPct}% body fat`,
+        athlete.fatFreeMassKg && `${shownWeight(athlete.fatFreeMassKg)} fat-free mass`,
+        athlete.skeletalMuscleKg && `${shownWeight(athlete.skeletalMuscleKg)} skeletal muscle`,
+        athlete.bmrKcal && `BMR ${Number(athlete.bmrKcal).toLocaleString("en-GB")} kcal`,
+        athlete.targetMassKg && `target ${shownWeight(athlete.targetMassKg)}`
+    ].filter(Boolean);
     const lifts = [
-        athlete.benchPress && `Bench ${athlete.benchPress}`,
-        athlete.ezBarCurl && `EZ curl ${athlete.ezBarCurl}`,
+        athlete.benchPress && `Bench ${convertKgText(athlete.benchPress)}`,
+        athlete.ezBarCurl && `EZ curl ${convertKgText(athlete.ezBarCurl)}`,
         athlete.pullUps && `Pull-ups ${athlete.pullUps}`
     ].filter(Boolean);
-    return `<p class="athlete">${esc([...bits, ...lifts].join(" · "))}</p>`;
+    const lines = [
+        bits.length ? `<p class="athlete">${esc(bits.join(" · "))}</p>` : "",
+        scan.length ? `<p class="athlete">${esc(scan.join(" · "))}</p>` : "",
+        lifts.length ? `<p class="athlete">${esc(lifts.join(" · "))}</p>` : ""
+    ];
+    return lines.join("");
+}
+
+function cutStat(label, value) {
+    if (!value) return "";
+    return `<div class="cut-stat"><strong>${esc(label)}</strong><span>${esc(value)}</span></div>`;
+}
+
+function renderCutPlan(data) {
+    const plan = data.cutPlan;
+    if (!plan) return "";
+    const stats = [
+        cutStat("Start", plan.startWeightKg != null ? shownWeight(plan.startWeightKg) : ""),
+        cutStat("Target", plan.targetWeightKg != null ? shownWeight(plan.targetWeightKg) : ""),
+        cutStat("To lose", plan.totalLossKg != null ? shownWeight(plan.totalLossKg) : ""),
+        cutStat("Body fat", plan.targetBodyFatPct || "")
+    ].join("");
+    const rows = [
+        ["Window", [plan.startDate && prettyLongDate(plan.startDate), plan.targetWindow].filter(Boolean).join(" · ")],
+        ["Weekly rate", convertKgText(plan.weeklyRateKg || "")],
+        ["On-site calories", plan.onSiteCaloriesKcal ? `${plan.onSiteCaloriesKcal} kcal` : ""],
+        ["Leave maintenance", plan.leaveMaintenanceKcal ? `${plan.leaveMaintenanceKcal} kcal` : ""],
+        ["Protein", plan.proteinG ? `${plan.proteinG} g` : ""],
+        ["Steps", plan.stepsPerDay || ""],
+        ["Zone 2 cardio", plan.zone2Cardio || ""],
+        ["Rotation", convertKgText(plan.rotationStrategy || "")],
+        ["Weekly adjustment", convertKgText(plan.adjustmentRule || "")],
+        ["Strength", convertKgText(plan.strengthPriority || "")]
+    ].filter(([, value]) => value)
+        .map(([label, value]) => `<h3>${esc(label)}</h3><p>${esc(value)}</p>`)
+        .join("");
+    return `
+        <section id="cut" class="panel cut-plan">
+            <h2>${esc(plan.name || "Cut plan")}</h2>
+            <div class="cut-stats">${stats}</div>
+            ${rows}
+        </section>
+    `;
 }
 
 function pageHtml(data, state) {
@@ -408,6 +489,7 @@ function pageHtml(data, state) {
             <h1>${esc(data.programme || "Programme")}</h1>
             ${athleteBlock(data)}
         </header>
+        ${renderCutPlan(data)}
         <div class="day-switch">${dayButtons}</div>
         <p class="fine">Block week</p>
         <div class="week-switch">${weekButtons}</div>
@@ -415,6 +497,7 @@ function pageHtml(data, state) {
         ${renderSession(data, state.day, state.week)}
         <nav class="jump-row" aria-label="Programme sections">
             <a class="chip" href="#session">Today</a>
+            ${data.cutPlan ? `<a class="chip" href="#cut">Cut plan</a>` : ""}
             <a class="chip" href="#overview">Week</a>
             <a class="chip" href="#progression">Progression</a>
             <a class="chip" href="#food">Food and steps</a>

@@ -1,7 +1,7 @@
 import { getUnits, lbToKg, weightLabel } from "./units.js";
 import { readJSON, writeJSON } from "./store.js";
 import { pushProgrammeSession } from "./programme-sync.js";
-import { loadTrainingProgramme } from "./programme-data.js";
+import { isHotelProgrammeName, loadTrainingProgramme, sameProgrammeName } from "./programme-data.js";
 
 const LOG_KEY = "broscience.programme.logs.v1";
 
@@ -26,6 +26,9 @@ export async function renderUserProgramme(root) {
     const training = await loadTrainingProgramme();
     if (!training) return false;
     const programme = training.programme;
+    // Seeded/active Tewie's program stores days in Supabase; cutPlan, food, and
+    // athlete metadata live in data/programme.json. Use the full template view.
+    if (sameProgrammeName(programme.name, "Tewie's program")) return false;
     const date = today();
     const store = loadStore();
     let dayId = programme.days[0]?.id || "";
@@ -54,6 +57,32 @@ export async function renderUserProgramme(root) {
             days.append(button);
         });
         root.append(title, note, days);
+        if (isHotelProgrammeName(programme.name)) {
+            const credit = document.createElement("p");
+            credit.className = "fine";
+            credit.textContent = `By ${programme.credit || programme.author || "Tewie / Coach"}`;
+            root.append(credit);
+            if (programme.intensityRules) {
+                const intensity = document.createElement("p");
+                intensity.textContent = programme.intensityRules;
+                root.append(intensity);
+            }
+            if (programme.warmUp) {
+                const warm = document.createElement("section");
+                warm.className = "card";
+                const warmTitle = document.createElement("h2");
+                warmTitle.textContent = `Warm-up · ${programme.warmUp.durationMin || 4} min`;
+                warm.append(warmTitle);
+                const list = document.createElement("ul");
+                (programme.warmUp.exercises || []).forEach((exercise) => {
+                    const item = document.createElement("li");
+                    item.textContent = `${exercise.name} · ${exercise.reps}${exercise.notes ? `. ${exercise.notes}` : ""}`;
+                    list.append(item);
+                });
+                warm.append(list);
+                root.append(warm);
+            }
+        }
         if (!day) {
             const empty = document.createElement("p");
             empty.textContent = "This programme has no days yet.";
@@ -71,6 +100,18 @@ export async function renderUserProgramme(root) {
                 notes.className = "fine";
                 notes.textContent = exercise.notes;
                 card.append(notes);
+            }
+            if (exercise.rest || exercise.rpe) {
+                const meta = document.createElement("p");
+                meta.className = "fine";
+                meta.textContent = [exercise.rpe ? `RPE ${exercise.rpe}` : "", exercise.rest ? `Rest ${exercise.rest}` : ""].filter(Boolean).join(" · ");
+                card.append(meta);
+            }
+            if ((exercise.swaps || []).length) {
+                const swaps = document.createElement("p");
+                swaps.className = "fine";
+                swaps.textContent = `Swap: ${exercise.swaps.join("; ")}`;
+                card.append(swaps);
             }
             const key = logKey(programme.id, exercise.id);
             const current = (store.exercises[key] || []).find((item) => item.date === date && item.week === 1);
@@ -132,6 +173,21 @@ export async function renderUserProgramme(root) {
             card.append(target);
             root.append(card);
         });
+        if (isHotelProgrammeName(programme.name) && (programme.dailyTravelHabits || []).length) {
+            const habits = document.createElement("section");
+            habits.className = "card";
+            const habitsTitle = document.createElement("h2");
+            habitsTitle.textContent = "Daily travel habits";
+            habits.append(habitsTitle);
+            const list = document.createElement("ul");
+            programme.dailyTravelHabits.forEach((habit) => {
+                const item = document.createElement("li");
+                item.textContent = habit;
+                list.append(item);
+            });
+            habits.append(list);
+            root.append(habits);
+        }
         const library = document.createElement("p");
         const libraryLink = document.createElement("a");
         libraryLink.href = "library.html";
