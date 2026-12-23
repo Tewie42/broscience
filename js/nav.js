@@ -1,5 +1,6 @@
 import { esc } from "./html.js";
 import { getSupabase, isCommunityConfigured } from "./supabase-client.js";
+import { mountCheckinNudge } from "./checkin-nudge.js";
 
 const LINKS = [
     { href: "index.html", label: "Home" },
@@ -10,6 +11,7 @@ const LINKS = [
     { href: "hall-of-fame.html", label: "Hall of Fame" },
     { href: "calorie.html", label: "Calorie Calculator" },
     { href: "macros.html", label: "Macro Calculator" },
+    { href: "onboarding.html", label: "Check-in" },
     { href: "chat.html", label: "Chatroom" },
     { href: "memes.html", label: "Memes" },
     { href: "profile.html", label: "Profile" }
@@ -113,10 +115,12 @@ if (root) {
             session = data.session;
             label = session ? await labelFor(supabase, session) : "";
             paint();
+            mountCheckinNudge();
             supabase.auth.onAuthStateChange(async (_event, next) => {
                 session = next;
                 label = next ? await labelFor(supabase, next) : "";
                 paint();
+                mountCheckinNudge();
             });
         }).catch(() => {
             /* Nav stays on the logged-out links. */

@@ -12,6 +12,7 @@ import {
     setPref
 } from "./units.js";
 import { readJSON, writeJSON } from "./store.js";
+import { hydrateCalcForm } from "./intake.js";
 
 const FORM_KEY = "broscience.calcForm";
 
@@ -30,8 +31,8 @@ function blankForm() {
 
 function loadForm() {
     const saved = readJSON(FORM_KEY, null);
-    const form = { ...blankForm(), ...(saved || {}) };
-    if (!saved || !saved.sex) form.sex = preferredSex();
+    const form = hydrateCalcForm({ ...blankForm(), ...(saved || {}) });
+    if (!form.sex) form.sex = preferredSex();
     return form;
 }
 

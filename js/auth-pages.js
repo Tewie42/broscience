@@ -9,6 +9,7 @@ import {
 import { compressImage } from "./images.js";
 import { generateStrongPassword } from "./password.js";
 import { getPrefs, setPref } from "./units.js";
+import { afterAuthHref, checkinDue, loadCheckins, loadIntake } from "./intake.js";
 
 const USERNAME = /^[A-Za-z0-9_]{3,20}$/;
 
@@ -275,7 +276,7 @@ async function renderLogin(root, supabase) {
             show(status, communityError(error));
             return;
         }
-        window.location.href = "profile.html";
+        window.location.href = await afterAuthHref();
     });
 
     const reset = document.createElement("form");
@@ -311,7 +312,7 @@ async function renderLogin(root, supabase) {
             show(nextStatus, communityError(error));
             return;
         }
-        window.location.href = "profile.html";
+        window.location.href = await afterAuthHref();
     });
 
     root.append(form, reset, next, linkLine("signup.html", "Need an account? Sign up"));
@@ -398,7 +399,7 @@ function renderSignup(root, supabase) {
             status.className = "save-state";
             return;
         }
-        window.location.href = "profile.html";
+        window.location.href = await afterAuthHref();
     });
     root.append(form, linkLine("login.html", "Already have an account? Log in"));
 }
@@ -565,7 +566,45 @@ async function renderProfile(root, supabase) {
         await supabase.auth.signOut();
         window.location.href = "index.html";
     });
-    root.append(form, out);
+    const tools = document.createElement("div");
+    tools.className = "card";
+    const toolsTitle = document.createElement("h2");
+    toolsTitle.textContent = "Stats and check-in";
+    const toolsCopy = document.createElement("p");
+    toolsCopy.textContent = "Update current stats, goal stats, or log this week's bodyweight.";
+    const intakeLink = document.createElement("p");
+    const questionnaire = document.createElement("a");
+    questionnaire.href = "onboarding.html";
+    questionnaire.textContent = "Open questionnaire";
+    intakeLink.append(questionnaire);
+    const checkLink = document.createElement("p");
+    const checkin = document.createElement("a");
+    checkin.href = "onboarding.html#checkin";
+    checkin.textContent = "Log a weekly check-in";
+    checkLink.append(checkin);
+    tools.append(toolsTitle, toolsCopy, intakeLink, checkLink);
+    try {
+        const loaded = await loadIntake();
+        const checks = await loadCheckins();
+        if (checkinDue(loaded.intake, checks.checkins)) {
+            const due = document.createElement("p");
+            due.className = "panel";
+            due.textContent = "Weekly check-in is due. Log this week's bodyweight when you can.";
+            tools.append(due);
+        }
+        if (!loaded.intake.completedAt) {
+            const pending = document.createElement("p");
+            pending.className = "fine";
+            pending.textContent = loaded.intake.skippedAt
+                ? "Questionnaire skipped. You can still fill it in from here."
+                : "Questionnaire is not finished yet.";
+            tools.append(pending);
+        }
+    } catch (err) {
+        /* Profile still works if intake cannot load. */
+    }
+
+    root.append(tools, form, out);
 }
 
 init();

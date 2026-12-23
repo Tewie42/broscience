@@ -630,6 +630,15 @@ export async function copyProgramme(id) {
     return { programme: copy };
 }
 
+export async function copyAndActivateProgramme(id) {
+    const result = await copyProgramme(id);
+    if (!result.programme) return result;
+    const programme = result.programme;
+    programme.isActive = true;
+    await persist(programme);
+    return { programme };
+}
+
 export async function loadTrainingProgramme() {
     const active = await loadActiveProgramme();
     if (active) return { programme: active, source: "active" };
