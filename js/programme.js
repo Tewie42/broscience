@@ -18,6 +18,7 @@ import { cmToInches, getUnits, kgToLb, lbToKg, mountUnitToggle, round1, weightLa
 const LOG_KEY = "broscience.programme.logs.v1";
 const WEEK_KEY = "broscience.programme.week";
 const WEEK_MAP_KEY = "broscience.programme.week.byProgramme.v1";
+const VISUALS_KEY = "broscience_show_visuals";
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const DAY_LABEL = {
     Sun: "Sunday",
@@ -298,6 +299,117 @@ function movementButtons(exercise) {
     `).join("")}</div>`;
 }
 
+function visualsApi() {
+    return globalThis.BroExerciseVisuals || null;
+}
+
+function showFormVisuals() {
+    try {
+        return localStorage.getItem(VISUALS_KEY) !== "0";
+    } catch (err) {
+        return true;
+    }
+}
+
+function writeFormVisuals(on) {
+    try {
+        localStorage.setItem(VISUALS_KEY, on ? "1" : "0");
+    } catch (err) {
+        /* Keep the toggle working even if storage is blocked. */
+    }
+}
+
+function lookupVisual(name) {
+    const api = visualsApi();
+    return api && typeof api.lookup === "function" ? api.lookup(name) : null;
+}
+
+function visualAlt(name) {
+    return `${name} — Start and Finish positions`;
+}
+
+function renderVisual(name) {
+    const visual = lookupVisual(name);
+    if (!visual) return "";
+    const alt = visualAlt(name);
+    return `
+        <button type="button" class="lift-visual" data-visual-src="${esc(visual.src)}" data-visual-alt="${esc(alt)}" aria-label="Open ${esc(name)} start and finish illustration">
+            <img src="${esc(visual.src)}" alt="${esc(alt)}" width="800" height="450" loading="lazy" decoding="async">
+        </button>
+    `;
+}
+
+let visualLightbox = null;
+let visualLightboxOpener = null;
+
+function closeVisualLightbox() {
+    if (!visualLightbox || visualLightbox.hidden) return;
+    visualLightbox.hidden = true;
+    document.body.classList.remove("visual-lightbox-open");
+    const image = visualLightbox.querySelector(".visual-lightbox-image");
+    image?.removeAttribute("src");
+    visualLightboxOpener?.focus();
+    visualLightboxOpener = null;
+}
+
+function ensureVisualLightbox() {
+    if (visualLightbox) return visualLightbox;
+    visualLightbox = document.createElement("div");
+    visualLightbox.className = "visual-lightbox";
+    visualLightbox.hidden = true;
+    visualLightbox.setAttribute("role", "dialog");
+    visualLightbox.setAttribute("aria-modal", "true");
+    visualLightbox.setAttribute("aria-label", "Exercise form illustration");
+    visualLightbox.innerHTML = `
+        <button type="button" class="chip visual-lightbox-close" data-visual-close>Close</button>
+        <img class="visual-lightbox-image" alt="">
+    `;
+    document.body.append(visualLightbox);
+    visualLightbox.addEventListener("click", (event) => {
+        if (event.target === visualLightbox || event.target.closest("[data-visual-close]")) {
+            closeVisualLightbox();
+        }
+    });
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeVisualLightbox();
+    });
+    return visualLightbox;
+}
+
+function openVisualLightbox(src, alt, opener) {
+    const box = ensureVisualLightbox();
+    const image = box.querySelector(".visual-lightbox-image");
+    image.src = src;
+    image.alt = alt || "";
+    visualLightboxOpener = opener || null;
+    box.hidden = false;
+    document.body.classList.add("visual-lightbox-open");
+    box.querySelector("[data-visual-close]")?.focus();
+}
+
+function bindVisualButton(button) {
+    if (!button || button.dataset.visualBound === "1") return;
+    button.dataset.visualBound = "1";
+    button.addEventListener("click", () => {
+        openVisualLightbox(button.dataset.visualSrc, button.dataset.visualAlt, button);
+    });
+}
+
+function paintCardVisual(card, name) {
+    const existing = card.querySelector(".lift-visual");
+    const html = renderVisual(name);
+    if (!html) {
+        existing?.remove();
+        return;
+    }
+    const wrap = document.createElement("div");
+    wrap.innerHTML = html.trim();
+    const next = wrap.firstElementChild;
+    if (existing) existing.replaceWith(next);
+    else card.querySelector("h3")?.after(next);
+    bindVisualButton(next);
+}
+
 function renderLift(exercise, ctx, tag, showRest) {
     const sets = plannedSets(exercise, ctx);
     const last = selectLast((ctx.store?.exercises?.[exerciseLogKey(exercise, ctx)] || []), ctx.week, ctx.date);
@@ -342,6 +454,7 @@ function renderLift(exercise, ctx, tag, showRest) {
             data-rep-top="${repTop ?? ""}"
             data-deload="${ctx.week === ctx.deloadWeek ? "1" : "0"}">
             <h3><span class="tag">${esc(tag)}</span> ${esc(exercise.name)}</h3>
+            ${renderVisual(exercise.name)}
             <p class="prescription">${esc(sets)} × ${esc(exercise.reps)}${exercise.rpe ? ` · RPE ${esc(exercise.rpe)}` : ""}</p>
             ${exercise.startLoad ? `<p><strong>Start:</strong> ${esc(exercise.startLoad)}</p>` : ""}
             ${exercise.notes ? `<p>${esc(exercise.notes)}</p>` : ""}
@@ -655,6 +768,9 @@ function pageHtml(data, state) {
         <div class="day-switch">${dayButtons}</div>
         <p class="fine">Block week</p>
         <div class="week-switch">${weekButtons}</div>
+        <div class="visual-switch">
+            <button type="button" class="chip" data-visuals-toggle aria-pressed="${showFormVisuals() ? "true" : "false"}">Form visuals: ${showFormVisuals() ? "ON" : "OFF"}</button>
+        </div>
         ${showUnits ? `<div id="unitSlot"></div>` : ""}
         ${renderSession(data, state.day, state.week, state.store, state.date)}
         <nav class="jump-row" aria-label="Programme sections">
@@ -854,6 +970,11 @@ function bind(root, data, state) {
     if (!data.bodyweightOnly) {
         mountUnitToggle(document.getElementById("unitSlot"), () => render(root, data, state));
     }
+    root.querySelector("[data-visuals-toggle]")?.addEventListener("click", () => {
+        writeFormVisuals(!showFormVisuals());
+        render(root, data, state);
+    });
+    root.querySelectorAll(".lift-visual").forEach((button) => bindVisualButton(button));
     root.querySelectorAll("[data-week]").forEach((button) => {
         button.addEventListener("click", () => {
             state.week = Number(button.dataset.week);
@@ -912,6 +1033,7 @@ function bind(root, data, state) {
                 card.querySelectorAll("[data-pick-movement]").forEach((choice) => {
                     choice.setAttribute("aria-pressed", choice === button ? "true" : "false");
                 });
+                paintCardVisual(card, movement);
                 const nextStore = loadStore();
                 fillCard(card, nextStore, state);
                 paintMeta(card, nextStore, state);
@@ -967,6 +1089,8 @@ function bind(root, data, state) {
 function render(root, data, state) {
     state.store = loadStore();
     state.data = data;
+    closeVisualLightbox();
+    root.classList.toggle("visuals-off", !showFormVisuals());
     root.innerHTML = pageHtml(data, state);
     bind(root, data, state);
 }
