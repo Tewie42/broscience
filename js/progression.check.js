@@ -1,10 +1,16 @@
 import assert from "node:assert/strict";
 import {
     suggestLoad,
+    suggestProgression,
     parseRepRange,
+    parseWorkTarget,
     parseTargetRpe,
     isPrehab,
-    isPressingMovement
+    isPressingMovement,
+    isBodyweightExercise,
+    loadMode,
+    blockPlan,
+    formatSuggestion
 } from "./progression.js";
 
 const warning = "If the shoulder hurts (sharp pain, painful clicking, or pain that lingers after training), stop that movement and see a physio.";
@@ -148,5 +154,239 @@ const legacy = {
 const fromOldLog = suggest({ last: legacy });
 assert.equal(fromOldLog.kind, "hold");
 assert.equal(fromOldLog.kg, 80);
+
+assert.deepEqual(parseRepRange("8-10"), { bottom: 8, top: 10 });
+assert.deepEqual(parseRepRange("10-12"), { bottom: 10, top: 12 });
+assert.deepEqual(parseRepRange("10-12 each leg"), { bottom: 10, top: 12 });
+assert.deepEqual(parseWorkTarget("8-10"), { mode: "reps", bottom: 8, top: 10, unit: "reps" });
+assert.deepEqual(parseWorkTarget("10-12 each leg"), { mode: "reps", bottom: 10, top: 12, unit: "reps" });
+assert.deepEqual(parseWorkTarget("AMRAP"), { mode: "amrap", bottom: null, top: null, unit: "reps" });
+assert.deepEqual(parseWorkTarget("45 sec"), { mode: "time", bottom: 45, top: 45, unit: "s" });
+assert.deepEqual(parseWorkTarget("30-40 s"), { mode: "time", bottom: 30, top: 40, unit: "s" });
+assert.deepEqual(parseWorkTarget("40 s each side"), { mode: "time", bottom: 40, top: 40, unit: "s" });
+assert.equal(parseWorkTarget("45 s wall sit + 45 s brisk march/shadowbox").mode, "time");
+assert.equal(parseWorkTarget("Odd min: 10 step-back burpees (no jump); Even min: 40 s plank").mode, "mixed");
+
+assert.equal(isBodyweightExercise("Tempo push-ups"), true);
+assert.equal(isBodyweightExercise("Hollow-body hold", { reps: "30-40 s" }), true);
+assert.equal(isBodyweightExercise("Barbell hip thrust"), false);
+assert.equal(isBodyweightExercise("Pull-ups (bodyweight or assisted)"), true);
+assert.equal(loadMode({ name: "Tempo push-ups", reps: "8-15", bodyweightOnly: true }), "bodyweight");
+assert.equal(loadMode({ name: "Hollow-body hold", reps: "30-40 s", bodyweightOnly: true }), "timed");
+assert.equal(loadMode({
+    name: "8-minute quiet EMOM",
+    reps: "Odd min: 10 step-back burpees (no jump); Even min: 40 s plank",
+    bodyweightOnly: true
+}), "mixed");
+assert.equal(loadMode({ name: "Barbell hip thrust", reps: "8-10" }), "weighted");
+assert.equal(loadMode({
+    name: "Pull-ups (bodyweight or assisted)",
+    reps: "6-10",
+    last: session(10, [8, 8, 8], "good")
+}), "weighted");
+
+assert.deepEqual(blockPlan({ blockWeeks: 8 }), { weeks: 8, deloadWeek: 8 });
+assert.deepEqual(blockPlan({}), { weeks: 8, deloadWeek: 8 });
+
+function hotelSession(reps, difficulty, extra = {}) {
+    return {
+        week: extra.week ?? 1,
+        sets: reps.map((rep) => ({ kg: null, reps: String(rep) })),
+        difficulty: difficulty ?? null,
+        loggedRpe: extra.loggedRpe ?? null,
+        shoulderOff: Boolean(extra.shoulderOff)
+    };
+}
+
+const pushUpStart = suggestProgression({
+    name: "Tempo push-ups",
+    reps: "8-15",
+    rpe: "8",
+    last: null,
+    week: 1,
+    deloadWeek: 8,
+    bodyweightOnly: true
+});
+assert.equal(pushUpStart.kind, "start");
+assert.equal(pushUpStart.kg, null);
+assert.equal(pushUpStart.reps, 8);
+assert.match(pushUpStart.reason, /Start near 8 reps/);
+
+const holdStart = suggestProgression({
+    name: "Hollow-body hold",
+    reps: "30-40 s",
+    rpe: "8",
+    last: null,
+    week: 1,
+    deloadWeek: 8,
+    bodyweightOnly: true
+});
+assert.equal(holdStart.reps, 30);
+assert.match(holdStart.reason, /seconds left/);
+assert.doesNotMatch(holdStart.reason, /reps in reserve/);
+
+const emomStart = suggestProgression({
+    name: "8-minute quiet EMOM",
+    reps: "Odd min: 10 step-back burpees (no jump); Even min: 40 s plank",
+    rpe: "8",
+    last: null,
+    week: 1,
+    deloadWeek: 8,
+    bodyweightOnly: true
+});
+assert.equal(emomStart.kg, null);
+assert.equal(emomStart.reps, null);
+assert.match(emomStart.reason, /written circuit/);
+assert.doesNotMatch(formatSuggestion(emomStart, (kg) => `${kg} kg`), /40 s/);
+assert.doesNotMatch(formatSuggestion(pushUpStart, (kg) => `${kg} kg`), /kg/);
+
+const pushUpUp = suggestProgression({
+    name: "Tempo push-ups",
+    reps: "8-15",
+    rpe: "8",
+    last: hotelSession([15, 15, 15, 15], "good"),
+    week: 2,
+    deloadWeek: 8,
+    bodyweightOnly: true
+});
+assert.equal(pushUpUp.kind, "increase");
+assert.equal(pushUpUp.kg, null);
+assert.equal(pushUpUp.reps, 16);
+assert.match(pushUpUp.reason, /harder variation|Add a rep/);
+assert.equal(formatSuggestion(pushUpUp, (kg) => `${kg} kg`), "Next: 16 reps  ↑ +1");
+
+const pushUpHold = suggestProgression({
+    name: "Tempo push-ups",
+    reps: "8-15",
+    rpe: "8",
+    last: hotelSession([12, 11, 10, 10], "good"),
+    week: 2,
+    deloadWeek: 8,
+    bodyweightOnly: true
+});
+assert.equal(pushUpHold.kind, "hold");
+assert.equal(pushUpHold.kg, null);
+
+const pushUpDrop = suggestProgression({
+    name: "Tempo push-ups",
+    reps: "8-15",
+    rpe: "8",
+    last: hotelSession([8, 8, 6, 5], "good"),
+    week: 2,
+    deloadWeek: 8,
+    bodyweightOnly: true
+});
+assert.equal(pushUpDrop.kind, "drop");
+assert.equal(pushUpDrop.kg, null);
+
+const holdUp = suggestProgression({
+    name: "Hollow-body hold",
+    reps: "30-40 s",
+    rpe: "8",
+    last: hotelSession([40, 40, 40], "easy"),
+    week: 3,
+    deloadWeek: 8,
+    bodyweightOnly: true
+});
+assert.equal(holdUp.kind, "increase");
+assert.equal(holdUp.kg, null);
+assert.equal(holdUp.unit, "s");
+assert.equal(holdUp.reps, 50);
+assert.match(formatSuggestion(holdUp, (kg) => `${kg} kg`), /50 s/);
+
+const holdDeload = suggestProgression({
+    name: "Side plank",
+    reps: "40 s each side",
+    rpe: "8",
+    last: hotelSession([40, 40], "good", { week: 7 }),
+    week: 8,
+    deloadWeek: 8
+});
+assert.equal(holdDeload.kind, "deload");
+assert.equal(holdDeload.kg, null);
+assert.ok(holdDeload.reps < 40);
+
+const hipThrust = suggestProgression({
+    name: "Barbell hip thrust",
+    reps: "8-10",
+    rpe: "8",
+    last: session(60, [10, 10, 10, 10], "good"),
+    week: 2,
+    deloadWeek: 8
+});
+assert.equal(hipThrust.kind, "increase");
+assert.equal(hipThrust.kg, 62.5);
+assert.equal(hipThrust.mode, "weighted");
+
+const customSquat = suggestProgression({
+    name: "Squat",
+    reps: "5",
+    last: session(100, [5, 5, 5], "easy"),
+    week: 2,
+    deloadWeek: 8
+});
+assert.equal(customSquat.kind, "increase");
+assert.equal(customSquat.kg, 105);
+
+const customPressNoHistory = suggestProgression({
+    name: "Incline dumbbell press",
+    reps: "8-10",
+    rpe: "8",
+    last: null,
+    week: 1,
+    deloadWeek: 8
+});
+assert.equal(customPressNoHistory.kind, "start");
+assert.equal(customPressNoHistory.kg, null);
+assert.match(customPressNoHistory.reason, /No history yet/);
+
+const pullUpGym = suggestProgression({
+    name: "Pull-ups (bodyweight or assisted)",
+    reps: "6-10",
+    rpe: "8",
+    last: hotelSession([10, 10, 10, 10], "good"),
+    week: 2,
+    deloadWeek: 8
+});
+assert.equal(pullUpGym.kind, "increase");
+assert.equal(pullUpGym.kg, null);
+assert.equal(pullUpGym.reps, 11);
+
+const hotelDeload = suggestProgression({
+    name: "Pike push-ups",
+    reps: "8-12",
+    rpe: "8",
+    last: hotelSession([12, 12, 12], "good", { week: 7 }),
+    week: 8,
+    deloadWeek: 8,
+    bodyweightOnly: true
+});
+assert.equal(hotelDeload.kind, "deload");
+assert.equal(hotelDeload.kg, null);
+
+const nextHotelBlock = suggestProgression({
+    name: "Tempo push-ups",
+    reps: "8-15",
+    rpe: "8",
+    last: hotelSession([12, 12, 12, 12], "good", { week: 8 }),
+    week: 1,
+    deloadWeek: 8,
+    weekOneReps: 12,
+    bodyweightOnly: true
+});
+assert.equal(nextHotelBlock.kind, "next-block");
+assert.equal(nextHotelBlock.reps, 13);
+
+const amrap = suggestProgression({
+    name: "Push-ups",
+    reps: "AMRAP",
+    last: hotelSession([18, 16, 14], "good"),
+    week: 2,
+    deloadWeek: 8,
+    bodyweightOnly: true
+});
+assert.equal(amrap.kind, "increase");
+assert.equal(amrap.kg, null);
+assert.equal(amrap.reps, 15);
 
 console.log("progression checks passed");

@@ -634,6 +634,11 @@ td {
     text-align: left;
 }
 
+.prescription {
+    color: #dbe4ff;
+    margin: 0 0 8px;
+}
+
 .suggest-line,
 .rate-label {
     margin: 8px 0 4px;
