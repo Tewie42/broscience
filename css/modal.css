@@ -69,8 +69,9 @@
    ================================ */
 
 .keycap {
-    background: #d9d9d0;
-    border: 3px solid #000;
+    background: #000;
+    color: #d6ff4a;
+    border: 3px solid #147a38;
     border-radius: 6px;
     min-height: 44px;
     padding: 12px;
@@ -79,13 +80,14 @@
     box-shadow: 0 4px #000;
     transition: 0.1s;
     width: 100%;
-    font-family: 'Bangers', sans-serif;
+    font-family: inherit;
 }
 
 .keycap:hover {
     box-shadow: 0 2px #000;
     transform: translateY(2px);
-    background: #cfcfc7;
+    background: #060605;
+    color: #d6ff4a;
 }
 
 /* ================================
@@ -99,12 +101,15 @@
 }
 
 .bubble-input {
-    background: #f2f2e8;
-    border: 3px solid #000;
+    background: #000;
+    color: #d6ff4a;
+    -webkit-text-fill-color: #d6ff4a;
+    caret-color: #d6ff4a;
+    border: 3px solid #147a38;
     padding: 10px;
-    border-radius: 6px;
+    border-radius: 0;
     font-size: 16px;
-    font-family: 'Bangers', sans-serif;
+    font-family: inherit;
 }
 
 /* ================================
@@ -155,8 +160,10 @@
     color: #fff;
 }
 .keycap.selected {
-    background: #3d3d40;
-    box-shadow: 0 2px #1911e1;
+    background: #102018;
+    color: #d6ff4a;
+    border-color: #d6ff4a;
+    box-shadow: 0 2px #00b33c;
     transform: translateY(2px);
 }
 

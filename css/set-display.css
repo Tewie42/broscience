@@ -8,8 +8,9 @@
     font-display: swap;
 }
 
-.set-row input {
-    width: 6.6rem;
+.set-row input,
+.field input[data-field="weight"],
+.field input[data-field="reps"] {
     min-height: 48px;
     padding: 8px 10px;
     font-family: "DSEG7-Classic", "Courier New", monospace;
@@ -30,19 +31,38 @@
     appearance: none;
 }
 
+.set-row input {
+    width: 6.6rem;
+}
+
 .set-row input[data-field="reps"] {
     width: 4.4rem;
 }
 
-.set-row input::placeholder {
+.set-row input::placeholder,
+.field input[data-field="weight"]::placeholder,
+.field input[data-field="reps"]::placeholder {
     color: #2f7a40;
     -webkit-text-fill-color: #2f7a40;
     text-shadow: none;
     opacity: 1;
 }
 
-.set-row input:focus {
+.set-row input:focus,
+.field input[data-field="weight"]:focus,
+.field input[data-field="reps"]:focus {
     border-color: #d6ff4a;
     box-shadow: 0 0 12px rgba(214, 255, 74, 0.55), inset 0 0 8px rgba(214, 255, 74, 0.18);
     text-shadow: 0 0 8px rgba(214, 255, 74, 0.85);
+}
+
+.set-row input:-webkit-autofill,
+.set-row input:-webkit-autofill:hover,
+.set-row input:-webkit-autofill:focus,
+.field input[data-field="weight"]:-webkit-autofill,
+.field input[data-field="reps"]:-webkit-autofill {
+    -webkit-text-fill-color: #d6ff4a;
+    caret-color: #d6ff4a;
+    box-shadow: 0 0 0 1000px #000 inset;
+    transition: background-color 9999s ease-out;
 }

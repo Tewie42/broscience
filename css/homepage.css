@@ -6,8 +6,18 @@
     box-sizing: border-box;
 }
 
+:root {
+    color-scheme: dark;
+    --calc-bg: #000;
+    --calc-fg: #d6ff4a;
+    --calc-border: #147a38;
+    --calc-placeholder: #2f7a40;
+    --calc-focus: #d6ff4a;
+}
+
 html {
     scroll-padding-top: 16px;
+    color-scheme: dark;
 }
 
 body {
@@ -17,6 +27,145 @@ body {
     color: #8eabff;
     display: flex;
     overflow-wrap: break-word;
+}
+
+/* Dark calculator form controls on every page */
+input,
+select,
+textarea,
+button {
+    color-scheme: dark;
+}
+
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--calc-fg);
+    -webkit-text-fill-color: var(--calc-fg);
+    caret-color: var(--calc-fg);
+    background: var(--calc-bg);
+    border: 3px solid var(--calc-border);
+    border-radius: 0;
+    box-shadow: inset 0 0 10px rgba(0, 255, 80, 0.08);
+    accent-color: var(--calc-fg);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--calc-placeholder);
+    -webkit-text-fill-color: var(--calc-placeholder);
+    opacity: 1;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--calc-focus);
+    outline-offset: 2px;
+    border-color: var(--calc-focus);
+    box-shadow: 0 0 12px rgba(214, 255, 74, 0.45), inset 0 0 8px rgba(214, 255, 74, 0.18);
+}
+
+select option,
+select optgroup {
+    color: var(--calc-fg);
+    background: var(--calc-bg);
+}
+
+input[type="file"] {
+    padding: 8px;
+    color: var(--calc-fg);
+    background: var(--calc-bg);
+}
+
+input[type="file"]::file-selector-button,
+input[type="file"]::-webkit-file-upload-button {
+    margin-right: 10px;
+    min-height: 36px;
+    padding: 8px 12px;
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--calc-fg);
+    background: #060605;
+    border: 3px solid var(--calc-border);
+    cursor: pointer;
+}
+
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    min-height: 44px;
+    accent-color: var(--calc-fg);
+    background: #000;
+    box-shadow: none;
+    border: 3px solid var(--calc-border);
+    padding: 0;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+    height: 10px;
+    background: #000;
+    border: 3px solid var(--calc-border);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    margin-top: -9px;
+    background: var(--calc-fg);
+    border: 3px solid #000;
+}
+
+input[type="range"]::-moz-range-track {
+    height: 10px;
+    background: #000;
+    border: 3px solid var(--calc-border);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    background: var(--calc-fg);
+    border: 3px solid #000;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    width: 1.15rem;
+    height: 1.15rem;
+    accent-color: var(--calc-fg);
+    background: var(--calc-bg);
+    box-shadow: none;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    filter: invert(84%) sepia(48%) saturate(748%) hue-rotate(21deg) brightness(104%) contrast(104%);
+    opacity: 0.95;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--calc-fg);
+    caret-color: var(--calc-fg);
+    border-color: var(--calc-border);
+    box-shadow: 0 0 0 1000px var(--calc-bg) inset;
+    transition: background-color 9999s ease-out;
 }
 
 /* ================================
@@ -167,8 +316,9 @@ body {
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
-select:focus-visible {
-    outline: 2px solid #f2f2f2;
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid #d6ff4a;
     outline-offset: 2px;
 }
 
