@@ -668,6 +668,7 @@ async function init() {
 
     function reportControl(targetId) {
         const wrap = document.createElement("div");
+        wrap.className = "hof-report";
         const open = document.createElement("button");
         open.type = "button";
         open.className = "text-btn";
