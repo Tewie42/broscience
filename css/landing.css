@@ -103,6 +103,14 @@
     margin: 0;
 }
 
+.offer p + p {
+    margin-top: 10px;
+}
+
+.offer a {
+    color: #c6ff4a;
+}
+
 .steps {
     list-style: none;
     margin: 0;

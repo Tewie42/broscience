@@ -8,6 +8,7 @@ import {
 } from "./supabase-client.js";
 import { compressImage } from "./images.js";
 import { generateStrongPassword } from "./password.js";
+import { getPrefs, setPref } from "./units.js";
 
 const USERNAME = /^[A-Za-z0-9_]{3,20}$/;
 
@@ -362,11 +363,19 @@ async function renderProfile(root, supabase) {
         return;
     }
     const user = authData.session.user;
-    const { data: profile, error } = await supabase
+    let profileQuery = await supabase
         .from("profiles")
-        .select("username, display_name, avatar_url")
+        .select("username, display_name, avatar_url, division")
         .eq("id", user.id)
         .maybeSingle();
+    if (profileQuery.error) {
+        profileQuery = await supabase
+            .from("profiles")
+            .select("username, display_name, avatar_url")
+            .eq("id", user.id)
+            .maybeSingle();
+    }
+    const { data: profile, error } = profileQuery;
     if (error) {
         root.append(panel(communityError(error)));
         return;
@@ -398,12 +407,48 @@ async function renderProfile(root, supabase) {
     preview.hidden = !avatarUrl;
     if (avatarUrl) preview.src = avatarUrl;
     const status = statusNode();
+    const hasDivision = Object.prototype.hasOwnProperty.call(profile, "division");
+    let division = profile.division === "brodette" || profile.division === "bro"
+        ? profile.division
+        : (getPrefs().gender || "");
+    const divisionWrap = document.createElement("div");
+    divisionWrap.className = "field";
+    if (hasDivision) {
+        const label = document.createElement("span");
+        label.textContent = "Hall of Fame division";
+        const chips = document.createElement("div");
+        chips.className = "unit-toggle";
+        chips.setAttribute("role", "group");
+        chips.setAttribute("aria-label", "Hall of Fame division");
+        [["bro", "Bro"], ["brodette", "Brodette"]].forEach(([value, text]) => {
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "chip";
+            chip.dataset.division = value;
+            chip.textContent = text;
+            chip.setAttribute("aria-pressed", division === value ? "true" : "false");
+            chip.addEventListener("click", () => {
+                division = division === value ? "" : value;
+                chips.querySelectorAll("[data-division]").forEach((btn) => {
+                    btn.setAttribute("aria-pressed", btn.dataset.division === division ? "true" : "false");
+                });
+            });
+            chips.append(chip);
+        });
+        const hint = document.createElement("p");
+        hint.className = "fine";
+        hint.textContent = "Used only for the Hall of Fame Bros / Brodettes filters. Leave both off to appear under All.";
+        divisionWrap.append(label, chips, hint);
+    }
     form.append(
         who,
         preview,
         field("Username", username),
         field("Display name", display),
-        field("Avatar image (optional)", file),
+        field("Avatar image (optional)", file)
+    );
+    if (hasDivision) form.append(divisionWrap);
+    form.append(
         button("Save profile"),
         status
     );
@@ -434,11 +479,14 @@ async function renderProfile(root, supabase) {
                 return;
             }
         }
-        const { error: updateError } = await supabase.from("profiles").update({
+        const patch = {
             username: name,
             display_name: display.value.trim() || name,
             avatar_url: avatar
-        }).eq("id", user.id);
+        };
+        if (hasDivision) patch.division = division || null;
+        const { error: updateError } = await supabase.from("profiles").update(patch).eq("id", user.id);
+        if (!updateError && (division === "bro" || division === "brodette")) setPref({ gender: division });
         if (updateError) {
             const text = /duplicate|unique/i.test(updateError.message || "")
                 ? "That username is taken."

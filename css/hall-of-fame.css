@@ -1,0 +1,207 @@
+.hof-lead,
+.hof-note {
+    max-width: 720px;
+    color: #c5cbe0;
+}
+
+.hof-toolbar,
+.hof-filters,
+.hof-boards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0 12px;
+    max-width: 720px;
+}
+
+.hof-card,
+.hof-form,
+.hof-proof,
+.hof-empty {
+    max-width: 720px;
+}
+
+.hof-rank {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.hof-place {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #060605;
+    color: #c6ff4a;
+    border: 3px solid #000;
+    font-size: 18px;
+}
+
+.hof-rank-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.hof-who {
+    margin: 0;
+    color: #f4f7ff;
+    font-size: 20px;
+    overflow-wrap: anywhere;
+}
+
+.hof-score {
+    margin: 4px 0 0;
+    color: #7dffa8;
+    font-size: 22px;
+}
+
+.hof-meta,
+.hof-lifts {
+    margin: 6px 0 0;
+    color: #c5cbe0;
+    font-size: 15px;
+}
+
+.hof-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin-top: 8px;
+}
+
+.hof-thumb {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    margin-top: 8px;
+    background: #000;
+    border: 3px solid #000;
+}
+
+.hof-embed {
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border: 3px solid #000;
+    margin-top: 8px;
+}
+
+.hof-embed iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.hof-form .error,
+.hof-form .save-state {
+    margin: 12px 0 4px;
+}
+
+#hofApp input,
+#hofApp select,
+#hofApp textarea {
+    color-scheme: dark;
+    width: 100%;
+    min-height: 44px;
+    padding: 12px;
+    box-sizing: border-box;
+    font-size: 16px;
+    font-family: inherit;
+    color: #f4f7ff;
+    caret-color: #d6ff4a;
+    background: #0b0d14;
+    border: 2px solid #3d4f86;
+    border-radius: 0;
+    box-shadow: inset 0 0 0 1px rgba(75, 118, 255, 0.18);
+}
+
+#hofApp textarea {
+    min-height: 96px;
+    resize: vertical;
+}
+
+#hofApp input::placeholder,
+#hofApp textarea::placeholder {
+    color: #8eabff;
+    opacity: 0.72;
+}
+
+#hofApp input:focus,
+#hofApp select:focus,
+#hofApp textarea:focus {
+    outline: 2px solid #8eabff;
+    outline-offset: 2px;
+    border-color: #4b76ff;
+    box-shadow: 0 0 0 1px #4b76ff, inset 0 0 0 1px rgba(75, 118, 255, 0.28);
+}
+
+#hofApp input:-webkit-autofill,
+#hofApp input:-webkit-autofill:hover,
+#hofApp input:-webkit-autofill:focus,
+#hofApp textarea:-webkit-autofill {
+    -webkit-text-fill-color: #f4f7ff;
+    caret-color: #d6ff4a;
+    box-shadow: 0 0 0 1000px #0b0d14 inset;
+    transition: background-color 9999s ease-out;
+}
+
+#hofApp select option {
+    color: #f4f7ff;
+    background: #0b0d14;
+}
+
+#hofApp input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.9;
+}
+
+#hofApp .hof-report {
+    flex: 1 1 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+}
+
+#hofApp .hof-report .text-btn {
+    align-self: flex-start;
+}
+
+.hof-proof[hidden],
+.hof-form[hidden] {
+    display: none;
+}
+
+.hof-mine {
+    display: grid;
+    gap: 12px;
+    max-width: 720px;
+}
+
+.hof-entry h3 {
+    margin: 0 0 6px;
+    color: #f4f7ff;
+}
+
+@media (max-width: 900px) {
+    .hof-toolbar,
+    .hof-filters,
+    .hof-boards,
+    .hof-card,
+    .hof-form,
+    .hof-proof,
+    .hof-empty,
+    .hof-mine,
+    .hof-lead,
+    .hof-note {
+        max-width: 100%;
+    }
+}

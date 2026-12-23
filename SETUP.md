@@ -53,8 +53,16 @@ Open confirmation and password-reset links in the same browser you used to sign 
 
 Run `supabase/migrations/20261213160000_programmes.sql`, then optionally `supabase/seed/tewie-program.sql` after you replace `PASTE_USER_ID_HERE` with your user id. Details are in `supabase/README.md`. The site keeps working if you have not run it yet.
 
-## 5. What you do by hand after that
+## 5. Hall of Fame
 
-Reports show up in **Table Editor → reports**. There is no admin screen. Delete a user's auth account from **Authentication → Users** if you need to remove them; their profile, messages, memes, and logs go with them.
+Run `supabase/migrations/20261223100000_hall_of_fame.sql` after the community and programme files. It adds `lift_entries`, the public `hall_of_fame_entries` view, the `hall_of_fame_leaderboards` function, a `division` field on profiles (`bro` / `brodette`), and lets reports target a lift entry.
+
+Until that SQL has been run, the Hall of Fame page says **Hall of Fame coming soon**. Local preview with sample boards: `hall-of-fame.html?demo=1`.
+
+Weights and bodyweight are stored in kilograms. Only rows with an https video URL appear on the boards. Overall and power-to-weight need all three lifts. Power-to-weight uses bodyweight from the lifter's most recent qualifying entry.
+
+## 6. What you do by hand after that
+
+Reports show up in **Table Editor → reports**. There is no admin screen. Delete a user's auth account from **Authentication → Users** if you need to remove them; their profile, messages, memes, lifts, and logs go with them.
 
 Realtime for chat is turned on by the SQL (the `messages` table is added to the `supabase_realtime` publication). If live updates never arrive, open **Database → Publications → supabase_realtime** and make sure `messages` is listed.

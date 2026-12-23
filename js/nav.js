@@ -7,6 +7,7 @@ const LINKS = [
     { href: "library.html", label: "Library" },
     { href: "program.html", label: "Program Builder" },
     { href: "training-tracker.html", label: "Training Tracker" },
+    { href: "hall-of-fame.html", label: "Hall of Fame" },
     { href: "calorie.html", label: "Calorie Calculator" },
     { href: "macros.html", label: "Macro Calculator" },
     { href: "chat.html", label: "Chatroom" },
