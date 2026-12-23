@@ -1,7 +1,7 @@
 import { getUnits, lbToKg, weightLabel } from "./units.js";
 import { readJSON, writeJSON } from "./store.js";
 import { pushProgrammeSession } from "./programme-sync.js";
-import { loadTrainingProgramme } from "./programme-data.js";
+import { loadTrainingProgramme, sameProgrammeName } from "./programme-data.js";
 
 const LOG_KEY = "broscience.programme.logs.v1";
 
@@ -26,6 +26,9 @@ export async function renderUserProgramme(root) {
     const training = await loadTrainingProgramme();
     if (!training) return false;
     const programme = training.programme;
+    // Seeded/active Tewie's program stores days in Supabase; cutPlan, food, and
+    // athlete metadata live in data/programme.json. Use the full template view.
+    if (sameProgrammeName(programme.name, "Tewie's program")) return false;
     const date = today();
     const store = loadStore();
     let dayId = programme.days[0]?.id || "";

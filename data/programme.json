@@ -3,12 +3,19 @@
   "source": "https://cursor.com/canvas/store-89a22ee3-bc15-461e-9f29-4403498f6833/312af00c-a3df-49cc-a522-4fc3a11884f5",
   "athlete": {
     "heightCm": 176,
-    "bodyMassKg": 95,
+    "bodyMassKg": 101.3,
     "benchPress": "100 kg x 5",
     "ezBarCurl": "50 kg x 5",
     "pullUps": "5 bodyweight",
     "level": "intermediate",
-    "gym": "commercial"
+    "gym": "commercial",
+    "age": 36,
+    "bodyFatPct": 31.3,
+    "fatFreeMassKg": 69.59,
+    "skeletalMuscleKg": 40.22,
+    "bmrKcal": 1873,
+    "scanDate": "2026-12-21",
+    "targetMassKg": 85.0
   },
   "blockWeeks": 8,
   "morningSessionMaxMin": 45,
@@ -561,12 +568,31 @@
     ]
   },
   "foodAndSteps": {
-    "steps": "Daily count you can hold on lifting days too, often 7,000-10,000 to start; evening walks count. Add more only if recovery stays good.",
-    "proteinG": "150-210 per day (1.6-2.2 g/kg at ~95 kg), spread across the day",
-    "energyKcal": "2,600-2,900 per day to start; estimate of a modest deficit (often 200-400 kcal below maintenance); age and full daily activity not given",
-    "weighIns": "Once a week, same conditions (e.g. first thing in the morning). If weight unchanged after 2-3 weeks, trim 150-200 kcal. If losing more than ~0.5 kg/week or training feels flat, eat a little more.",
-    "aroundTraining": "Enough carbohydrate to lift well, water through the day.",
-    "sleep": "7-9 hours where possible",
-    "disclaimer": "A starting plan, not medical advice."
+    "steps": "8,000-10,000 per day",
+    "proteinG": "180-200 g per day (~2 g/kg of target weight), spread across the day",
+    "energyKcal": "2,200-2,350 kcal/day on site (~700-800 kcal deficit); 2,800-2,900 kcal/day maintenance during 2-week leave",
+    "weighIns": "Daily morning weigh-ins (after toilet, before eating), track weekly average. If average drops less than 0.5 kg for 2 weeks straight, trim 150 kcal or add 1,500 steps/day.",
+    "aroundTraining": "Enough carbohydrate around sessions to lift heavy, 3-4 L water/day, zero liquid calories on site.",
+    "sleep": "7+ hours where possible",
+    "disclaimer": "A starting plan, not medical advice.",
+    "cardio": "30-40 min easy Zone 2 cardio 4-5 nights a week; skip daily all-out high-intensity sessions during the deficit to protect recovery."
+  },
+  "cutPlan": {
+    "name": "6-Month 85 kg Cut (2027)",
+    "startDate": "2026-12-23",
+    "targetWindow": "June-July 2027 (~6 months / 3-4 on-site rotations)",
+    "startWeightKg": 101.3,
+    "targetWeightKg": 85.0,
+    "totalLossKg": 16.3,
+    "targetBodyFatPct": "15-17%",
+    "weeklyRateKg": "0.75-1.0 kg/week above 90 kg; 0.5-0.7 kg/week below 90 kg",
+    "onSiteCaloriesKcal": "2,200-2,350",
+    "leaveMaintenanceKcal": "2,800-2,900",
+    "proteinG": "180-200",
+    "stepsPerDay": "8,000-10,000",
+    "zone2Cardio": "30-40 min, 4-5 evenings/week",
+    "rotationStrategy": "6 weeks on site in strict deficit (~4-5 kg drop per rotation, zero liquid calories, repeatable high-protein meals); 2 weeks at home on leave at maintenance as a built-in diet break. Second half of 2027 focuses on maintenance and lean muscle gain.",
+    "adjustmentRule": "Track weekly average of daily morning weigh-ins. If average drops less than 0.5 kg for 2 consecutive weeks, reduce intake by 150 kcal or add 1,500 daily steps.",
+    "strengthPriority": "Fight to keep working weights high on the 5-day strength programme to preserve ~69.6 kg fat-free mass."
   }
 }
