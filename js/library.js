@@ -18,7 +18,7 @@ function card(item) {
     if (item.featured) {
         const featured = document.createElement("p");
         featured.className = "featured";
-        featured.textContent = "Featured travel programme";
+        featured.textContent = item.featuredLabel || "Featured programme";
         article.append(title, featured);
     } else {
         article.append(title);
@@ -90,6 +90,21 @@ async function showDetail(root, id) {
         audience.textContent = programme.audience;
         root.append(audience);
     }
+    const overviewBits = [
+        programme.blockWeeks ? `${programme.blockWeeks}-week block` : "",
+        programme.daysPerWeek ? `${programme.daysPerWeek} days/week` : "",
+        (programme.sessionDurationMin || programme.durationMin) ? `${programme.sessionDurationMin || programme.durationMin} min` : "",
+        (programme.equipment || []).length ? `Equipment: ${(programme.equipment || []).join("; ")}` : ""
+    ].filter(Boolean);
+    if (overviewBits.length) {
+        const overview = section("Overview");
+        overviewBits.forEach((line) => {
+            const text = document.createElement("p");
+            text.textContent = line;
+            overview.append(text);
+        });
+        root.append(overview);
+    }
     if (programme.intensityRules) {
         const intensity = section("Intensity");
         const text = document.createElement("p");
@@ -112,6 +127,18 @@ async function showDetail(root, id) {
         });
         warm.append(list);
         root.append(warm);
+    }
+    if ((programme.weeklySchedule || []).length) {
+        const week = section("Weekly schedule");
+        const list = document.createElement("ul");
+        programme.weeklySchedule.forEach((item) => {
+            const row = document.createElement("li");
+            const focus = item.focus || [item.morning, item.evening].filter(Boolean).join(" · ");
+            row.textContent = `${item.day}${focus ? ` · ${focus}` : ""}`;
+            list.append(row);
+        });
+        week.append(list);
+        root.append(week);
     }
     (programme.days || []).forEach((day) => {
         const block = section(day.suggestedDay ? `${day.name} · suggested ${day.suggestedDay}` : day.name);
@@ -136,6 +163,32 @@ async function showDetail(root, id) {
         });
         habits.append(list);
         root.append(habits);
+    }
+    if (programme.nutritionAndRecovery) {
+        const food = programme.nutritionAndRecovery;
+        const nutrition = section("Nutrition and recovery");
+        const rows = [
+            ["Polish phase", food.polishPhaseWeeks ? `${food.polishPhaseWeeks} weeks` : ""],
+            ["Calories", food.caloriesKcal || ""],
+            ["Protein", food.proteinG || ""],
+            ["Steps", food.stepsPerDay ? `${food.stepsPerDay} steps/day` : ""],
+            ["Hydration", food.hydration || ""]
+        ];
+        rows.forEach(([label, value]) => {
+            if (!value) return;
+            const heading = document.createElement("h3");
+            heading.textContent = label;
+            const text = document.createElement("p");
+            text.textContent = value;
+            nutrition.append(heading, text);
+        });
+        if (food.healthGuardrail) {
+            const guard = document.createElement("p");
+            guard.className = "health-guardrail";
+            guard.textContent = `Health guardrail: ${food.healthGuardrail}`;
+            nutrition.append(guard);
+        }
+        root.append(nutrition);
     }
     const status = document.createElement("p");
     status.className = "save-state";

@@ -1,0 +1,421 @@
+{
+  "id": "brodette-built",
+  "programme": "Brodette Built — 4-Day Athletic Strength & Core Sculpt",
+  "credit": "Brodette / Coach",
+  "audience": "Athletic women building lean muscle, glutes, shoulders, and defined progressive abs",
+  "blockWeeks": 8,
+  "daysPerWeek": 4,
+  "sessionDurationMin": "45-55",
+  "equipment": [
+    "Commercial gym (barbell, dumbbells, cables, pull-up bar / gymnastic rings)"
+  ],
+  "intensityRules": "Main lifts RPE 7-8 (2-3 reps in reserve). Accessories and progressive core work RPE 8-9 (1-2 reps in reserve). Add reps to the top of the range before increasing weight. Week 8 is a deload (2 sets per lift, ~15% lighter, RPE 5-6).",
+  "warmUp": {
+    "durationMin": 5,
+    "rounds": 2,
+    "exercises": [
+      {
+        "name": "Glute bridges",
+        "reps": "15",
+        "notes": "Squeeze at top"
+      },
+      {
+        "name": "Band pull-aparts",
+        "reps": "15",
+        "notes": "Light, squeeze shoulder blades"
+      },
+      {
+        "name": "World's greatest stretch",
+        "reps": "5 each side",
+        "notes": "Open hips and thoracic spine"
+      },
+      {
+        "name": "Dead bugs",
+        "reps": "8 each side",
+        "notes": "Brace core, lower back flat"
+      }
+    ]
+  },
+  "weeklySchedule": [
+    {
+      "day": "Mon",
+      "focus": "Lower Body (Glutes & Quads) + Core A"
+    },
+    {
+      "day": "Tue",
+      "focus": "Upper Body (Back, Shoulders & Arms)"
+    },
+    {
+      "day": "Wed",
+      "focus": "Active recovery / 8,000-10,000 steps / optional Zone 2"
+    },
+    {
+      "day": "Thu",
+      "focus": "Lower Body (Posterior Chain & Glutes) + Core B"
+    },
+    {
+      "day": "Fri",
+      "focus": "Full Body Athletic & Core C"
+    },
+    {
+      "day": "Sat",
+      "focus": "Active recovery / walk / optional Zone 2"
+    },
+    {
+      "day": "Sun",
+      "focus": "Rest"
+    }
+  ],
+  "days": [
+    {
+      "day": "Mon",
+      "name": "Lower Body (Glutes & Quads) + Core A",
+      "durationMin": 50,
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Barbell hip thrust",
+          "sets": 4,
+          "reps": "8-10",
+          "rest": "2 min",
+          "rpe": "8",
+          "notes": "Pause 1 s at top, chin tucked, drive through heels",
+          "swaps": [
+            "Machine hip thrust",
+            "Smith machine hip thrust"
+          ]
+        },
+        {
+          "order": 2,
+          "name": "Back squat",
+          "sets": 3,
+          "reps": "6-8",
+          "rest": "2 min",
+          "rpe": "7-8",
+          "notes": "Controlled descent, full depth",
+          "swaps": [
+            "Hack squat",
+            "Goblet squat"
+          ]
+        },
+        {
+          "order": 3,
+          "name": "Bulgarian split squat",
+          "sets": 3,
+          "reps": "10 each leg",
+          "rest": "90 s",
+          "rpe": "8",
+          "notes": "Slight forward lean for glute bias",
+          "swaps": [
+            "Reverse lunge"
+          ]
+        },
+        {
+          "order": 4,
+          "name": "Seated or lying leg curl",
+          "sets": 3,
+          "reps": "10-12",
+          "rest": "75 s",
+          "rpe": "8-9",
+          "notes": "Full stretch, controlled negative",
+          "swaps": [
+            "Swiss ball hamstring curl"
+          ]
+        },
+        {
+          "order": 5,
+          "name": "Hanging leg raises",
+          "sets": 3,
+          "reps": "10-15",
+          "rest": "60 s",
+          "rpe": "8-9",
+          "notes": "Curl pelvis up toward ribs, no swinging",
+          "swaps": [
+            "Gymnastic ring knee-to-chest raises"
+          ]
+        },
+        {
+          "order": 6,
+          "name": "Weighted cable crunch",
+          "sets": 3,
+          "reps": "10-15",
+          "rest": "60 s",
+          "rpe": "8-9",
+          "notes": "Round spine to crunch ribs toward hips; progress weight over time",
+          "swaps": [
+            "Weighted decline sit-up"
+          ]
+        }
+      ]
+    },
+    {
+      "day": "Tue",
+      "name": "Upper Body (Back, Shoulders & Arms)",
+      "durationMin": 45,
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Pull-ups (bodyweight or assisted)",
+          "sets": 4,
+          "reps": "6-10",
+          "rest": "90 s",
+          "rpe": "8",
+          "notes": "Full control, chest to bar",
+          "swaps": [
+            "Lat pulldown"
+          ]
+        },
+        {
+          "order": 2,
+          "name": "Incline dumbbell press",
+          "sets": 3,
+          "reps": "8-10",
+          "rest": "90 s",
+          "rpe": "8",
+          "notes": "30-degree bench, controlled lower",
+          "swaps": [
+            "Push-ups (regular or ring push-ups)"
+          ]
+        },
+        {
+          "order": 3,
+          "name": "Chest-supported or seated cable row",
+          "sets": 3,
+          "reps": "8-12",
+          "rest": "90 s",
+          "rpe": "8",
+          "notes": "Pull elbows to ribs, squeeze shoulder blades",
+          "swaps": [
+            "Gymnastic ring rows"
+          ]
+        },
+        {
+          "order": 4,
+          "name": "Dumbbell lateral raises",
+          "sets": 3,
+          "reps": "12-15",
+          "rest": "0 s",
+          "rpe": "8-9",
+          "notes": "Lead with elbows, slight lean; superset with face pulls",
+          "superset": "A",
+          "swaps": [
+            "Cable lateral raises"
+          ]
+        },
+        {
+          "order": 5,
+          "name": "Cable face pulls",
+          "sets": 3,
+          "reps": "15",
+          "rest": "60 s",
+          "rpe": "7-8",
+          "notes": "Pull to forehead, external rotation at end",
+          "superset": "A",
+          "swaps": [
+            "Band face pulls"
+          ]
+        },
+        {
+          "order": 6,
+          "name": "Cable triceps pushdown",
+          "sets": 3,
+          "reps": "10-12",
+          "rest": "0 s",
+          "rpe": "8-9",
+          "notes": "Superset with hammer curls",
+          "superset": "B",
+          "swaps": [
+            "Overhead cable triceps extension"
+          ]
+        },
+        {
+          "order": 7,
+          "name": "Dumbbell hammer curls",
+          "sets": 3,
+          "reps": "10-12",
+          "rest": "60 s",
+          "rpe": "8-9",
+          "notes": "Controlled, no body swing",
+          "superset": "B",
+          "swaps": [
+            "Cable curls"
+          ]
+        }
+      ]
+    },
+    {
+      "day": "Thu",
+      "name": "Lower Body (Posterior Chain & Glutes) + Core B",
+      "durationMin": 50,
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Romanian deadlift (barbell or dumbbell)",
+          "sets": 4,
+          "reps": "8-10",
+          "rest": "2 min",
+          "rpe": "7-8",
+          "notes": "Soft knees, push hips back until deep hamstring stretch",
+          "swaps": [
+            "Single-leg dumbbell RDL"
+          ]
+        },
+        {
+          "order": 2,
+          "name": "Walking lunges",
+          "sets": 3,
+          "reps": "10-12 each leg",
+          "rest": "90 s",
+          "rpe": "8",
+          "notes": "Long stride for glutes, stay tall",
+          "swaps": [
+            "High step-ups"
+          ]
+        },
+        {
+          "order": 3,
+          "name": "45-degree back extension (glute-biased)",
+          "sets": 3,
+          "reps": "12-15",
+          "rest": "75 s",
+          "rpe": "8-9",
+          "notes": "Slight upper-back round, squeeze glutes at top; hold plate to progress",
+          "swaps": [
+            "Cable glute kickbacks"
+          ]
+        },
+        {
+          "order": 4,
+          "name": "Hip abduction machine",
+          "sets": 3,
+          "reps": "15-20",
+          "rest": "60 s",
+          "rpe": "8-9",
+          "notes": "Pause 1 s open, slow return",
+          "swaps": [
+            "Banded lateral walks"
+          ]
+        },
+        {
+          "order": 5,
+          "name": "Gymnastic ring rollouts",
+          "sets": 3,
+          "reps": "8-12",
+          "rest": "60 s",
+          "rpe": "8",
+          "notes": "Ribs tucked, glutes squeezed, never sag lower back",
+          "swaps": [
+            "Ab wheel rollouts"
+          ]
+        },
+        {
+          "order": 6,
+          "name": "Cable Pallof press",
+          "sets": 3,
+          "reps": "12 each side",
+          "rest": "45 s",
+          "rpe": "8",
+          "notes": "Resist rotation, 1 s hold extended",
+          "swaps": [
+            "Band Pallof press"
+          ]
+        }
+      ]
+    },
+    {
+      "day": "Fri",
+      "name": "Full Body Athletic & Core C",
+      "durationMin": 45,
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Dumbbell push press (or seated overhead press)",
+          "sets": 3,
+          "reps": "8-10",
+          "rest": "90 s",
+          "rpe": "8",
+          "notes": "Strong overhead lockout, brace core",
+          "swaps": [
+            "Landmine press"
+          ]
+        },
+        {
+          "order": 2,
+          "name": "Gymnastic ring rows (or single-arm DB row)",
+          "sets": 3,
+          "reps": "10-12",
+          "rest": "75 s",
+          "rpe": "8",
+          "notes": "Body straight, pull chest to rings",
+          "swaps": [
+            "Single-arm dumbbell row"
+          ]
+        },
+        {
+          "order": 3,
+          "name": "Kettlebell or dumbbell goblet squat",
+          "sets": 3,
+          "reps": "12-15",
+          "rest": "75 s",
+          "rpe": "8",
+          "notes": "Smooth tempo, keep chest proud",
+          "swaps": [
+            "Leg press"
+          ]
+        },
+        {
+          "order": 4,
+          "name": "Lateral raises + rear delt flyes",
+          "sets": 3,
+          "reps": "12-15 each",
+          "rest": "60 s",
+          "rpe": "8-9",
+          "notes": "Back-to-back shoulder sculpt superset",
+          "swaps": []
+        },
+        {
+          "order": 5,
+          "name": "Hanging leg raises",
+          "sets": 3,
+          "reps": "10-15",
+          "rest": "60 s",
+          "rpe": "8-9",
+          "notes": "Pelvis curl up, controlled lower",
+          "swaps": [
+            "Ring knee-to-chest raises"
+          ]
+        },
+        {
+          "order": 6,
+          "name": "Weighted cable crunch",
+          "sets": 3,
+          "reps": "10-15",
+          "rest": "60 s",
+          "rpe": "8-9",
+          "notes": "Add weight gradually across the 8 weeks",
+          "swaps": [
+            "Weighted decline sit-up"
+          ]
+        },
+        {
+          "order": 7,
+          "name": "Side plank",
+          "sets": 2,
+          "reps": "40 s each side",
+          "rest": "45 s",
+          "rpe": "8",
+          "notes": "Hips high, straight line",
+          "swaps": []
+        }
+      ]
+    }
+  ],
+  "nutritionAndRecovery": {
+    "polishPhaseWeeks": "8-10",
+    "caloriesKcal": "1,850-2,000 kcal/day (~250-300 kcal gentle deficit for lean polish); ~2,150-2,350 kcal/day maintenance",
+    "proteinG": "130-145 g/day (~2 g/kg) to preserve lean muscle and build ab thickness",
+    "stepsPerDay": "8,000-10,000",
+    "hydration": "2.5-3 L water/day with steady sodium to minimise water retention",
+    "healthGuardrail": "Avoid pushing below ~15-16% female body fat; if energy, sleep, or menstrual cycle are affected, return to maintenance calories."
+  }
+}
