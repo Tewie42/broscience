@@ -1,0 +1,444 @@
+{
+  "status": "COMPLETE",
+  "scope": "Main workout exercises (day exercises + Tewie's evening abs circuit) across data/programme.json, data/hotel-programme.json, data/brodette-built.json. Warm-ups and swap alternatives not included.",
+  "format": "800x450 WebP, 2-panel START | FINISH, dark style",
+  "exercises": {
+    "back-extension-45": {
+      "file": "back-extension-45.webp",
+      "label": "45-degree Back Extension",
+      "aliases": [
+        "45-degree back extension (glute-biased)"
+      ]
+    },
+    "back-squat": {
+      "file": "back-squat.webp",
+      "label": "Back Squat",
+      "aliases": [
+        "Back squat"
+      ]
+    },
+    "barbell-bench-press": {
+      "file": "barbell-bench-press.webp",
+      "label": "Barbell Bench Press",
+      "aliases": [
+        "Barbell bench press"
+      ]
+    },
+    "bulgarian-split-squat": {
+      "file": "bulgarian-split-squat.webp",
+      "label": "Bulgarian Split Squat",
+      "aliases": [
+        "Bulgarian split squat",
+        "Bulgarian split squats"
+      ]
+    },
+    "cable-external-rotation": {
+      "file": "cable-external-rotation.webp",
+      "label": "Cable External Rotation",
+      "aliases": [
+        "Cable external rotation"
+      ]
+    },
+    "chest-supported-row": {
+      "file": "chest-supported-row.webp",
+      "label": "Chest-Supported or Seated Cable Row",
+      "aliases": [
+        "Chest-supported or seated cable row",
+        "Chest-supported or barbell row"
+      ]
+    },
+    "close-grip-push-ups": {
+      "file": "close-grip-push-ups.webp",
+      "label": "Close-grip Push-ups",
+      "aliases": [
+        "Close-grip push-ups (or desk triceps extensions)"
+      ]
+    },
+    "dead-bug": {
+      "file": "dead-bug.webp",
+      "label": "Dead Bug",
+      "aliases": [
+        "Dead bug or curl-up"
+      ]
+    },
+    "dumbbell-push-press": {
+      "file": "dumbbell-push-press.webp",
+      "label": "Dumbbell Push Press",
+      "aliases": [
+        "Dumbbell push press (or seated overhead press)"
+      ]
+    },
+    "ez-bar-curl": {
+      "file": "ez-bar-curl.webp",
+      "label": "EZ-bar Curl",
+      "aliases": [
+        "EZ-bar curl"
+      ]
+    },
+    "face-pulls": {
+      "file": "face-pulls.webp",
+      "label": "Face Pulls",
+      "aliases": [
+        "Face pulls",
+        "Cable face pulls"
+      ]
+    },
+    "goblet-squat": {
+      "file": "goblet-squat.webp",
+      "label": "Goblet Squat",
+      "aliases": [
+        "Kettlebell or dumbbell goblet squat"
+      ]
+    },
+    "hammer-curl": {
+      "file": "hammer-curl.webp",
+      "label": "Hammer Curl",
+      "aliases": [
+        "Hammer curl",
+        "Dumbbell hammer curls"
+      ]
+    },
+    "hanging-knee-raise": {
+      "file": "hanging-knee-raise.webp",
+      "label": "Hanging Knee Raise",
+      "aliases": [
+        "Hanging knee raise or cable crunch"
+      ]
+    },
+    "hanging-leg-raises": {
+      "file": "hanging-leg-raises.webp",
+      "label": "Hanging Leg Raises",
+      "aliases": [
+        "Hanging leg raises"
+      ]
+    },
+    "hip-abduction-machine": {
+      "file": "hip-abduction-machine.webp",
+      "label": "Hip Abduction Machine",
+      "aliases": [
+        "Hip abduction machine"
+      ]
+    },
+    "hip-thrust": {
+      "file": "hip-thrust.webp",
+      "label": "Hip Thrust",
+      "aliases": [
+        "Hip thrust",
+        "Barbell hip thrust"
+      ]
+    },
+    "hollow-body-hold": {
+      "file": "hollow-body-hold.webp",
+      "label": "Hollow-body Hold",
+      "aliases": [
+        "Hollow-body hold"
+      ]
+    },
+    "incline-dumbbell-press": {
+      "file": "incline-dumbbell-press.webp",
+      "label": "Incline Dumbbell Press",
+      "aliases": [
+        "Incline dumbbell press"
+      ]
+    },
+    "landmine-press": {
+      "file": "landmine-press.webp",
+      "label": "Landmine Press",
+      "aliases": [
+        "Landmine press"
+      ]
+    },
+    "lat-pulldown": {
+      "file": "lat-pulldown.webp",
+      "label": "Neutral-grip Lat Pulldown",
+      "aliases": [
+        "Neutral-grip lat pulldown",
+        "Lat pulldown or assisted pull-up"
+      ]
+    },
+    "lateral-raise": {
+      "file": "lateral-raise.webp",
+      "label": "Lateral Raise",
+      "aliases": [
+        "Lateral raise",
+        "Dumbbell lateral raises",
+        "Lateral raises + rear delt flyes"
+      ]
+    },
+    "leg-curl": {
+      "file": "leg-curl.webp",
+      "label": "Leg Curl",
+      "aliases": [
+        "Leg curl",
+        "Seated or lying leg curl"
+      ]
+    },
+    "leg-extension": {
+      "file": "leg-extension.webp",
+      "label": "Leg Extension",
+      "aliases": [
+        "Leg extension"
+      ]
+    },
+    "lunge-squat-complex": {
+      "file": "lunge-squat-complex.webp",
+      "label": "Lunge + Squat Complex",
+      "aliases": [
+        "Lunge + squat complex"
+      ]
+    },
+    "machine-chest-press": {
+      "file": "machine-chest-press.webp",
+      "label": "Machine Chest Press",
+      "aliases": [
+        "Machine chest press"
+      ]
+    },
+    "pallof-press": {
+      "file": "pallof-press.webp",
+      "label": "Pallof Press",
+      "aliases": [
+        "Pallof press or side plank",
+        "Cable Pallof press"
+      ]
+    },
+    "pike-push-ups": {
+      "file": "pike-push-ups.webp",
+      "label": "Pike Push-ups",
+      "aliases": [
+        "Pike push-ups"
+      ]
+    },
+    "prone-towel-lat-pulldowns": {
+      "file": "prone-towel-lat-pulldowns.webp",
+      "label": "Prone Towel Lat Pull-downs",
+      "aliases": [
+        "Prone towel lat pull-downs"
+      ]
+    },
+    "prone-y-t-w-raises": {
+      "file": "prone-y-t-w-raises.webp",
+      "label": "Prone Y-T-W Raises",
+      "aliases": [
+        "Prone Y-T-W raises"
+      ]
+    },
+    "pull-ups": {
+      "file": "pull-ups.webp",
+      "label": "Pull-ups",
+      "aliases": [
+        "Pull-ups",
+        "Pull-ups (bodyweight or assisted)"
+      ]
+    },
+    "push-up-shoulder-tap": {
+      "file": "push-up-shoulder-tap.webp",
+      "label": "Push-up to Shoulder Tap",
+      "aliases": [
+        "Push-up to shoulder tap"
+      ]
+    },
+    "quiet-emom": {
+      "file": "quiet-emom.webp",
+      "label": "8-minute Quiet EMOM",
+      "aliases": [
+        "8-minute quiet EMOM"
+      ]
+    },
+    "reverse-lunges": {
+      "file": "reverse-lunges.webp",
+      "label": "Reverse Lunges",
+      "aliases": [
+        "Reverse lunges"
+      ]
+    },
+    "ring-rollouts": {
+      "file": "ring-rollouts.webp",
+      "label": "Gymnastic Ring Rollouts",
+      "aliases": [
+        "Gymnastic ring rollouts"
+      ]
+    },
+    "ring-rows": {
+      "file": "ring-rows.webp",
+      "label": "Gymnastic Ring Rows",
+      "aliases": [
+        "Gymnastic ring rows (or single-arm DB row)"
+      ]
+    },
+    "romanian-deadlift": {
+      "file": "romanian-deadlift.webp",
+      "label": "Romanian Deadlift",
+      "aliases": [
+        "Romanian deadlift",
+        "Romanian deadlift (barbell or dumbbell)"
+      ]
+    },
+    "seated-calf-raise": {
+      "file": "seated-calf-raise.webp",
+      "label": "Seated Calf Raise",
+      "aliases": [
+        "Seated calf raise"
+      ]
+    },
+    "side-plank": {
+      "file": "side-plank.webp",
+      "label": "Side Plank",
+      "aliases": [
+        "Side plank"
+      ]
+    },
+    "single-leg-calf-raises": {
+      "file": "single-leg-calf-raises.webp",
+      "label": "Single-leg Calf Raises",
+      "aliases": [
+        "Single-leg calf raises"
+      ]
+    },
+    "single-leg-glute-bridge": {
+      "file": "single-leg-glute-bridge.webp",
+      "label": "Single-leg Glute Bridge",
+      "aliases": [
+        "Single-leg glute bridge (or bed hip thrust)"
+      ]
+    },
+    "slow-mountain-climbers": {
+      "file": "slow-mountain-climbers.webp",
+      "label": "Slow Mountain Climbers",
+      "aliases": [
+        "Slow mountain climbers"
+      ]
+    },
+    "standing-calf-raise": {
+      "file": "standing-calf-raise.webp",
+      "label": "Standing Calf Raise",
+      "aliases": [
+        "Standing calf raise"
+      ]
+    },
+    "tempo-air-squats": {
+      "file": "tempo-air-squats.webp",
+      "label": "Tempo Air Squats",
+      "aliases": [
+        "Tempo air squats"
+      ]
+    },
+    "tempo-push-ups": {
+      "file": "tempo-push-ups.webp",
+      "label": "Tempo Push-ups",
+      "aliases": [
+        "Tempo push-ups"
+      ]
+    },
+    "trap-bar-deadlift": {
+      "file": "trap-bar-deadlift.webp",
+      "label": "Trap-bar Deadlift",
+      "aliases": [
+        "Trap-bar deadlift"
+      ]
+    },
+    "triceps-pushdown": {
+      "file": "triceps-pushdown.webp",
+      "label": "Triceps Pushdown",
+      "aliases": [
+        "Triceps pushdown",
+        "Cable triceps pushdown"
+      ]
+    },
+    "walking-lunge": {
+      "file": "walking-lunge.webp",
+      "label": "Walking Lunge",
+      "aliases": [
+        "Walking lunge or leg press",
+        "Walking lunges"
+      ]
+    },
+    "wall-sit-high-knee-march": {
+      "file": "wall-sit-high-knee-march.webp",
+      "label": "Wall Sit + High-knee March",
+      "aliases": [
+        "Quiet hotel finisher: wall sit + high-knee march"
+      ]
+    },
+    "weighted-cable-crunch": {
+      "file": "weighted-cable-crunch.webp",
+      "label": "Weighted Cable Crunch",
+      "aliases": [
+        "Weighted cable crunch"
+      ]
+    }
+  },
+  "byExactName": {
+    "45-degree back extension (glute-biased)": "back-extension-45.webp",
+    "8-minute quiet emom": "quiet-emom.webp",
+    "back squat": "back-squat.webp",
+    "barbell bench press": "barbell-bench-press.webp",
+    "barbell hip thrust": "hip-thrust.webp",
+    "bulgarian split squat": "bulgarian-split-squat.webp",
+    "bulgarian split squats": "bulgarian-split-squat.webp",
+    "cable external rotation": "cable-external-rotation.webp",
+    "cable face pulls": "face-pulls.webp",
+    "cable pallof press": "pallof-press.webp",
+    "cable triceps pushdown": "triceps-pushdown.webp",
+    "chest-supported or barbell row": "chest-supported-row.webp",
+    "chest-supported or seated cable row": "chest-supported-row.webp",
+    "close-grip push-ups (or desk triceps extensions)": "close-grip-push-ups.webp",
+    "dead bug or curl-up": "dead-bug.webp",
+    "dumbbell hammer curls": "hammer-curl.webp",
+    "dumbbell lateral raises": "lateral-raise.webp",
+    "dumbbell push press (or seated overhead press)": "dumbbell-push-press.webp",
+    "ez-bar curl": "ez-bar-curl.webp",
+    "face pulls": "face-pulls.webp",
+    "gymnastic ring rollouts": "ring-rollouts.webp",
+    "gymnastic ring rows (or single-arm db row)": "ring-rows.webp",
+    "hammer curl": "hammer-curl.webp",
+    "hanging knee raise or cable crunch": "hanging-knee-raise.webp",
+    "hanging leg raises": "hanging-leg-raises.webp",
+    "hip abduction machine": "hip-abduction-machine.webp",
+    "hip thrust": "hip-thrust.webp",
+    "hollow-body hold": "hollow-body-hold.webp",
+    "incline dumbbell press": "incline-dumbbell-press.webp",
+    "kettlebell or dumbbell goblet squat": "goblet-squat.webp",
+    "landmine press": "landmine-press.webp",
+    "lat pulldown or assisted pull-up": "lat-pulldown.webp",
+    "lateral raise": "lateral-raise.webp",
+    "lateral raises + rear delt flyes": "lateral-raise.webp",
+    "leg curl": "leg-curl.webp",
+    "leg extension": "leg-extension.webp",
+    "lunge + squat complex": "lunge-squat-complex.webp",
+    "machine chest press": "machine-chest-press.webp",
+    "neutral-grip lat pulldown": "lat-pulldown.webp",
+    "pallof press or side plank": "pallof-press.webp",
+    "pike push-ups": "pike-push-ups.webp",
+    "prone towel lat pull-downs": "prone-towel-lat-pulldowns.webp",
+    "prone y-t-w raises": "prone-y-t-w-raises.webp",
+    "pull-ups": "pull-ups.webp",
+    "pull-ups (bodyweight or assisted)": "pull-ups.webp",
+    "push-up to shoulder tap": "push-up-shoulder-tap.webp",
+    "quiet hotel finisher: wall sit + high-knee march": "wall-sit-high-knee-march.webp",
+    "reverse lunges": "reverse-lunges.webp",
+    "romanian deadlift": "romanian-deadlift.webp",
+    "romanian deadlift (barbell or dumbbell)": "romanian-deadlift.webp",
+    "seated calf raise": "seated-calf-raise.webp",
+    "seated or lying leg curl": "leg-curl.webp",
+    "side plank": "side-plank.webp",
+    "single-leg calf raises": "single-leg-calf-raises.webp",
+    "single-leg glute bridge (or bed hip thrust)": "single-leg-glute-bridge.webp",
+    "slow mountain climbers": "slow-mountain-climbers.webp",
+    "standing calf raise": "standing-calf-raise.webp",
+    "tempo air squats": "tempo-air-squats.webp",
+    "tempo push-ups": "tempo-push-ups.webp",
+    "trap-bar deadlift": "trap-bar-deadlift.webp",
+    "triceps pushdown": "triceps-pushdown.webp",
+    "walking lunge or leg press": "walking-lunge.webp",
+    "walking lunges": "walking-lunge.webp",
+    "weighted cable crunch": "weighted-cable-crunch.webp"
+  },
+  "issues": {
+    "leg-curl": "Minor: form is correct (prone leg curl, heels curled up in finish) but the neon glow is on the upper back instead of the hamstrings."
+  },
+  "excluded": {
+    "warmUps": "Warm-up exercises are not illustrated (out of scope per earlier batches)",
+    "swaps": "Swap alternatives are not illustrated"
+  }
+}

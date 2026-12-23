@@ -679,3 +679,76 @@ td {
     background: #2a2200;
     color: #ffe08a;
 }
+
+.visual-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0 12px;
+}
+
+.lift-visual {
+    display: block;
+    width: 100%;
+    margin: 8px 0 12px;
+    padding: 0;
+    background: #000;
+    border: 2px solid #147a38;
+    color-scheme: dark;
+    cursor: zoom-in;
+    box-shadow: none;
+}
+
+.lift-visual img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: #08090a;
+    color-scheme: dark;
+}
+
+.visuals-off .lift-visual {
+    display: none;
+}
+
+.visual-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+    background: #000;
+    color-scheme: dark;
+}
+
+.visual-lightbox[hidden] {
+    display: none;
+}
+
+.visual-lightbox-image {
+    max-width: min(1100px, 100%);
+    max-height: calc(100dvh - 88px);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    background: #000;
+    border: 2px solid #147a38;
+    color-scheme: dark;
+}
+
+.visual-lightbox-close {
+    position: absolute;
+    top: calc(12px + env(safe-area-inset-top));
+    right: 12px;
+    color: #d6ff4a;
+    background: #000;
+    border: 3px solid #147a38;
+}
+
+body.visual-lightbox-open {
+    overflow: hidden;
+}
