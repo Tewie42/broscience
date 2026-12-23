@@ -122,9 +122,10 @@ function withPasswordToggle(input) {
         }
     };
 
-    toggle.addEventListener("click", () => {
+    toggle.addEventListener("click", (event) => {
         setVisible(input.type === "password");
-        input.focus();
+        // Pointer users can keep typing. Keyboard users stay on the toggle.
+        if (event.detail !== 0) input.focus();
     });
 
     setVisible(false);
