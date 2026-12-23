@@ -27,6 +27,18 @@
     margin-bottom: 4px;
 }
 
+.library-card .featured {
+    color: #7dffa8;
+    margin: 0 0 6px;
+}
+
+#libraryApp h1,
+#libraryApp h2,
+#libraryApp li,
+#libraryApp p {
+    overflow-wrap: anywhere;
+}
+
 .library-card a,
 .page .library-card a {
     color: #d6ff4a;

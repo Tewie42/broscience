@@ -16,3 +16,7 @@ Until that SQL has been run, the site still loads. The library shows the built-i
 ## Tewie's program
 
 `seed/tewie-program.sql` copies the built-in plan into a shared programme. Replace `PASTE_USER_ID_HERE` with your `auth.users` id first. Leave the placeholder and the file does nothing. The site shows the same plan from `data/programme.json` even before you run the seed.
+
+## Bros on the Move
+
+`seed/bros-on-the-move.sql` copies the built-in hotel room bodyweight plan into a shared programme. Replace `PASTE_USER_ID_HERE` with your `auth.users` id first. Leave the placeholder and the file does nothing. If that owner already has a programme with the same name, the seed skips. The library shows the same plan from `data/hotel-programme.json` even before you run the seed, and it hides the built-in card when a shared programme with that name is already there. Credit stays **Tewie / Coach**.

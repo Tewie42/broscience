@@ -1,0 +1,262 @@
+{
+  "id": "bros-on-the-move-hotel-bodyweight",
+  "programme": "Bros on the Move — Hotel Room Bodyweight",
+  "credit": "Tewie / Coach",
+  "audience": "Travellers, hotel rooms, zero equipment, quiet (no jumping)",
+  "durationMin": "25-30",
+  "daysPerWeek": 3,
+  "equipment": [
+    "None (floor, wall, bed/chair, bath towel)"
+  ],
+  "intensityRules": "Work to RPE 8 (about 2 reps left in the tank). Use slow 3-second lowers to make bodyweight moves feel heavy without needing weights. Every push move has a shoulder-friendly swap.",
+  "warmUp": {
+    "durationMin": 4,
+    "rounds": 2,
+    "exercises": [
+      {
+        "name": "Arm circles & shoulder rolls",
+        "reps": "30 s each way",
+        "notes": "Small to medium circles, pain-free"
+      },
+      {
+        "name": "Inchworm to lunge stretch",
+        "reps": "5 each side",
+        "notes": "Open hips and upper back"
+      },
+      {
+        "name": "Wall scap push-ups",
+        "reps": "12",
+        "notes": "Squeeze and spread shoulder blades"
+      },
+      {
+        "name": "Bodyweight squats",
+        "reps": "15",
+        "notes": "Smooth tempo to warm knees and hips"
+      }
+    ]
+  },
+  "days": [
+    {
+      "day": "Day 1",
+      "suggestedDay": "Wed",
+      "name": "Upper Push & Core",
+      "durationMin": 25,
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Tempo push-ups",
+          "sets": 4,
+          "reps": "8-15",
+          "rest": "90 s",
+          "rpe": "8",
+          "notes": "3 s down, 1 s pause near floor, drive up",
+          "swaps": [
+            "Hands elevated on desk or bed if shoulder feels tight"
+          ]
+        },
+        {
+          "order": 2,
+          "name": "Pike push-ups",
+          "sets": 3,
+          "reps": "8-12",
+          "rest": "90 s",
+          "rpe": "8",
+          "notes": "Hips high, lower head between hands for shoulders",
+          "swaps": [
+            "Elevated push-ups",
+            "Wall-facing shoulder taps"
+          ]
+        },
+        {
+          "order": 3,
+          "name": "Close-grip push-ups (or desk triceps extensions)",
+          "sets": 3,
+          "reps": "10-15",
+          "rest": "60 s",
+          "rpe": "8-9",
+          "notes": "Elbows tucked close to ribs, avoid dips if shoulder-sensitive",
+          "swaps": [
+            "Hands-elevated close-grip push-ups"
+          ]
+        },
+        {
+          "order": 4,
+          "name": "Prone towel lat pull-downs",
+          "sets": 3,
+          "reps": "12-15",
+          "rest": "60 s",
+          "rpe": "8",
+          "notes": "Lie face down, pull bath towel taut toward chest, 2 s squeeze",
+          "swaps": [
+            "Doorway towel isometric rows (3 x 25 s hard pull)"
+          ]
+        },
+        {
+          "order": 5,
+          "name": "Hollow-body hold",
+          "sets": 3,
+          "reps": "30-40 s",
+          "rest": "0 s",
+          "rpe": "8",
+          "notes": "Lower back glued to floor; superset with slow mountain climbers",
+          "superset": "A",
+          "swaps": [
+            "Dead bugs (10/side)"
+          ]
+        },
+        {
+          "order": 6,
+          "name": "Slow mountain climbers",
+          "sets": 3,
+          "reps": "20 total",
+          "rest": "45 s",
+          "rpe": "8",
+          "notes": "Controlled knee drive, hips level",
+          "superset": "A",
+          "swaps": []
+        }
+      ]
+    },
+    {
+      "day": "Day 2",
+      "suggestedDay": "Thu",
+      "name": "Lower Body & Engine",
+      "durationMin": 30,
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Bulgarian split squats",
+          "sets": 4,
+          "reps": "10-12 each leg",
+          "rest": "90 s",
+          "rpe": "8",
+          "notes": "Back foot on bed or chair, 3 s lower, upright torso",
+          "swaps": [
+            "Split squats on floor"
+          ]
+        },
+        {
+          "order": 2,
+          "name": "Single-leg glute bridge (or bed hip thrust)",
+          "sets": 4,
+          "reps": "12-15 each leg",
+          "rest": "60 s",
+          "rpe": "8-9",
+          "notes": "Pause 1 s at top, squeeze glute",
+          "swaps": [
+            "Two-leg feet-elevated hip thrust (4 x 20)"
+          ]
+        },
+        {
+          "order": 3,
+          "name": "Tempo air squats",
+          "sets": 3,
+          "reps": "15-20",
+          "rest": "60 s",
+          "rpe": "8-9",
+          "notes": "3 s down, 2 s pause at bottom, explode up (no jump)",
+          "swaps": []
+        },
+        {
+          "order": 4,
+          "name": "Reverse lunges",
+          "sets": 3,
+          "reps": "12 each leg",
+          "rest": "60 s",
+          "rpe": "8",
+          "notes": "Controlled step back, soft knee touch",
+          "swaps": []
+        },
+        {
+          "order": 5,
+          "name": "Single-leg calf raises",
+          "sets": 3,
+          "reps": "15-20 each side",
+          "rest": "45 s",
+          "rpe": "8-9",
+          "notes": "Hold wall for balance, full pause at top",
+          "swaps": []
+        },
+        {
+          "order": 6,
+          "name": "Quiet hotel finisher: wall sit + high-knee march",
+          "sets": 3,
+          "reps": "45 s wall sit + 45 s brisk march/shadowbox",
+          "rest": "45 s",
+          "rpe": "8",
+          "notes": "Zero jumping so you stay quiet for the room below",
+          "swaps": []
+        }
+      ]
+    },
+    {
+      "day": "Day 3",
+      "suggestedDay": "Fri",
+      "name": "Full Body, Back & Conditioning",
+      "durationMin": 25,
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Prone towel lat pull-downs",
+          "sets": 4,
+          "reps": "12-15",
+          "rest": "60 s",
+          "rpe": "8",
+          "notes": "Pull towel apart while rowing to chest, 2 s squeeze",
+          "swaps": [
+            "Doorway towel rows"
+          ]
+        },
+        {
+          "order": 2,
+          "name": "Push-up to shoulder tap",
+          "sets": 4,
+          "reps": "10-12",
+          "rest": "75 s",
+          "rpe": "8",
+          "notes": "One push-up, tap each shoulder without twisting hips",
+          "swaps": [
+            "Hands-elevated push-up to shoulder tap"
+          ]
+        },
+        {
+          "order": 3,
+          "name": "Lunge + squat complex",
+          "sets": 3,
+          "reps": "10 alternating reverse lunges + 10 squats",
+          "rest": "90 s",
+          "rpe": "8-9",
+          "notes": "Non-stop leg burn, smooth reps",
+          "swaps": []
+        },
+        {
+          "order": 4,
+          "name": "Prone Y-T-W raises",
+          "sets": 3,
+          "reps": "8 each letter",
+          "rest": "60 s",
+          "rpe": "7-8",
+          "notes": "Thumbs up, slow and controlled for upper back and shoulder health",
+          "swaps": []
+        },
+        {
+          "order": 5,
+          "name": "8-minute quiet EMOM",
+          "sets": 8,
+          "reps": "Odd min: 10 step-back burpees (no jump); Even min: 40 s plank",
+          "rest": "Remainder of each minute",
+          "rpe": "8",
+          "notes": "Steady pace, no slamming feet on the floor",
+          "swaps": [
+            "Side plank alternating on even minutes"
+          ]
+        }
+      ]
+    }
+  ],
+  "dailyTravelHabits": [
+    "Hit 8,000-10,000 steps (hallways, stairs, quick walk outside if safe)",
+    "Prioritise protein at hotel meals (eggs, chicken, lean beef, yoghurt, biltong, shakes)",
+    "Drink 3-4 L water and skip liquid calories"
+  ]
+}

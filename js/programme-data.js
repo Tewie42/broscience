@@ -3,11 +3,38 @@ import { getSupabase, isCommunityConfigured } from "./supabase-client.js";
 const LOCAL_KEY = "broscience.my-programmes.v1";
 const DEMO_KEY = "broscience.programmeDemo";
 const BUILTIN_ID = "builtin";
+const HOTEL_ID = "builtin-hotel";
 const TEMPLATE_NAME = "Tewie's program";
+const HOTEL_NAME = "Bros on the Move — Hotel Room Bodyweight";
+const HOTEL_CREDIT = "Tewie / Coach";
 
 export function sameProgrammeName(left, right) {
-    const normal = (value) => String(value || "").trim().toLowerCase().replace(/[’‘]/g, "'");
+    const normal = (value) => String(value || "").trim().toLowerCase().replace(/[’‘—–]/g, (ch) => (ch === "—" || ch === "–" ? "-" : "'"));
     return normal(left) === normal(right);
+}
+
+export function isHotelProgrammeName(name) {
+    return sameProgrammeName(name, HOTEL_NAME) || sameProgrammeName(name, `${HOTEL_NAME} copy`);
+}
+
+function storeReps(reps) {
+    const text = String(reps || "");
+    if (text.length <= 40) return text;
+    if (/odd min/i.test(text)) return "EMOM: burpees / plank";
+    if (/wall sit/i.test(text)) return "45 s wall sit + 45 s march";
+    if (/lunges/i.test(text)) return "10 lunges + 10 squats";
+    return `${text.slice(0, 37)}...`;
+}
+
+function hotelExerciseNotes(exercise) {
+    const bits = [];
+    if (String(exercise.reps || "").length > 40) bits.push(`Plan: ${exercise.reps}`);
+    if (exercise.notes) bits.push(exercise.notes);
+    if (exercise.rest) bits.push(`Rest ${exercise.rest}`);
+    if (exercise.rpe) bits.push(`RPE ${exercise.rpe}`);
+    if (exercise.superset) bits.push(`Superset ${exercise.superset}`);
+    if ((exercise.swaps || []).length) bits.push(`Swap: ${exercise.swaps.join("; ")}`);
+    return bits.join(". ").slice(0, 300);
 }
 
 export function tablesMissing(error) {
@@ -60,7 +87,8 @@ function summary(programme) {
         description: programme.description || "",
         author: programme.author || "Member",
         shared: Boolean(programme.shared),
-        builtin: Boolean(programme.builtin)
+        builtin: Boolean(programme.builtin),
+        featured: Boolean(programme.featured) || isHotelProgrammeName(programme.name)
     };
 }
 
@@ -89,6 +117,92 @@ export async function builtinProgramme() {
                 position: exerciseIndex
             }))
         }))
+    };
+}
+
+export async function builtinHotelProgramme() {
+    const response = await fetch(new URL("../data/hotel-programme.json", import.meta.url));
+    if (!response.ok) throw new Error("load failed");
+    const data = await response.json();
+    const name = data.programme || HOTEL_NAME;
+    return {
+        id: HOTEL_ID,
+        name,
+        description: `${data.audience || "Hotel room bodyweight plan"}. ${data.daysPerWeek || 3} days, ${data.durationMin || "25-30"} min.`,
+        author: data.credit || HOTEL_CREDIT,
+        credit: data.credit || HOTEL_CREDIT,
+        audience: data.audience || "",
+        durationMin: data.durationMin || "",
+        daysPerWeek: data.daysPerWeek || 3,
+        equipment: data.equipment || [],
+        intensityRules: data.intensityRules || "",
+        warmUp: data.warmUp || null,
+        dailyTravelHabits: data.dailyTravelHabits || [],
+        shared: true,
+        builtin: true,
+        featured: true,
+        isActive: false,
+        days: (data.days || []).map((day, dayIndex) => ({
+            id: `${HOTEL_ID}-${day.day}`,
+            name: `${day.day} · ${day.name}`,
+            suggestedDay: day.suggestedDay || "",
+            durationMin: day.durationMin || "",
+            position: dayIndex,
+            exercises: (day.exercises || []).map((exercise, exerciseIndex) => ({
+                id: `${HOTEL_ID}-${day.day}-${exerciseIndex}`,
+                name: exercise.name,
+                sets: Number(exercise.sets) || 3,
+                reps: exercise.reps || "",
+                storeReps: storeReps(exercise.reps),
+                notes: exercise.notes || "",
+                rest: exercise.rest || "",
+                rpe: exercise.rpe || "",
+                swaps: exercise.swaps || [],
+                superset: exercise.superset || null,
+                position: exerciseIndex
+            }))
+        }))
+    };
+}
+
+async function withHotelDetails(programme) {
+    if (!programme || !isHotelProgrammeName(programme.name)) return programme;
+    const hotel = await builtinHotelProgramme();
+    const days = (programme.days || []).map((day, dayIndex) => {
+        const source = hotel.days[dayIndex];
+        return {
+            ...day,
+            suggestedDay: day.suggestedDay || source?.suggestedDay || "",
+            durationMin: day.durationMin || source?.durationMin || "",
+            exercises: (day.exercises || []).map((exercise, exerciseIndex) => {
+                const match = (source?.exercises || []).find((item) => item.name === exercise.name)
+                    || source?.exercises?.[exerciseIndex];
+                if (!match) return exercise;
+                return {
+                    ...exercise,
+                    reps: match.reps || exercise.reps,
+                    notes: match.notes || exercise.notes,
+                    rest: exercise.rest || match.rest,
+                    rpe: exercise.rpe || match.rpe,
+                    swaps: (exercise.swaps && exercise.swaps.length) ? exercise.swaps : match.swaps,
+                    superset: exercise.superset || match.superset
+                };
+            })
+        };
+    });
+    return {
+        ...programme,
+        author: HOTEL_CREDIT,
+        credit: hotel.credit,
+        audience: programme.audience || hotel.audience,
+        durationMin: programme.durationMin || hotel.durationMin,
+        daysPerWeek: programme.daysPerWeek || hotel.daysPerWeek,
+        equipment: programme.equipment?.length ? programme.equipment : hotel.equipment,
+        intensityRules: programme.intensityRules || hotel.intensityRules,
+        warmUp: programme.warmUp || hotel.warmUp,
+        dailyTravelHabits: programme.dailyTravelHabits?.length ? programme.dailyTravelHabits : hotel.dailyTravelHabits,
+        featured: true,
+        days
     };
 }
 
@@ -128,7 +242,9 @@ function fromRows(row) {
         description: row.description || "",
         shared: Boolean(row.shared),
         isActive: Boolean(row.is_active),
-        author: profile.display_name || profile.username || (sameProgrammeName(row.name, TEMPLATE_NAME) ? "Tewie" : "Member"),
+        author: sameProgrammeName(row.name, HOTEL_NAME)
+            ? HOTEL_CREDIT
+            : (profile.display_name || profile.username || (sameProgrammeName(row.name, TEMPLATE_NAME) ? "Tewie" : "Member")),
         builtin: false,
         days: (row.programme_days || []).map((day) => ({
             id: day.id,
@@ -184,9 +300,9 @@ async function replaceChildren(supabase, programme) {
             programme_id: programme.id,
             owner_id: programme.ownerId,
             name: exercise.name,
-            sets: exercise.sets,
-            reps: exercise.reps,
-            notes: exercise.notes,
+            sets: Math.min(20, Math.max(1, Number(exercise.sets) || 1)),
+            reps: storeReps(exercise.reps),
+            notes: String(exercise.notes || "").slice(0, 300),
             position: exercise.position
         })));
         if (exerciseError) throw exerciseError;
@@ -234,8 +350,10 @@ function cloneProgramme(source, owner) {
                 id: newId(),
                 name: exercise.name,
                 sets: exercise.sets,
-                reps: exercise.reps,
-                notes: exercise.notes,
+                reps: exercise.storeReps || storeReps(exercise.reps),
+                notes: exercise.storeReps || String(exercise.reps || "").length > 40
+                    ? hotelExerciseNotes(exercise)
+                    : (exercise.notes || ""),
                 position: exerciseIndex
             }))
         }))
@@ -283,35 +401,43 @@ async function persist(programme) {
     return programme;
 }
 
+async function builtinSummaries() {
+    return [summary(await builtinProgramme()), summary(await builtinHotelProgramme())];
+}
+
+function missingBuiltins(builtins, existing) {
+    return builtins.filter((item) => !existing.some((other) => sameProgrammeName(other.name, item.name)));
+}
+
 export async function libraryState() {
     const where = await backend();
-    const builtin = summary(await builtinProgramme());
+    const builtins = await builtinSummaries();
     if (where === "remote") {
         try {
-            const remote = await remoteShared();
-            const items = remote.some((item) => sameProgrammeName(item.name, builtin.name))
-                ? remote.map(summary)
-                : [builtin, ...remote.map(summary)];
-            return { comingSoon: false, phonePreview: false, items };
+            const remote = (await remoteShared()).map(summary);
+            return { comingSoon: false, phonePreview: false, items: [...missingBuiltins(builtins, remote), ...remote] };
         } catch (err) {
             if (!tablesMissing(err)) throw err;
         }
     }
     const shared = readLocal().programmes.filter((item) => item.shared).map(summary);
-    return { comingSoon: !isDemo(), phonePreview: isDemo(), items: [builtin, ...shared] };
+    return { comingSoon: !isDemo(), phonePreview: isDemo(), items: [...missingBuiltins(builtins, shared), ...shared] };
 }
 
 export async function getProgramme(id) {
     if (id === BUILTIN_ID) return builtinProgramme();
+    if (id === HOTEL_ID) return builtinHotelProgramme();
     const where = await backend();
     if (where === "local") {
         const found = readLocal().programmes.find((item) => item.id === id);
-        return found ? sortParts(found) : null;
+        return found ? withHotelDetails(sortParts(found)) : null;
     }
     const supabase = await getSupabase();
-    const { data, error } = await supabase.from("programmes").select(NEST).eq("id", id).maybeSingle();
+    const { data: auth } = await supabase.auth.getSession();
+    const columns = auth.session ? WITH_AUTHOR : WITHOUT_AUTHOR;
+    const { data, error } = await supabase.from("programmes").select(columns).eq("id", id).maybeSingle();
     if (error) throw error;
-    return data ? fromRows(data) : null;
+    return data ? withHotelDetails(fromRows(data)) : null;
 }
 
 export async function listMine() {
@@ -319,13 +445,13 @@ export async function listMine() {
     if (!owner) return { owner: null, programmes: [], comingSoon: false };
     const where = await backend();
     if (where === "local") {
-        const programmes = readLocal().programmes
+        const programmes = await Promise.all(readLocal().programmes
             .filter((item) => item.ownerId === owner.id)
-            .map(sortParts);
+            .map((item) => withHotelDetails(sortParts(item))));
         return { owner, programmes, comingSoon: !isDemo(), phonePreview: isDemo() };
     }
     try {
-        const programmes = await remoteMine(owner.id);
+        const programmes = await Promise.all((await remoteMine(owner.id)).map((item) => withHotelDetails(item)));
         programmes.forEach((item) => {
             item.persisted = true;
         });
@@ -401,11 +527,13 @@ export async function loadActiveProgramme() {
     if (!owner) return null;
     const where = await backend();
     if (where === "local") {
-        return readLocal().programmes.find((item) => item.ownerId === owner.id && item.isActive) || null;
+        const found = readLocal().programmes.find((item) => item.ownerId === owner.id && item.isActive) || null;
+        return found ? withHotelDetails(found) : null;
     }
     try {
         const mine = await remoteMine(owner.id);
-        return mine.find((item) => item.isActive) || null;
+        const found = mine.find((item) => item.isActive) || null;
+        return found ? withHotelDetails(found) : null;
     } catch (err) {
         return null;
     }
