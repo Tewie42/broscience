@@ -193,6 +193,12 @@ async function showDetail(root, id) {
     const status = document.createElement("p");
     status.className = "save-state";
     status.hidden = true;
+    const train = document.createElement("p");
+    const trainLink = document.createElement("a");
+    trainLink.href = `programme.html?id=${encodeURIComponent(id)}`;
+    trainLink.textContent = "Open in My Programme";
+    train.append(trainLink);
+    root.append(train);
     const copy = document.createElement("button");
     copy.type = "button";
     copy.className = "primary";

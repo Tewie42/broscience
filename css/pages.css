@@ -195,6 +195,8 @@ textarea {
 #progression,
 #food,
 #cut,
+#nutrition,
+#habits,
 .lift {
     scroll-margin-top: calc(64px + env(safe-area-inset-top));
 }
@@ -531,6 +533,8 @@ td {
     #progression,
     #food,
     #cut,
+    #nutrition,
+    #habits,
     .lift {
         scroll-margin-top: calc(168px + env(safe-area-inset-top));
     }
@@ -661,4 +665,17 @@ td {
 .shoulder {
     min-height: 44px;
     min-width: 44px;
+}
+
+.programme-links,
+.programme-links a {
+    color: #d6ff4a;
+}
+
+.programme .health-guardrail {
+    margin-top: 12px;
+    padding: 10px;
+    border: 3px solid #000;
+    background: #2a2200;
+    color: #ffe08a;
 }
