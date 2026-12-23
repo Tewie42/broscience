@@ -148,6 +148,7 @@ export async function builtinHotelProgramme() {
         audience: data.audience || "",
         durationMin: data.durationMin || "",
         daysPerWeek: data.daysPerWeek || 3,
+        blockWeeks: data.blockWeeks || 8,
         equipment: data.equipment || [],
         intensityRules: data.intensityRules || "",
         warmUp: data.warmUp || null,
@@ -159,6 +160,7 @@ export async function builtinHotelProgramme() {
         isActive: false,
         days: (data.days || []).map((day, dayIndex) => ({
             id: `${HOTEL_ID}-${day.day}`,
+            day: day.day,
             name: `${day.day} · ${day.name}`,
             suggestedDay: day.suggestedDay || "",
             durationMin: day.durationMin || "",
@@ -251,6 +253,7 @@ export async function builtinBrodetteProgramme() {
         isActive: false,
         days: (data.days || []).map((day, dayIndex) => ({
             id: `${BRODETTE_ID}-${day.day}`,
+            day: day.day,
             name: `${day.day} · ${day.name}`,
             suggestedDay: "",
             durationMin: day.durationMin || "",
