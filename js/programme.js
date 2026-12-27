@@ -1,3 +1,15 @@
+import {
+    CARDIO_ACTIVITIES,
+    deleteRemoteCardioSession,
+    loadCardioStore,
+    mergeRemoteCardio,
+    pushCardioSession,
+    removeCardioSession,
+    sessionsForWeek,
+    upsertCardioSession,
+    validateCardioInput,
+    writeCardioStore
+} from "./cardio-logs.js";
 import { esc } from "./html.js";
 import { mergeRemoteLogs, pushProgrammeSession } from "./programme-sync.js";
 import { getProgramme, loadTrainingProgramme } from "./programme-data.js";
@@ -667,6 +679,94 @@ function renderLinks() {
     `;
 }
 
+function cardioSessionLine(session) {
+    const bits = [
+        prettyDate(session.date),
+        session.week ? `week ${session.week}` : "",
+        `${session.durationMin} min`,
+        session.distanceKm != null ? `${session.distanceKm} km` : "",
+        session.rpe != null ? `RPE ${session.rpe}` : ""
+    ].filter(Boolean);
+    return bits.join(" · ");
+}
+
+function renderCardioSessions(store, week) {
+    const grouped = sessionsForWeek(store, week);
+    const rows = (list, empty) => {
+        if (!list.length) return `<p class="fine">${esc(empty)}</p>`;
+        return `<ul class="cardio-list">${list.map((session) => `
+            <li class="cardio-item">
+                <div>
+                    <strong>${esc(session.activityType)}</strong>
+                    <p class="fine">${esc(cardioSessionLine(session))}</p>
+                    ${session.notes ? `<p class="fine">${esc(session.notes)}</p>` : ""}
+                </div>
+                <button type="button" class="chip" data-cardio-delete="${esc(session.id)}">Delete</button>
+            </li>
+        `).join("")}</ul>`;
+    };
+    return `
+        <h3>This week</h3>
+        ${rows(grouped.thisWeek, "No cardio logged for this programme week yet.")}
+        <h3>Recent</h3>
+        ${rows(grouped.rest.slice(0, 8), grouped.thisWeek.length ? "No older cardio sessions." : "No cardio logged yet.")}
+    `;
+}
+
+function renderCardioLog(state) {
+    const store = state.cardio || loadCardioStore();
+    const options = CARDIO_ACTIVITIES.map((name) => `<option value="${esc(name)}">${esc(name)}</option>`).join("");
+    const rpeChips = Array.from({ length: 10 }, (_, index) => {
+        const value = index + 1;
+        return `<button type="button" class="chip" data-cardio-rpe="${value}" aria-pressed="false">${value}</button>`;
+    }).join("");
+    return `
+        <section id="cardio" class="panel cardio-log">
+            <h2>Cardio Log</h2>
+            <p class="fine">Log a session on this phone. Signed-in copies sync when the connection is up.</p>
+            <form class="cardio-form" data-cardio-form>
+                <label class="field">
+                    <span>Activity</span>
+                    <select name="activityType" data-cardio-activity>${options}</select>
+                </label>
+                <label class="field" data-cardio-custom-wrap hidden>
+                    <span>Custom activity</span>
+                    <input type="text" name="customActivity" maxlength="40" placeholder="Ski erg, hike…" autocomplete="off">
+                </label>
+                <div class="split-fields">
+                    <label class="field">
+                        <span>Duration (min)</span>
+                        <input type="text" name="durationMin" inputmode="numeric" placeholder="30" required>
+                    </label>
+                    <label class="field">
+                        <span>Distance (km, optional)</span>
+                        <input type="text" name="distanceKm" inputmode="decimal" placeholder="5.0">
+                    </label>
+                </div>
+                <div class="split-fields">
+                    <label class="field">
+                        <span>Date</span>
+                        <input type="date" name="date" value="${esc(state.date)}">
+                    </label>
+                    <label class="field">
+                        <span>Programme week</span>
+                        <input type="text" name="week" value="${esc(state.week)}" readonly>
+                    </label>
+                </div>
+                <p class="rate-label">RPE (optional)</p>
+                <div class="rpe-row" role="group" aria-label="Cardio RPE 1 to 10">${rpeChips}</div>
+                <label class="field">
+                    <span>Notes (optional)</span>
+                    <textarea name="notes" rows="2" maxlength="300" placeholder="Easy zone 2, felt smooth"></textarea>
+                </label>
+                <p class="cardio-error" data-cardio-error hidden></p>
+                <button type="submit" class="chip cardio-save">Save cardio</button>
+            </form>
+            <div data-cardio-recent>${renderCardioSessions(store, state.week)}</div>
+        </section>
+    `;
+}
+
 function athleteBlock(data) {
     const athlete = data.athlete || {};
     const bits = [
@@ -773,8 +873,10 @@ function pageHtml(data, state) {
         </div>
         ${showUnits ? `<div id="unitSlot"></div>` : ""}
         ${renderSession(data, state.day, state.week, state.store, state.date)}
+        ${renderCardioLog(state)}
         <nav class="jump-row" aria-label="Programme sections">
             <a class="chip" href="#session">Today</a>
+            <a class="chip" href="#cardio">Cardio</a>
             ${data.cutPlan ? `<a class="chip" href="#cut">Cut plan</a>` : ""}
             ${(data.weeklySchedule || []).length ? `<a class="chip" href="#overview">Week</a>` : ""}
             ${data.progression || data.intensityRules ? `<a class="chip" href="#progression">Progression</a>` : ""}
@@ -1084,10 +1186,96 @@ function bind(root, data, state) {
             persist();
         });
     });
+    bindCardio(root, data, state);
+}
+
+function paintCardioRecent(root, state) {
+    const box = root.querySelector("[data-cardio-recent]");
+    if (box) box.innerHTML = renderCardioSessions(state.cardio || loadCardioStore(), state.week);
+}
+
+function bindCardio(root, data, state) {
+    const form = root.querySelector("[data-cardio-form]");
+    if (!form) return;
+    const activity = form.querySelector("[data-cardio-activity]");
+    const customWrap = form.querySelector("[data-cardio-custom-wrap]");
+    const errorBox = form.querySelector("[data-cardio-error]");
+    const syncCustom = () => {
+        if (customWrap) customWrap.hidden = activity?.value !== "Other";
+    };
+    activity?.addEventListener("change", syncCustom);
+    syncCustom();
+    form.querySelectorAll("[data-cardio-rpe]").forEach((button) => {
+        button.addEventListener("click", () => {
+            const on = button.getAttribute("aria-pressed") === "true";
+            form.querySelectorAll("[data-cardio-rpe]").forEach((choice) => choice.setAttribute("aria-pressed", "false"));
+            if (!on) button.setAttribute("aria-pressed", "true");
+        });
+    });
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const rpeButton = form.querySelector("[data-cardio-rpe][aria-pressed='true']");
+        const checked = validateCardioInput({
+            activityType: activity?.value,
+            customActivity: form.elements.customActivity?.value,
+            durationMin: form.elements.durationMin?.value,
+            distanceKm: form.elements.distanceKm?.value,
+            rpe: rpeButton ? rpeButton.dataset.cardioRpe : "",
+            notes: form.elements.notes?.value,
+            date: form.elements.date?.value || state.date,
+            week: state.week
+        });
+        if (!checked.ok) {
+            if (errorBox) {
+                errorBox.hidden = false;
+                errorBox.textContent = checked.errors[0];
+            }
+            return;
+        }
+        if (errorBox) {
+            errorBox.hidden = true;
+            errorBox.textContent = "";
+        }
+        const next = upsertCardioSession(loadCardioStore(), checked.session);
+        const status = document.getElementById("saveState");
+        if (!writeCardioStore(next)) {
+            if (status) status.textContent = "Could not save on this device.";
+            return;
+        }
+        state.cardio = next;
+        if (status) status.textContent = "Saved on this device.";
+        form.reset();
+        if (form.elements.date) form.elements.date.value = state.date;
+        if (form.elements.week) form.elements.week.value = String(state.week);
+        form.querySelectorAll("[data-cardio-rpe]").forEach((choice) => choice.setAttribute("aria-pressed", "false"));
+        syncCustom();
+        paintCardioRecent(root, state);
+        bindCardioDeletes(root, state);
+        const synced = await pushCardioSession(checked.session);
+        if (status && synced) status.textContent = "Saved on this device and synced.";
+    });
+    bindCardioDeletes(root, state);
+}
+
+function bindCardioDeletes(root, state) {
+    root.querySelectorAll("[data-cardio-delete]").forEach((button) => {
+        if (button.dataset.cardioBound === "1") return;
+        button.dataset.cardioBound = "1";
+        button.addEventListener("click", async () => {
+            const id = button.dataset.cardioDelete;
+            const next = removeCardioSession(loadCardioStore(), id);
+            writeCardioStore(next);
+            state.cardio = next;
+            paintCardioRecent(root, state);
+            bindCardioDeletes(root, state);
+            await deleteRemoteCardioSession(id);
+        });
+    });
 }
 
 function render(root, data, state) {
     state.store = loadStore();
+    state.cardio = loadCardioStore();
     state.data = data;
     closeVisualLightbox();
     root.classList.toggle("visuals-off", !showFormVisuals());
@@ -1144,6 +1332,8 @@ async function init() {
         };
         const merged = await mergeRemoteLogs(loadStore());
         if (merged.changed) writeJSON(LOG_KEY, merged.store);
+        const cardioMerged = await mergeRemoteCardio(loadCardioStore());
+        if (cardioMerged.changed) writeCardioStore(cardioMerged.store);
         render(root, data, state);
     } catch (err) {
         root.textContent = "Could not load the programme. Check data/programme.json.";
