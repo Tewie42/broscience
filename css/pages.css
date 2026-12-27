@@ -197,6 +197,7 @@ textarea {
 #cut,
 #nutrition,
 #habits,
+#cardio,
 .lift {
     scroll-margin-top: calc(64px + env(safe-area-inset-top));
 }
@@ -535,6 +536,7 @@ td {
     #cut,
     #nutrition,
     #habits,
+    #cardio,
     .lift {
         scroll-margin-top: calc(168px + env(safe-area-inset-top));
     }
@@ -551,7 +553,8 @@ td {
     .table-wrap,
     .chat-log,
     .meme-grid,
-    .cut-plan {
+    .cut-plan,
+    .cardio-log {
         max-width: 100%;
     }
 
@@ -751,4 +754,111 @@ td {
 
 body.visual-lightbox-open {
     overflow: hidden;
+}
+
+.cardio-log {
+    background: #000;
+    color: #d6ff4a;
+    border: 3px solid #147a38;
+    box-shadow: 0 0 12px #147a38;
+}
+
+.cardio-log [hidden] {
+    display: none;
+}
+
+.cardio-log h2,
+.cardio-log h3,
+.cardio-log .fine,
+.cardio-log .rate-label,
+.cardio-log .field span,
+.cardio-log label {
+    color: #d6ff4a;
+    text-shadow: none;
+}
+
+.cardio-log .fine {
+    color: #7dcc6a;
+}
+
+.cardio-form input,
+.cardio-form select,
+.cardio-form textarea,
+.cardio-log input,
+.cardio-log select,
+.cardio-log textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 16px;
+    color: #d6ff4a;
+    -webkit-text-fill-color: #d6ff4a;
+    caret-color: #d6ff4a;
+    background: #000;
+    border: 3px solid #147a38;
+    color-scheme: dark;
+}
+
+.cardio-form textarea {
+    min-height: 72px;
+    resize: vertical;
+}
+
+.cardio-form input[readonly] {
+    color: #d6ff4a;
+    -webkit-text-fill-color: #d6ff4a;
+    background: #000;
+}
+
+.cardio-form select option {
+    color: #d6ff4a;
+    background: #000;
+}
+
+.cardio-save {
+    margin-top: 12px;
+    color: #d6ff4a;
+    background: #000;
+    border: 3px solid #147a38;
+    box-shadow: 0 4px #147a38;
+}
+
+.cardio-error {
+    color: #ffb4b4;
+    margin: 8px 0 0;
+}
+
+.cardio-list {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 16px;
+}
+
+.cardio-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-top: 2px solid #147a38;
+    scroll-margin-top: calc(72px + env(safe-area-inset-top));
+}
+
+.cardio-item strong {
+    color: #d6ff4a;
+}
+
+.cardio-item .chip {
+    flex: 0 0 auto;
+    color: #d6ff4a;
+    background: #000;
+    border: 3px solid #147a38;
+}
+
+@media (max-width: 900px) {
+    .cardio-item {
+        flex-direction: column;
+        scroll-margin-top: calc(176px + env(safe-area-inset-top));
+    }
 }

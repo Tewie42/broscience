@@ -67,8 +67,14 @@ Run `supabase/migrations/20261223120000_onboarding_and_checkins.sql` after the c
 
 Until that SQL has been run, the questionnaire still works and keeps answers on that phone.
 
-## 7. What you do by hand after that
+## 7. Cardio logs and programme ratings
 
-Reports show up in **Table Editor → reports**. There is no admin screen. Delete a user's auth account from **Authentication → Users** if you need to remove them; their profile, messages, memes, lifts, intake, check-ins, and logs go with them.
+Run `supabase/migrations/20261227070000_cardio_and_rpe_pain_sync.sql` after the community file. It adds `difficulty`, `logged_rpe`, and `shoulder_off` on `programme_logs`, matching `difficulty`, `loggedRpe`, and `shoulderOff` in `broscience.programme.logs.v1`. It also adds private `cardio_logs` for sessions saved in `broscience.cardio.logs.v1`. Only the signed-in owner can read or write those rows.
+
+Until that SQL has been run, set logs and cardio still save on that phone. Rating sync and cardio sync wait until the columns and table exist.
+
+## 8. What you do by hand after that
+
+Reports show up in **Table Editor → reports**. There is no admin screen. Delete a user's auth account from **Authentication → Users** if you need to remove them; their profile, messages, memes, lifts, intake, check-ins, programme logs, and cardio logs go with them.
 
 Realtime for chat is turned on by the SQL (the `messages` table is added to the `supabase_realtime` publication). If live updates never arrive, open **Database → Publications → supabase_realtime** and make sure `messages` is listed.
