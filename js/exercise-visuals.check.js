@@ -49,7 +49,7 @@ function mainExercises(file, kind) {
     names.forEach((name) => {
         const hit = visuals.lookup(name);
         assert.ok(hit, `${file} exercise did not resolve: ${name}`);
-        assert.match(hit.src, /^assets\/exercises\/[a-z0-9-]+\.webp\?v=anime1$/);
+        assert.match(hit.src, /^assets\/exercises\/[a-z0-9-]+\.webp\?v=anime2$/);
         assert.ok(hit.label);
         assert.ok(hit.slug);
         assertWebp(path.basename(hit.src.split("?")[0]), name);
@@ -118,7 +118,7 @@ fullBodyNames.forEach((name) => {
     assert.ok(fullBodyClear[name], `unexpected Muscle Mommy exercise without a mapped visual: ${name}`);
     assert.ok(hit, `clear match missing visual: ${name}`);
     assert.equal(hit.slug, fullBodyClear[name], `${name} resolved to ${hit.slug}`);
-    assert.match(hit.src, /^assets\/exercises\/[a-z0-9-]+\.webp\?v=anime1$/);
+    assert.match(hit.src, /^assets\/exercises\/[a-z0-9-]+\.webp\?v=anime2$/);
     assertWebp(path.basename(hit.src.split("?")[0]), name);
 });
 assert.equal(visuals.lookup("Scapular pull-ups").slug, "scapular-pull-ups");
