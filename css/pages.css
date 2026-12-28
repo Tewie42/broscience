@@ -748,6 +748,10 @@ td {
     display: none;
 }
 
+.session-prep .lift-visual {
+    margin-top: 8px;
+}
+
 .visual-lightbox {
     position: fixed;
     inset: 0;

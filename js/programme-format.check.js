@@ -101,6 +101,9 @@ assert.equal(brodette.cutPlan, null);
 assert.equal(brodette.athlete, null);
 assert.equal(brodette.foodAndSteps, null);
 assert.ok(brodette.nutritionAndRecovery?.healthGuardrail);
+assert.equal(brodette.nutritionAndRecovery.caloriesKcal, "About 250-300 kcal a day below your own maintenance for a gentle deficit. Estimate your maintenance with the Calorie Calculator.");
+assert.equal(brodette.nutritionAndRecovery.proteinG, "About 2 g per kg of bodyweight a day to preserve lean muscle and build ab thickness");
+assert.equal(/1,850-2,000|130-145 g\/day/.test(JSON.stringify(brodetteJson)), false);
 assert.equal((brodette.dailyTravelHabits || []).length, 0);
 assert.equal(brodette.weeklySchedule.find((item) => item.day === "Mon")?.morning.includes("Lower Body"), true);
 assert.equal(brodette.strengthDays.find((day) => day.day === "Tue")?.exercises[3].superset, "A");
@@ -162,6 +165,22 @@ assert.deepEqual(muscleMommy.weeklySchedule.map((item) => item.day), ["Day 1", "
 assert.deepEqual(muscleMommy.strengthDays.map((day) => day.day), ["Day 1", "Day 2", "Day 3", "Day 4", "Day 5", "Day 6"]);
 assert.equal(muscleMommy.sequenceDays, true);
 assert.match(muscleMommy.scheduleNote, /sequence, not fixed weekdays/);
+assert.match(muscleMommy.scheduleNote, /you get to the gym/);
+assert.match(muscleMommy.strengthDays[0].cardio.intensity, /warm you up/);
+assert.match(muscleMommy.nutritionAndRecovery.caloriesKcal, /your own maintenance calories/);
+assert.match(muscleMommy.nutritionAndRecovery.caloriesKcal, /Calorie Calculator/);
+assert.equal(muscleMommy.nutritionAndRecovery.proteinG, "About 1.9-2.2 g per kg of bodyweight a day");
+assert.equal(/2,350-2,550|68 kg|130-150 g/.test(JSON.stringify(muscleMommyJson.nutritionAndRecovery)), false);
+assert.match(muscleMommy.timeGuide.oneHour, /one-hour plan/);
+assert.equal(/BMR|1,565|13 Dec|assumed|\bshe\b|\bher\b|moveOnWhen|oneHourPlan/i.test(JSON.stringify({
+    scheduleNote: muscleMommy.scheduleNote,
+    startingPoint: muscleMommy.muscleUpProgression.startingPoint,
+    stageNote: muscleMommy.muscleUpProgression.stageNote,
+    calories: muscleMommy.nutritionAndRecovery.caloriesKcal,
+    guardrail: muscleMommy.nutritionAndRecovery.healthGuardrail,
+    timeGuide: muscleMommy.timeGuide,
+    sessionStructure: muscleMommy.sessionStructure
+})), false);
 assert.equal(muscleMommy.strengthDays[0].cardio.durationMin, "10-15");
 assert.equal(muscleMommy.strengthDays[0].activation.exercises[0].name, "Scapular pull-ups");
 assert.equal(muscleMommy.strengthDays[0].exercises[0].block, "skill");

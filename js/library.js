@@ -328,7 +328,7 @@ async function showDetail(root, id) {
             ["Calories", food.caloriesKcal || ""],
             ["Protein", food.proteinG || ""],
             ["Adjustment", food.adjustmentRule || ""],
-            ["Steps", food.stepsPerDay ? `${food.stepsPerDay} steps/day` : ""],
+            ["Steps", food.stepsPerDay ? (/step/i.test(food.stepsPerDay) ? food.stepsPerDay : `${food.stepsPerDay} steps/day`) : ""],
             ["Hydration", food.hydration || ""]
         ];
         rows.forEach(([label, value]) => {

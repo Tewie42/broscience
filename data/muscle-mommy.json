@@ -50,7 +50,7 @@
     },
     {
       "step": 7,
-      "name": "Optional extras (only if she has up to 2 hours)",
+      "name": "Optional extras (only if you have up to 2 hours)",
       "durationMin": "10-25",
       "notes": "1-2 extras per day"
     }
@@ -125,7 +125,7 @@
       "focus": "Rest (easy walk, 8,000-10,000 steps)"
     }
   ],
-  "scheduleNote": "Days 1-6 are a sequence, not fixed weekdays. Do them in order on whichever days she gets to the gym, and pick up at the next day after a break or another activity. Keep at least one full rest day a week.",
+  "scheduleNote": "Days 1-6 are a sequence, not fixed weekdays. Do them in order on whichever days you get to the gym, and pick up at the next day after a break or another activity. Keep at least one full rest day a week.",
   "gluteVolume": {
     "directGluteSetsPerWeek": 20,
     "byDay": {
@@ -151,7 +151,7 @@
       "workingSets": 22,
       "cardio": {
         "durationMin": "10-15",
-        "intensity": "Easy to moderate (Zone 2): can talk in full sentences, RPE 3-4. It should warm her up, not tire her out.",
+        "intensity": "Easy to moderate (Zone 2): you can talk in full sentences, RPE 3-4. It should warm you up, not tire you out.",
         "options": [
           "Incline treadmill walk",
           "Stationary bike",
@@ -194,7 +194,7 @@
           "reps": "2-3 explosive reps",
           "rest": "2 min",
           "rpe": "Fast and crisp, stop the set when speed drops",
-          "notes": "Skill block, done fresh. Pull explosively as high as possible: chest-to-bar, then lower chest, then sternum. About 10 strict pull-ups means pulling is not her limiter, so keep these fast and low-rep.",
+          "notes": "Skill block, done fresh. Pull explosively as high as possible: chest-to-bar, then lower chest, then sternum. Keep these fast and low-rep.",
           "swaps": [
             "Ring: explosive ring high pulls",
             "Chest-to-bar pull-ups"
@@ -264,7 +264,7 @@
           "reps": "6-8",
           "rest": "90 s",
           "rpe": "7-8",
-          "notes": "Dip strength from about 3 strict dips. Use enough band or machine help for clean full-range reps with a full lockout, and reduce the help over time. Target: 8-10 strict dips.",
+          "notes": "Builds dip strength. Use enough band or machine help for clean full-range reps with a full lockout, and reduce the help over time. Target: 8-10 strict dips.",
           "swaps": [
             "Slow dip negatives (3-5 s lower), 3 reps",
             "Bench dip (feet elevated)"
@@ -324,7 +324,7 @@
       "workingSets": 19,
       "cardio": {
         "durationMin": "10-15",
-        "intensity": "Easy to moderate (Zone 2): can talk in full sentences, RPE 3-4. It should warm her up, not tire her out.",
+        "intensity": "Easy to moderate (Zone 2): you can talk in full sentences, RPE 3-4. It should warm you up, not tire you out.",
         "options": [
           "Stationary bike",
           "Incline treadmill walk",
@@ -376,7 +376,7 @@
           "reps": "4-6",
           "rest": "2 min",
           "rpe": "7-8",
-          "notes": "Muscle-up support. About 10 strict pull-ups, so add a small load (belt or dumbbell between feet). Full hang to chin over bar, no kip. Add a little weight once 4 x 6 is clean.",
+          "notes": "Muscle-up support. If you can do about 10 strict pull-ups, add a small load (belt or dumbbell between feet); otherwise use bodyweight. Full hang to chin over bar, no kip. Add a little weight once 4 x 6 is clean.",
           "swaps": [
             "Strict bodyweight pull-ups",
             "Neutral-grip weighted pull-ups",
@@ -495,7 +495,7 @@
       "workingSets": 21,
       "cardio": {
         "durationMin": "10-15",
-        "intensity": "Easy to moderate (Zone 2): can talk in full sentences, RPE 3-4. It should warm her up, not tire her out.",
+        "intensity": "Easy to moderate (Zone 2): you can talk in full sentences, RPE 3-4. It should warm you up, not tire you out.",
         "options": [
           "Rower",
           "Incline treadmill walk",
@@ -538,7 +538,7 @@
           "reps": "2-3 controlled reps",
           "rest": "2 min",
           "rpe": "Technique first, never grind",
-          "notes": "Skill block, done fresh. Low-bar transitions (jump or step to a bar at chest height and turn over it) and band-assisted bar transitions. Technique first; the transition and pressing side are her limiter.",
+          "notes": "Skill block, done fresh. Low-bar transitions (jump or step to a bar at chest height and turn over it) and band-assisted bar transitions. Put technique first.",
           "swaps": [
             "Ring: false grip and ring transition drills with feet on a box",
             "Jumping muscle-up to a low bar"
@@ -667,7 +667,7 @@
       "workingSets": 19,
       "cardio": {
         "durationMin": "10-15",
-        "intensity": "Easy to moderate (Zone 2): can talk in full sentences, RPE 3-4. It should warm her up, not tire her out.",
+        "intensity": "Easy to moderate (Zone 2): you can talk in full sentences, RPE 3-4. It should warm you up, not tire you out.",
         "options": [
           "Cross-trainer",
           "Incline treadmill walk",
@@ -835,7 +835,7 @@
       "workingSets": 22,
       "cardio": {
         "durationMin": "10-15",
-        "intensity": "Easy to moderate (Zone 2): can talk in full sentences, RPE 3-4. It should warm her up, not tire her out.",
+        "intensity": "Easy to moderate (Zone 2): you can talk in full sentences, RPE 3-4. It should warm you up, not tire you out.",
         "options": [
           "Incline treadmill walk",
           "Stationary bike",
@@ -878,7 +878,7 @@
           "reps": "2-3 reps",
           "rest": "2 min",
           "rpe": "Fast and crisp, stop when speed or form drops",
-          "notes": "Skill block, done fresh. 3 sets of explosive high pull-ups, then 2 sets of band-assisted muscle-up negatives: from the top support, lower slowly through the transition (3-5 s) and down to a hang. Use a band until she has about 6 strict dips. Once negatives are controlled, swap them for band-assisted muscle-up attempts.",
+          "notes": "Skill block, done fresh. 3 sets of explosive high pull-ups, then 2 sets of band-assisted muscle-up negatives: from the top support, lower slowly through the transition (3-5 s) and down to a hang. Use a band until you have about 6 strict dips. Once negatives are controlled, swap them for band-assisted muscle-up attempts.",
           "swaps": [
             "Ring: ring high pulls and ring muscle-up negatives",
             "Band-assisted bar muscle-up"
@@ -1008,7 +1008,7 @@
       "workingSets": 18,
       "cardio": {
         "durationMin": "10-15",
-        "intensity": "Easy to moderate (Zone 2): can talk in full sentences, RPE 3-4. It should warm her up, not tire her out.",
+        "intensity": "Easy to moderate (Zone 2): you can talk in full sentences, RPE 3-4. It should warm you up, not tire you out.",
         "options": [
           "Stationary bike",
           "Incline treadmill walk",
@@ -1156,7 +1156,7 @@
           "reps": "15-20 min",
           "rest": "-",
           "rpe": "3-4",
-          "notes": "Conversational pace, only if she wants the full 2 hours",
+          "notes": "Conversational pace, only if you want the full 2 hours",
           "swaps": [
             "Brisk incline walk",
             "Bike"
@@ -1169,14 +1169,14 @@
   "muscleUpProgression": {
     "goal": "First bar muscle-up",
     "defaultTarget": "Bar muscle-up, with ring alternatives listed for each drill",
-    "startingPoint": "About 10 strict pull-ups; dips assumed at about 3 strict reps (not yet confirmed). Pulling is strong enough; dips, pressing and the transition are the main limiter.",
+    "startingPoint": "Built for someone with about 10 strict pull-ups and a few strict dips. Dips, pressing and the transition usually need the most work.",
     "skillDays": [
       "Day 1",
       "Day 3",
       "Day 5"
     ],
     "placement": "Right after the cardio and activation, while fresh. 5 sets of 2-3 reps, 2 min rest, stop a set when speed or form drops.",
-    "levelTest": "In week 1, after the warm-up, confirm max strict dips and note the number. Pull-ups are about 10 strict.",
+    "levelTest": "In week 1, after the warm-up, test your max strict pull-ups and max strict dips and note both numbers.",
     "currentLevelDrills": {
       "pulling": [
         "Explosive high pull-ups to the lower chest or sternum, Days 1 and 5 skill blocks",
@@ -1204,7 +1204,7 @@
       {
         "stage": 1,
         "name": "Dip strength + explosive high pull",
-        "goal": "From about 3 strict dips: assisted dips, slow negatives and top-support holds, while high pull-ups reach the sternum",
+        "goal": "Assisted dips, slow negatives and top-support holds, while high pull-ups reach the sternum",
         "moveOnWhen": "5-6 strict dips, a 20 s top-support hold, and 3 explosive high pull-ups to the sternum"
       },
       {
@@ -1217,7 +1217,7 @@
         "stage": 3,
         "name": "Muscle-up negatives and assisted muscle-ups",
         "goal": "Controlled negatives from the top support through the transition, plus band-assisted muscle-ups with less help over time",
-        "moveOnWhen": "Controls a 3-5 s negative through the transition, and about 8 strict dips"
+        "moveOnWhen": "You control a 3-5 s negative through the transition and can do about 8 strict dips"
       },
       {
         "stage": 4,
@@ -1226,7 +1226,7 @@
         "moveOnWhen": "First clean rep, then build reps"
       }
     ],
-    "stageNote": "Stages start from where she is now (about 10 strict pull-ups, about 3 dips) and are readiness-based: move up a stage when the moveOnWhen target is met, not by the calendar. A first muscle-up may take longer than one 8-week block. Ring muscle-up: follow the same stages using the ring alternatives.",
+    "stageNote": "Stages are based on readiness: move up a stage when you meet its target, not by the calendar. A first muscle-up may take longer than one 8-week block. Ring muscle-up: follow the same stages using the ring alternatives.",
     "supportWork": "Lightly weighted strict pull-ups on Day 2, pull-up or pulldown volume on Days 4 and 6, assisted dips on Day 1, slow dip negatives on Day 3, assisted dips with a top-support hold on Day 5."
   },
   "progression": {
@@ -1262,7 +1262,7 @@
   },
   "coreWork": {
     "weeklySets": 12,
-    "note": "Modest progressive core work kept from the previous abs goal: hanging leg or knee raises, weighted cable crunch and Pallof press, 2 sets per day, progressed by reps then load.",
+    "note": "Steady progressive core work: hanging leg or knee raises, weighted cable crunch and Pallof press, 2 sets per day, progressed by reps then load.",
     "byDay": {
       "Day 1": "Hanging leg raise 2",
       "Day 2": "Cable Pallof press 2",
@@ -1274,16 +1274,16 @@
   },
   "timeGuide": {
     "coreSession": "75-90 min including cardio",
-    "oneHour": "Use the oneHourPlan on each day: cardio 8-10 min, short activation, keep the muscle-up skill (3 sets), the main glute lift and the main pull or push, and drop the last accessories, core and optional extras.",
+    "oneHour": "Use the one-hour plan on each day: cardio 8-10 min, short activation, keep the muscle-up skill (3 sets), the main glute lift and the main pull or push, and drop the last accessories, core and optional extras.",
     "twoHours": "Add the 1-2 optional extras listed on each day, take full rests, and add mobility at the end if wanted."
   },
   "nutritionAndRecovery": {
-    "phase": "Body recomposition at maintenance calories (building muscle while holding weight steady), replacing the previous deficit",
-    "caloriesKcal": "2,350-2,550 kcal/day maintenance. Around 2,350 kcal on the rest day or 1-hour sessions; 2,500-2,550 kcal when sessions run closer to 2 hours. Estimated from the 13 Dec 2026 scan (BMR 1,565 kcal) with 6 training days a week of 1-2 hours.",
-    "proteinG": "130-150 g/day (about 1.9-2.2 g/kg)",
+    "phase": "Body recomposition at maintenance calories (building muscle while holding weight steady)",
+    "caloriesKcal": "Eat at your own maintenance calories, which you can estimate with the Calorie Calculator. Eat a little less on rest days or 1-hour sessions and a little more when sessions run closer to 2 hours.",
+    "proteinG": "About 1.9-2.2 g per kg of bodyweight a day",
     "adjustmentRule": "Weigh 3-4 mornings a week and keep the weekly average weight roughly stable. If the average drifts down or up by more than about 0.5 kg over 2 weeks, adjust by 100-150 kcal/day (add if it dropped, remove if it rose). Judge progress by strength, glute shape and progress photos rather than the scale.",
     "stepsPerDay": "8,000-10,000",
     "hydration": "2.5-3 L water/day",
-    "healthGuardrail": "If energy, sleep or menstrual cycle are affected, check she is eating enough (add 100-200 kcal/day if weight is flat or dropping) and reduce training volume for a week. Do not go back into a deficit while building muscle unless she chooses to."
+    "healthGuardrail": "If your energy, sleep or menstrual cycle are affected, check that you are eating enough (add 100-200 kcal/day if your weight is flat or dropping) and reduce training volume for a week. Avoid going back into a deficit while building muscle unless you choose to."
   }
 }

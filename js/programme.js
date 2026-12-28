@@ -308,6 +308,14 @@ function renderWarmup(data, day) {
     `;
 }
 
+function renderActivationList(exercises) {
+    return (exercises || []).map((exercise) => {
+        const dose = exercise.sets ? `${esc(exercise.sets)} × ${esc(exercise.reps)}` : esc(exercise.reps || "");
+        const visual = exercise.name === "Scapular pull-ups" ? renderVisual(exercise.name) : "";
+        return `<li><strong>${esc(exercise.name)}</strong> — ${dose}. ${esc(exercise.notes || "")}${visual}</li>`;
+    }).join("");
+}
+
 function renderSessionPrep(data, day) {
     const cardio = day?.cardio || data.warmUp?.cardio;
     const activation = day?.activation || data.warmUp?.activation;
@@ -324,7 +332,7 @@ function renderSessionPrep(data, day) {
             ${activation ? `
                 <h2>Activation · ${esc(activation.durationMin)} min</h2>
                 ${activation.rounds ? `<p>${esc(activation.rounds)} short round</p>` : ""}
-                <ol>${renderMoveList(activation.exercises)}</ol>
+                <ol>${renderActivationList(activation.exercises)}</ol>
             ` : ""}
         </section>
     `;
@@ -687,17 +695,27 @@ function renderFood(data) {
     return `<section id="food"><h2>Food and steps</h2>${rows}</section>`;
 }
 
+function nutritionText(value) {
+    return String(value || "").trim();
+}
+
+function stepsText(value) {
+    const text = nutritionText(value);
+    if (!text) return "";
+    return /step/i.test(text) ? text : `${text} steps/day`;
+}
+
 function renderNutrition(data) {
     const food = data.nutritionAndRecovery;
     if (!food) return "";
     const rows = [
-        ["Phase", food.phase || ""],
+        ["Phase", nutritionText(food.phase)],
         ["Polish phase", food.polishPhaseWeeks ? `${food.polishPhaseWeeks} weeks` : ""],
-        ["Calories", food.caloriesKcal || ""],
-        ["Protein", food.proteinG || ""],
-        ["Adjustment", food.adjustmentRule || ""],
-        ["Steps", food.stepsPerDay ? `${food.stepsPerDay} steps/day` : ""],
-        ["Hydration", food.hydration || ""]
+        ["Calories", nutritionText(food.caloriesKcal)],
+        ["Protein", nutritionText(food.proteinG)],
+        ["Adjustment", nutritionText(food.adjustmentRule)],
+        ["Steps", stepsText(food.stepsPerDay)],
+        ["Hydration", nutritionText(food.hydration)]
     ].filter(([, value]) => value)
         .map(([label, value]) => `<h3>${esc(label)}</h3><p>${esc(value)}</p>`)
         .join("");

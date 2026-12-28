@@ -128,6 +128,8 @@ fullBodyNames.forEach((name) => {
 fullBodyNoVisual.forEach((name) => {
     assert.equal(visuals.lookup(name), null, `${name} should stay without a visual`);
 });
+assert.equal(visuals.lookup("Scapular pull-ups"), null);
+assert.equal(visuals.lookup("Pull-ups").slug, "pull-ups");
 
 assert.equal(visuals.lookup("Barbell bench press").slug, "barbell-bench-press");
 assert.equal(visuals.lookup("  PULL-UPS  ").slug, "pull-ups");

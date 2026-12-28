@@ -550,9 +550,9 @@
     ]);
 
     function lookup(name) {
-        if (NO_VISUAL.has(exactKey(name))) return null;
         const exact = byExact.get(exactKey(name));
         if (exact) return { src: exact.src, label: exact.label, slug: exact.slug };
+        if (NO_VISUAL.has(exactKey(name))) return null;
         const stripped = exactKey(name).replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
         if (stripped && byExact.has(stripped)) {
             const hit = byExact.get(stripped);
