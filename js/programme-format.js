@@ -1,5 +1,6 @@
 import {
     isBrodetteProgrammeName,
+    isMuscleMommyProgrammeName,
     isHotelProgrammeName,
     sameProgrammeName
 } from "./programme-data.js";
@@ -66,11 +67,32 @@ function normalizeExercise(exercise, index, { programmeId, day, useCustomKeys })
         notes: exercise.notes || "",
         swaps: Array.isArray(exercise.swaps) ? exercise.swaps.filter(Boolean) : [],
         superset: exercise.superset || null,
+        block: exercise.block || "",
         logKey: useCustomKeys ? customLogKey(programmeId, id) : undefined
     };
 }
 
+function normalizeLoggedList(exercises, { programmeId, day, useCustomKeys }) {
+    return (exercises || []).map((exercise, exerciseIndex) => normalizeExercise(exercise, exerciseIndex, {
+        programmeId,
+        day,
+        useCustomKeys
+    }));
+}
+
 function defaultProgression(programme, plan) {
+    if (programme.progression?.phases || programme.progression?.rules) return programme.progression;
+    if (programme.progression?.weeklyOutline) {
+        return {
+            method: programme.progression.method || "Double progression",
+            rules: [programme.progression.rule].filter(Boolean),
+            phases: programme.progression.weeklyOutline.map((item) => ({
+                weeks: item.weeks,
+                name: String(item.weeks) === "8" || /deload/i.test(item.focus || "") ? "Deload" : `Weeks ${item.weeks}`,
+                detail: (String(item.weeks) === "8" && programme.deload?.rule) ? programme.deload.rule : (item.focus || "")
+            }))
+        };
+    }
     if (programme.progression) return programme.progression;
     const rules = [];
     if (programme.intensityRules) rules.push(programme.intensityRules);
@@ -127,6 +149,7 @@ function weeklyScheduleFromDays(programme, strengthDays) {
 function creditLine(programme) {
     if (programme.credit) return programme.credit;
     if (isBrodetteProgrammeName(programme.name)) return "Brodette / Coach";
+    if (isMuscleMommyProgrammeName(programme.name)) return "Coach";
     if (isHotelProgrammeName(programme.name)) return "Tewie / Coach";
     return programme.author || "";
 }
@@ -170,6 +193,12 @@ export function normalizeProgramme(programme, extras = {}) {
             suggestedDay,
             name: sessionTitle(day),
             durationMin: day.durationMin || programme.sessionDurationMin || programme.durationMin || "",
+            gluteDayType: day.gluteDayType || "",
+            muscleUpSkillDay: Boolean(day.muscleUpSkillDay),
+            cardio: day.cardio || null,
+            activation: day.activation || null,
+            optionalExtras: normalizeLoggedList(day.optionalExtras, { programmeId, day, useCustomKeys }),
+            oneHourPlan: day.oneHourPlan || "",
             exercises: (day.exercises || []).map((exercise, exerciseIndex) => normalizeExercise(exercise, exerciseIndex, {
                 programmeId,
                 day,
@@ -183,6 +212,12 @@ export function normalizeProgramme(programme, extras = {}) {
         name: day.name,
         durationMin: day.durationMin,
         suggestedDay: day.suggestedDay,
+        gluteDayType: day.gluteDayType,
+        muscleUpSkillDay: day.muscleUpSkillDay,
+        cardio: day.cardio,
+        activation: day.activation,
+        optionalExtras: day.optionalExtras,
+        oneHourPlan: day.oneHourPlan,
         exercises: day.exercises
     }));
 
@@ -205,16 +240,24 @@ export function normalizeProgramme(programme, extras = {}) {
         shoulderWarning: programme.shoulderWarning || "",
         warmUp: programme.warmUp || null,
         weeklySchedule,
+        scheduleNote: programme.scheduleNote || "",
+        sessionStructure: programme.sessionStructure || [],
+        gluteVolume: programme.gluteVolume || null,
+        muscleUpProgression: programme.muscleUpProgression || null,
         strengthDays,
         evening: programme.evening || null,
         progression: defaultProgression(programme, plan),
+        deload: programme.deload || null,
+        coreWork: programme.coreWork || null,
+        timeGuide: programme.timeGuide || null,
         foodAndSteps: programme.foodAndSteps || null,
         nutritionAndRecovery: programme.nutritionAndRecovery || null,
         dailyTravelHabits: programme.dailyTravelHabits || [],
         cutPlan: null,
         athlete: null,
         equipment: programme.equipment || [],
-        daysPerWeek: programme.daysPerWeek || strengthDays.length
+        daysPerWeek: programme.daysPerWeek || strengthDays.length,
+        sequenceDays: mappedDays.every((day) => !WEEKDAY_SET.has(day.day))
     };
 }
 

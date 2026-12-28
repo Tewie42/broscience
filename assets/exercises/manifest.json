@@ -1,6 +1,6 @@
 {
   "status": "COMPLETE",
-  "scope": "Main workout exercises (day exercises + Tewie's evening abs circuit) across data/programme.json, data/hotel-programme.json, data/brodette-built.json. Warm-ups and swap alternatives not included.",
+  "scope": "Main workout exercises (day exercises + Tewie's evening abs circuit) across data/programme.json, data/hotel-programme.json, data/brodette-built.json, data/muscle-mommy.json. Warm-ups and swap alternatives not included.",
   "format": "800x450 WebP, 2-panel START | FINISH, anime style, black background",
   "exercises": {
     "back-extension-45": {
@@ -79,7 +79,9 @@
       "label": "Chest-Supported or Seated Cable Row",
       "aliases": [
         "Chest-supported or seated cable row",
-        "Chest-supported or barbell row"
+        "Chest-supported or barbell row",
+        "Chest-supported row",
+        "Seated cable row"
       ],
       "sourceId": "Dumbbell_Incline_Row",
       "sourceName": "Dumbbell Incline Row",
@@ -732,6 +734,8 @@
     "cable triceps pushdown": "triceps-pushdown.webp",
     "chest-supported or barbell row": "chest-supported-row.webp",
     "chest-supported or seated cable row": "chest-supported-row.webp",
+    "chest-supported row": "chest-supported-row.webp",
+    "seated cable row": "chest-supported-row.webp",
     "close-grip push-ups (or desk triceps extensions)": "close-grip-push-ups.webp",
     "dead bug or curl-up": "dead-bug.webp",
     "dumbbell hammer curls": "hammer-curl.webp",

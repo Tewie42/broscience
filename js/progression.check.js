@@ -389,4 +389,29 @@ assert.equal(amrap.kind, "increase");
 assert.equal(amrap.kg, null);
 assert.equal(amrap.reps, 15);
 
+assert.deepEqual(parseRepRange("2-3 explosive reps"), { bottom: 2, top: 3 });
+assert.deepEqual(parseRepRange("8 each leg"), { bottom: 8, top: 8 });
+assert.deepEqual(parseRepRange("6-8 reps, then a 10-15 s hold"), { bottom: 6, top: 8 });
+assert.equal(parseTargetRpe("7-8"), 8);
+assert.equal(parseTargetRpe("Fast and crisp, stop the set when speed drops"), null);
+assert.equal(isPressingMovement("Incline dumbbell press"), true);
+assert.equal(isPressingMovement("Band-assisted or assisted-machine dip"), true);
+assert.equal(isPressingMovement("Barbell hip thrust"), false);
+assert.equal(isBodyweightExercise("Lightly weighted strict pull-ups"), true);
+assert.equal(isBodyweightExercise("Hanging leg raise"), true);
+
+const skillHold = suggestProgression({
+    name: "Muscle-up skill: explosive high pull-ups",
+    reps: "2-3 explosive reps",
+    rpe: "Fast and crisp, stop the set when speed drops",
+    last: {
+        week: 1,
+        sets: [{ kg: null, reps: "3" }, { kg: null, reps: "3" }],
+        difficulty: "good"
+    },
+    week: 2,
+    deloadWeek: 8
+});
+assert.ok(skillHold.kind);
+
 console.log("progression checks passed");

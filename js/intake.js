@@ -1,6 +1,7 @@
 import { getSupabase, isCommunityConfigured } from "./supabase-client.js";
 import {
     isBrodetteProgrammeName,
+    isMuscleMommyProgrammeName,
     isHotelProgrammeName,
     libraryState,
     sameProgrammeName,
@@ -536,6 +537,8 @@ export function scoreProgramme(item, intake) {
     let score = 0;
     const hotel = isHotelProgrammeName(item.name) || /hotel|bodyweight|travel|on the move/.test(blob);
     const brodette = isBrodetteProgrammeName(item.name) || /brodette/.test(blob);
+    const muscleMommy = isMuscleMommyProgrammeName(item.name);
+    const womensGym = brodette || muscleMommy;
     const gymFive = sameProgrammeName(item.name, "Tewie's program") || /5-day|five.day|strength/.test(blob);
 
     if (row.equipment === "hotel") score += hotel ? 120 : -40;
@@ -546,14 +549,15 @@ export function scoreProgramme(item, intake) {
     }
     if (row.equipment === "gym") {
         if (hotel) score -= 60;
-        if (gymFive || brodette) score += 20;
+        if (gymFive || womensGym) score += 20;
     }
-    if (row.division === "brodette") score += brodette ? 90 : 0;
-    if (row.division === "bro" && brodette) score -= 25;
+    if (row.division === "brodette") score += womensGym ? 90 : 0;
+    if (row.division === "bro" && womensGym) score -= 25;
     if (row.trainingDays === 4 && brodette) score += 35;
+    if (row.trainingDays === 6 && muscleMommy) score += 35;
     if (row.trainingDays === 3 && hotel) score += 25;
     if (row.trainingDays === 5 && gymFive) score += 40;
-    if ((row.primaryGoal === "athletic" || row.primaryGoal === "recomp") && brodette) score += 30;
+    if ((row.primaryGoal === "athletic" || row.primaryGoal === "recomp") && womensGym) score += 30;
     if ((row.primaryGoal === "strength" || row.primaryGoal === "cut" || row.primaryGoal === "bulk") && gymFive) score += 30;
     const days = blob.match(/(\d)\s*-?\s*day/);
     if (days && Number(days[1]) === Number(row.trainingDays)) score += 18;

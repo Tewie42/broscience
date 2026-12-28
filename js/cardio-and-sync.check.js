@@ -246,4 +246,44 @@ const skipDeleted = mergeCardioRows(deleted, [{
 }]);
 assert.equal(skipDeleted.changed, false);
 
+const mommyKey = "custom|muscle-mommy|muscle-mommy-Day 1-1";
+const brodetteKey = "custom|builtin-brodette|builtin-brodette-Mon-0";
+assert.notEqual(mommyKey, brodetteKey);
+
+const mommyMapped = programmeLogToRemote(mommyKey, {
+    date: "2026-12-28",
+    week: 1,
+    sets: [{ kg: 70, reps: "8" }],
+    difficulty: "good",
+    loggedRpe: 8,
+    shoulderOff: false
+}, "user-1");
+assert.equal(mommyMapped.exercise_key, mommyKey);
+assert.equal(mommyMapped.logged_rpe, 8);
+assert.equal(mommyMapped.shoulder_off, false);
+
+const mommyHydrated = mergeProgrammeLogRows({
+    exercises: {
+        [brodetteKey]: [{
+            date: "2026-12-28",
+            week: 1,
+            sets: [{ kg: 50, reps: "8" }],
+            difficulty: "easy",
+            loggedRpe: 6,
+            shoulderOff: false
+        }]
+    }
+}, [{
+    exercise_key: mommyKey,
+    session_date: "2026-12-28",
+    week: 1,
+    sets: [{ kg: 70, reps: "8" }],
+    difficulty: "good",
+    logged_rpe: 8,
+    shoulder_off: false
+}]);
+assert.equal(mommyHydrated.store.exercises[brodetteKey][0].sets[0].kg, 50);
+assert.equal(mommyHydrated.store.exercises[mommyKey][0].loggedRpe, 8);
+assert.equal(mommyHydrated.store.exercises[mommyKey][0].difficulty, "good");
+
 console.log("cardio and sync checks passed");

@@ -106,6 +106,106 @@ assert.equal(brodette.weeklySchedule.find((item) => item.day === "Mon")?.morning
 assert.equal(brodette.strengthDays.find((day) => day.day === "Tue")?.exercises[3].superset, "A");
 assert.equal(brodette.bodyweightOnly, false);
 assert.match(brodette.intensityRules, /Week 8 is a deload/);
+assert.equal(brodette.programme, "Brodette Built — 4-Day Athletic Strength & Core Sculpt");
+assert.equal(brodette.strengthDays[0].exercises[0].logKey.startsWith("custom|builtin-brodette|"), true);
+
+const muscleMommyJson = readJson("muscle-mommy.json");
+const muscleMommy = normalizeProgramme({
+    id: "muscle-mommy",
+    name: "Muscle Mommy — 6-Day Full Body Glute & Muscle-Up",
+    credit: muscleMommyJson.credit,
+    audience: muscleMommyJson.audience,
+    blockWeeks: muscleMommyJson.blockWeeks,
+    sessionDurationMin: muscleMommyJson.sessionDurationMin,
+    daysPerWeek: muscleMommyJson.daysPerWeek,
+    equipment: muscleMommyJson.equipment,
+    intensityRules: muscleMommyJson.intensityRules,
+    warmUp: muscleMommyJson.warmUp,
+    weeklySchedule: muscleMommyJson.weeklySchedule,
+    scheduleNote: muscleMommyJson.scheduleNote,
+    sessionStructure: muscleMommyJson.sessionStructure,
+    gluteVolume: muscleMommyJson.gluteVolume,
+    muscleUpProgression: muscleMommyJson.muscleUpProgression,
+    progression: muscleMommyJson.progression,
+    deload: muscleMommyJson.deload,
+    coreWork: muscleMommyJson.coreWork,
+    timeGuide: muscleMommyJson.timeGuide,
+    nutritionAndRecovery: muscleMommyJson.nutritionAndRecovery,
+    days: muscleMommyJson.days.map((day, dayIndex) => ({
+        id: `muscle-mommy-${day.day}`,
+        day: day.day,
+        name: `${day.day} · ${day.name}`,
+        durationMin: day.durationMin,
+        gluteDayType: day.gluteDayType,
+        muscleUpSkillDay: day.muscleUpSkillDay,
+        cardio: day.cardio,
+        activation: day.activation,
+        optionalExtras: (day.optionalExtras || []).map((exercise, exerciseIndex) => ({
+            id: `muscle-mommy-${day.day}-extra-${exerciseIndex}`,
+            ...exercise
+        })),
+        oneHourPlan: day.oneHourPlan,
+        position: dayIndex,
+        exercises: day.exercises.map((exercise, exerciseIndex) => ({
+            id: `muscle-mommy-${day.day}-${exerciseIndex}`,
+            ...exercise
+        }))
+    }))
+});
+
+assert.equal(muscleMommy.programme, "Muscle Mommy — 6-Day Full Body Glute & Muscle-Up");
+assert.equal(muscleMommy.credit, "Coach");
+assert.equal(muscleMommy.id, "muscle-mommy");
+assert.equal(muscleMommy.cutPlan, null);
+assert.equal(muscleMommy.athlete, null);
+assert.deepEqual(muscleMommy.weeklySchedule.map((item) => item.day), ["Day 1", "Day 2", "Day 3", "Day 4", "Day 5", "Day 6", "Rest"]);
+assert.deepEqual(muscleMommy.strengthDays.map((day) => day.day), ["Day 1", "Day 2", "Day 3", "Day 4", "Day 5", "Day 6"]);
+assert.equal(muscleMommy.sequenceDays, true);
+assert.match(muscleMommy.scheduleNote, /sequence, not fixed weekdays/);
+assert.equal(muscleMommy.strengthDays[0].cardio.durationMin, "10-15");
+assert.equal(muscleMommy.strengthDays[0].activation.exercises[0].name, "Scapular pull-ups");
+assert.equal(muscleMommy.strengthDays[0].exercises[0].block, "skill");
+assert.equal(muscleMommy.strengthDays[1].exercises[0].block, "glute");
+assert.equal(muscleMommy.strengthDays[2].muscleUpSkillDay, true);
+assert.equal(muscleMommy.strengthDays[4].exercises[0].block, "skill");
+assert.ok(muscleMommy.strengthDays[0].optionalExtras.length >= 1);
+assert.match(muscleMommy.strengthDays[0].oneHourPlan, /Cardio 8-10 min/);
+assert.equal(muscleMommy.muscleUpProgression.stages.length, 4);
+assert.match(muscleMommy.muscleUpProgression.stages[0].moveOnWhen, /strict dips/);
+assert.ok((muscleMommy.muscleUpProgression.currentLevelDrills.ringAlternative || []).length);
+assert.equal(muscleMommy.progression.method, "Double progression");
+assert.equal(muscleMommy.progression.phases.at(-1).name, "Deload");
+assert.match(muscleMommy.progression.phases.at(-1).detail, /Cut working sets/);
+assert.equal(muscleMommy.deload.week, 8);
+assert.ok(muscleMommy.timeGuide.oneHour);
+assert.match(muscleMommy.nutritionAndRecovery.phase, /maintenance/);
+assert.ok(muscleMommy.nutritionAndRecovery.adjustmentRule);
+assert.equal(muscleMommy.strengthDays[0].exercises[0].logKey, "custom|muscle-mommy|muscle-mommy-Day 1-0");
+assert.equal(muscleMommy.strengthDays[0].optionalExtras[0].logKey, "custom|muscle-mommy|muscle-mommy-Day 1-extra-0");
+assert.equal(
+    muscleMommy.strengthDays.some((day) => day.exercises.some((exercise) => exercise.logKey.includes("builtin-brodette|"))),
+    false
+);
+assert.equal(deloadWeekNumber(muscleMommy), 8);
+assert.equal(plannedSets(muscleMommy.strengthDays[0].exercises[1], { day: "Day 1", week: 8, kind: "strength", deloadWeek: 8 }), 2);
+assert.equal(muscleMommy.credit.includes("Brodette"), false);
+assert.equal(/brodette/i.test(JSON.stringify(muscleMommyJson)), false);
+
+const renamed = normalizeProgramme({
+    ...muscleMommy,
+    name: "Placeholder rename check",
+    programme: undefined,
+    days: muscleMommyJson.days.map((day, dayIndex) => ({
+        id: `muscle-mommy-${day.day}`,
+        day: day.day,
+        name: `${day.day} · ${day.name}`,
+        exercises: day.exercises.map((exercise, exerciseIndex) => ({
+            id: `muscle-mommy-${day.day}-${exerciseIndex}`,
+            ...exercise
+        }))
+    }))
+});
+assert.equal(renamed.strengthDays[0].exercises[0].logKey, muscleMommy.strengthDays[0].exercises[0].logKey);
 
 const custom = normalizeProgramme({
     id: "custom-1",

@@ -1,0 +1,1289 @@
+{
+  "id": "muscle-mommy",
+  "programme": "Muscle Mommy — 6-Day Full Body Glute & Muscle-Up",
+  "credit": "Coach",
+  "audience": "Athletic women building muscle across the whole body after weight loss, with glute priority and a first bar muscle-up as the skill goal",
+  "blockWeeks": 8,
+  "daysPerWeek": 6,
+  "sessionDurationMin": "75-90",
+  "sessionDurationRangeMin": "60-120 (1 hour minimum version and optional extras for up to 2 hours are listed on each day)",
+  "equipment": [
+    "Commercial gym (barbell, dumbbells, cables, pull-up bar / gymnastic rings)"
+  ],
+  "intensityRules": "Main lifts RPE 7-8 (2-3 reps in reserve). Accessories and progressive core work RPE 8-9 (1-2 reps in reserve). Muscle-up skill work is fast and crisp, never to failure: stop a set when speed or form drops. Double progression: add reps until every set reaches the top of the range at the target RPE, then add weight and start again at the bottom of the range. Week 8 is a deload.",
+  "sessionStructure": [
+    {
+      "step": 1,
+      "name": "Cardio warm-up",
+      "durationMin": "10-15",
+      "notes": "Easy to moderate Zone 2, conversational pace"
+    },
+    {
+      "step": 2,
+      "name": "Activation",
+      "durationMin": "4-5",
+      "notes": "One short round: glutes, shoulder blades and hips"
+    },
+    {
+      "step": 3,
+      "name": "Muscle-up skill (Days 1, 3 and 5 only)",
+      "durationMin": "10-12",
+      "notes": "Explosive pulling and transition work while fresh"
+    },
+    {
+      "step": 4,
+      "name": "Main glute lift",
+      "durationMin": "10-12",
+      "notes": "First strength lift of the day (right after the skill block on skill days)"
+    },
+    {
+      "step": 5,
+      "name": "Full-body strength and accessories",
+      "durationMin": "30-40",
+      "notes": "Lower body, push, pull, muscle-up support"
+    },
+    {
+      "step": 6,
+      "name": "Core",
+      "durationMin": "5",
+      "notes": "2 progressive sets"
+    },
+    {
+      "step": 7,
+      "name": "Optional extras (only if she has up to 2 hours)",
+      "durationMin": "10-25",
+      "notes": "1-2 extras per day"
+    }
+  ],
+  "warmUp": {
+    "durationMin": "14-20",
+    "notes": "Every session: 10-15 min easy-moderate cardio, then the day's short activation round.",
+    "cardio": {
+      "durationMin": "10-15",
+      "intensity": "Easy to moderate (Zone 2): can talk in full sentences, RPE 3-4",
+      "options": [
+        "Incline treadmill walk",
+        "Stationary bike",
+        "Rower",
+        "Cross-trainer"
+      ]
+    },
+    "activation": {
+      "durationMin": "4-5",
+      "rounds": 1,
+      "exercises": [
+        {
+          "name": "Scapular pull-ups",
+          "reps": "8",
+          "notes": "Hang, pull shoulder blades down without bending elbows"
+        },
+        {
+          "name": "Band pull-aparts",
+          "reps": "15",
+          "notes": "Light, squeeze shoulder blades"
+        },
+        {
+          "name": "Glute bridges",
+          "reps": "12",
+          "notes": "Squeeze hard at the top"
+        },
+        {
+          "name": "Banded lateral walks",
+          "reps": "8 steps each way",
+          "notes": "Mini band above knees"
+        }
+      ]
+    }
+  },
+  "weeklySchedule": [
+    {
+      "day": "Day 1",
+      "focus": "Heavy Glutes + Muscle-Up Skill"
+    },
+    {
+      "day": "Day 2",
+      "focus": "Light Glutes + Pull-Up Strength"
+    },
+    {
+      "day": "Day 3",
+      "focus": "Heavy Glutes + Muscle-Up Transition"
+    },
+    {
+      "day": "Day 4",
+      "focus": "Light Glutes + Upper Body"
+    },
+    {
+      "day": "Day 5",
+      "focus": "Heavy Glutes + Muscle-Up Skill"
+    },
+    {
+      "day": "Day 6",
+      "focus": "Light Glutes + Pump & Core"
+    },
+    {
+      "day": "Rest",
+      "focus": "Rest (easy walk, 8,000-10,000 steps)"
+    }
+  ],
+  "scheduleNote": "Days 1-6 are a sequence, not fixed weekdays. Do them in order on whichever days she gets to the gym, and pick up at the next day after a break or another activity. Keep at least one full rest day a week.",
+  "gluteVolume": {
+    "directGluteSetsPerWeek": 20,
+    "byDay": {
+      "Day 1": 4,
+      "Day 2": 3,
+      "Day 3": 3,
+      "Day 4": 3,
+      "Day 5": 4,
+      "Day 6": 3
+    },
+    "counting": "Direct glute sets: hip thrust, cable glute kickback, 45-degree back extension (glute-biased), hip abduction. Split squats, step-ups and lunges are glute-support sets (7 more per week) and RDLs and squats also train the glutes, but they are not counted in the 20.",
+    "pattern": "Heavy glute days Days 1, 3 and 5 alternate with light glute days Days 2, 4 and 6. The main glute lift comes first in the strength work each day.",
+    "optionalNote": "Optional glute extras add up to 2 sets each on Days 1, 3 and 5; only use them if glutes feel fresh, which keeps the week at or under 26 direct sets."
+  },
+  "days": [
+    {
+      "day": "Day 1",
+      "name": "Heavy Glutes + Muscle-Up Skill",
+      "gluteDayType": "heavy",
+      "muscleUpSkillDay": true,
+      "durationMin": "80-90",
+      "directGluteSets": 4,
+      "workingSets": 22,
+      "cardio": {
+        "durationMin": "10-15",
+        "intensity": "Easy to moderate (Zone 2): can talk in full sentences, RPE 3-4. It should warm her up, not tire her out.",
+        "options": [
+          "Incline treadmill walk",
+          "Stationary bike",
+          "Rower",
+          "Cross-trainer"
+        ],
+        "notes": "Pick one. Keep it conversational. No intervals or sprints before lifting."
+      },
+      "activation": {
+        "durationMin": "4-5",
+        "rounds": 1,
+        "exercises": [
+          {
+            "name": "Scapular pull-ups",
+            "reps": "8",
+            "notes": "Hang, pull shoulder blades down without bending elbows"
+          },
+          {
+            "name": "Band pull-aparts",
+            "reps": "15",
+            "notes": "Light, squeeze shoulder blades"
+          },
+          {
+            "name": "Glute bridges",
+            "reps": "12",
+            "notes": "Squeeze hard at the top"
+          },
+          {
+            "name": "Banded lateral walks",
+            "reps": "8 steps each way",
+            "notes": "Mini band above knees"
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Muscle-up skill: explosive high pull-ups",
+          "sets": 5,
+          "reps": "2-3 explosive reps",
+          "rest": "2 min",
+          "rpe": "Fast and crisp, stop the set when speed drops",
+          "notes": "Skill block, done fresh. Pull explosively as high as possible: chest-to-bar, then lower chest, then sternum. About 10 strict pull-ups means pulling is not her limiter, so keep these fast and low-rep.",
+          "swaps": [
+            "Ring: explosive ring high pulls",
+            "Chest-to-bar pull-ups"
+          ],
+          "block": "skill"
+        },
+        {
+          "order": 2,
+          "name": "Barbell hip thrust",
+          "sets": 4,
+          "reps": "6-8",
+          "rest": "2 min",
+          "rpe": "7-8",
+          "notes": "Main glute lift. Pause 1 s at top, chin tucked, ribs down, drive through heels",
+          "swaps": [
+            "Machine hip thrust",
+            "Smith machine hip thrust"
+          ],
+          "block": "glute"
+        },
+        {
+          "order": 3,
+          "name": "Bulgarian split squat (glute bias)",
+          "sets": 2,
+          "reps": "8 each leg",
+          "rest": "90 s",
+          "rpe": "8",
+          "notes": "Slight forward lean, long stance, front shin fairly vertical",
+          "swaps": [
+            "Reverse lunge (long stride)",
+            "Walking lunge"
+          ],
+          "block": "glute-support"
+        },
+        {
+          "order": 4,
+          "name": "Incline dumbbell press",
+          "sets": 3,
+          "reps": "8-10",
+          "rest": "90 s",
+          "rpe": "7-8",
+          "notes": "30-degree bench, controlled lower",
+          "swaps": [
+            "Incline barbell press",
+            "Machine chest press"
+          ],
+          "block": "upper"
+        },
+        {
+          "order": 5,
+          "name": "Chest-supported row",
+          "sets": 3,
+          "reps": "8-10",
+          "rest": "90 s",
+          "rpe": "8",
+          "notes": "Pull elbows to ribs, squeeze shoulder blades",
+          "swaps": [
+            "Seated cable row",
+            "Single-arm dumbbell row"
+          ],
+          "block": "upper"
+        },
+        {
+          "order": 6,
+          "name": "Band-assisted or assisted-machine dip",
+          "sets": 3,
+          "reps": "6-8",
+          "rest": "90 s",
+          "rpe": "7-8",
+          "notes": "Dip strength from about 3 strict dips. Use enough band or machine help for clean full-range reps with a full lockout, and reduce the help over time. Target: 8-10 strict dips.",
+          "swaps": [
+            "Slow dip negatives (3-5 s lower), 3 reps",
+            "Bench dip (feet elevated)"
+          ],
+          "block": "muscle-up support"
+        },
+        {
+          "order": 7,
+          "name": "Hanging leg raise",
+          "sets": 2,
+          "reps": "10-15",
+          "rest": "60 s",
+          "rpe": "8-9",
+          "notes": "Curl pelvis up toward ribs, no swinging. Progress to straight legs, then add an ankle weight",
+          "swaps": [
+            "Hanging knee raise",
+            "Gymnastic ring knee-to-chest raise"
+          ],
+          "block": "core"
+        }
+      ],
+      "optionalExtras": [
+        {
+          "order": 1,
+          "name": "Cable glute kickback",
+          "sets": 2,
+          "reps": "12-15 each leg",
+          "rest": "45 s",
+          "rpe": "8-9",
+          "notes": "Only if glutes feel fresh; adds 2 glute sets",
+          "swaps": [
+            "45-degree back extension (glute-biased)"
+          ]
+        },
+        {
+          "order": 2,
+          "name": "Dumbbell lateral raise",
+          "sets": 2,
+          "reps": "12-15",
+          "rest": "45 s",
+          "rpe": "8-9",
+          "notes": "Lead with elbows",
+          "swaps": [
+            "Cable lateral raise"
+          ]
+        }
+      ],
+      "oneHourPlan": "Cardio 8-10 min, activation 3 min, skill 3 sets, hip thrust 3 sets, split squat 2 sets, incline press 2 sets, row 2 sets. Skip dips, core and optional extras."
+    },
+    {
+      "day": "Day 2",
+      "name": "Light Glutes + Pull-Up Strength",
+      "gluteDayType": "light",
+      "muscleUpSkillDay": false,
+      "durationMin": "75-85",
+      "directGluteSets": 3,
+      "workingSets": 19,
+      "cardio": {
+        "durationMin": "10-15",
+        "intensity": "Easy to moderate (Zone 2): can talk in full sentences, RPE 3-4. It should warm her up, not tire her out.",
+        "options": [
+          "Stationary bike",
+          "Incline treadmill walk",
+          "Rower",
+          "Cross-trainer"
+        ],
+        "notes": "Pick one. Keep it conversational. No intervals or sprints before lifting."
+      },
+      "activation": {
+        "durationMin": "4-5",
+        "rounds": 1,
+        "exercises": [
+          {
+            "name": "Glute bridges",
+            "reps": "15",
+            "notes": "Squeeze at top"
+          },
+          {
+            "name": "Band pull-aparts",
+            "reps": "15",
+            "notes": "Light"
+          },
+          {
+            "name": "Dead bugs",
+            "reps": "6 each side",
+            "notes": "Lower back flat"
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Cable glute kickback",
+          "sets": 3,
+          "reps": "12-15 each leg",
+          "rest": "60 s",
+          "rpe": "8",
+          "notes": "Lighter glute day. Slight forward lean, drive the heel back and squeeze without arching the lower back.",
+          "swaps": [
+            "Glute kickback machine",
+            "Single-leg glute bridge"
+          ],
+          "block": "glute"
+        },
+        {
+          "order": 2,
+          "name": "Lightly weighted strict pull-ups",
+          "sets": 4,
+          "reps": "4-6",
+          "rest": "2 min",
+          "rpe": "7-8",
+          "notes": "Muscle-up support. About 10 strict pull-ups, so add a small load (belt or dumbbell between feet). Full hang to chin over bar, no kip. Add a little weight once 4 x 6 is clean.",
+          "swaps": [
+            "Strict bodyweight pull-ups",
+            "Neutral-grip weighted pull-ups",
+            "Lat pulldown (heavy)"
+          ],
+          "block": "muscle-up support"
+        },
+        {
+          "order": 3,
+          "name": "Romanian deadlift (barbell or dumbbell)",
+          "sets": 3,
+          "reps": "8-10",
+          "rest": "2 min",
+          "rpe": "7-8",
+          "notes": "Soft knees, push hips back to a deep hamstring stretch",
+          "swaps": [
+            "Single-leg dumbbell RDL",
+            "45-degree back extension (hamstring-biased)"
+          ],
+          "block": "lower"
+        },
+        {
+          "order": 4,
+          "name": "Seated dumbbell shoulder press",
+          "sets": 3,
+          "reps": "8-10",
+          "rest": "90 s",
+          "rpe": "7-8",
+          "notes": "Brace core, full lockout",
+          "swaps": [
+            "Standing barbell overhead press",
+            "Machine shoulder press"
+          ],
+          "block": "upper"
+        },
+        {
+          "order": 5,
+          "name": "Single-arm dumbbell row",
+          "sets": 2,
+          "reps": "10 each side",
+          "rest": "75 s",
+          "rpe": "8",
+          "notes": "Pull elbow to hip",
+          "swaps": [
+            "Gymnastic ring row",
+            "Chest-supported row"
+          ],
+          "block": "upper"
+        },
+        {
+          "order": 6,
+          "name": "Seated or lying leg curl",
+          "sets": 2,
+          "reps": "10-12",
+          "rest": "60 s",
+          "rpe": "8-9",
+          "notes": "Full stretch, slow negative",
+          "swaps": [
+            "Swiss ball hamstring curl",
+            "Nordic curl (assisted)"
+          ],
+          "block": "lower"
+        },
+        {
+          "order": 7,
+          "name": "Cable Pallof press",
+          "sets": 2,
+          "reps": "10 each side",
+          "rest": "45 s",
+          "rpe": "8",
+          "notes": "Resist rotation, 1 s hold with arms extended",
+          "swaps": [
+            "Band Pallof press",
+            "Side plank"
+          ],
+          "block": "core"
+        }
+      ],
+      "optionalExtras": [
+        {
+          "order": 1,
+          "name": "Dumbbell hammer curl",
+          "sets": 2,
+          "reps": "10-12",
+          "rest": "45 s",
+          "rpe": "8-9",
+          "notes": "Helps grip and pulling strength for the muscle-up",
+          "swaps": [
+            "Cable curl",
+            "EZ-bar curl"
+          ]
+        },
+        {
+          "order": 2,
+          "name": "Farmer carry",
+          "sets": 2,
+          "reps": "30-40 m",
+          "rest": "60 s",
+          "rpe": "8",
+          "notes": "Tall posture, grip work",
+          "swaps": [
+            "Dead hang",
+            "Suitcase carry"
+          ]
+        }
+      ],
+      "oneHourPlan": "Cardio 8-10 min, activation 3 min, cable glute kickback 2 sets, pull-ups 3 sets, RDL 2 sets, shoulder press 2 sets, row 2 sets. Skip leg curl, Pallof press and optional extras."
+    },
+    {
+      "day": "Day 3",
+      "name": "Heavy Glutes + Muscle-Up Transition",
+      "gluteDayType": "heavy",
+      "muscleUpSkillDay": true,
+      "durationMin": "80-90",
+      "directGluteSets": 3,
+      "workingSets": 21,
+      "cardio": {
+        "durationMin": "10-15",
+        "intensity": "Easy to moderate (Zone 2): can talk in full sentences, RPE 3-4. It should warm her up, not tire her out.",
+        "options": [
+          "Rower",
+          "Incline treadmill walk",
+          "Stationary bike",
+          "Cross-trainer"
+        ],
+        "notes": "Pick one. Keep it conversational. No intervals or sprints before lifting."
+      },
+      "activation": {
+        "durationMin": "4-5",
+        "rounds": 1,
+        "exercises": [
+          {
+            "name": "Scapular pull-ups",
+            "reps": "8",
+            "notes": "Hang, pull shoulder blades down without bending elbows"
+          },
+          {
+            "name": "Band pull-aparts",
+            "reps": "15",
+            "notes": "Light, squeeze shoulder blades"
+          },
+          {
+            "name": "Glute bridges",
+            "reps": "12",
+            "notes": "Squeeze hard at the top"
+          },
+          {
+            "name": "Banded lateral walks",
+            "reps": "8 steps each way",
+            "notes": "Mini band above knees"
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Muscle-up skill: transition drills",
+          "sets": 5,
+          "reps": "2-3 controlled reps",
+          "rest": "2 min",
+          "rpe": "Technique first, never grind",
+          "notes": "Skill block, done fresh. Low-bar transitions (jump or step to a bar at chest height and turn over it) and band-assisted bar transitions. Technique first; the transition and pressing side are her limiter.",
+          "swaps": [
+            "Ring: false grip and ring transition drills with feet on a box",
+            "Jumping muscle-up to a low bar"
+          ],
+          "block": "skill"
+        },
+        {
+          "order": 2,
+          "name": "Barbell hip thrust",
+          "sets": 3,
+          "reps": "8-10",
+          "rest": "2 min",
+          "rpe": "7-8",
+          "notes": "Main glute lift. Pause 1 s at top, drive through heels",
+          "swaps": [
+            "Machine hip thrust",
+            "Smith machine hip thrust"
+          ],
+          "block": "glute"
+        },
+        {
+          "order": 3,
+          "name": "Step-up (knee-height box, glute bias)",
+          "sets": 3,
+          "reps": "8 each leg",
+          "rest": "90 s",
+          "rpe": "8",
+          "notes": "Drive through the heel of the top leg, don't push off the floor leg",
+          "swaps": [
+            "Reverse lunge",
+            "Bulgarian split squat"
+          ],
+          "block": "glute-support"
+        },
+        {
+          "order": 4,
+          "name": "Flat dumbbell bench press",
+          "sets": 3,
+          "reps": "8-10",
+          "rest": "90 s",
+          "rpe": "7-8",
+          "notes": "Shoulder blades set, controlled lower",
+          "swaps": [
+            "Barbell bench press",
+            "Push-ups (weighted if easy)"
+          ],
+          "block": "upper"
+        },
+        {
+          "order": 5,
+          "name": "Lat pulldown",
+          "sets": 3,
+          "reps": "8-10",
+          "rest": "75 s",
+          "rpe": "8",
+          "notes": "Pull bar to upper chest, control the way up",
+          "swaps": [
+            "Assisted pull-up",
+            "Straight-arm cable pulldown"
+          ],
+          "block": "upper"
+        },
+        {
+          "order": 6,
+          "name": "Slow dip negatives",
+          "sets": 2,
+          "reps": "3",
+          "rest": "90 s",
+          "rpe": "7-8",
+          "notes": "Jump or step to the top support and lower for 3-5 s until the upper arms are about parallel to the floor, then step back up. Stop the set if the lowering speeds up. Builds toward 8-10 strict dips.",
+          "swaps": [
+            "Band-assisted dip, 6-8 reps",
+            "Assisted-machine dip, 6-8 reps"
+          ],
+          "block": "muscle-up support"
+        },
+        {
+          "order": 7,
+          "name": "Weighted cable crunch",
+          "sets": 2,
+          "reps": "10-15",
+          "rest": "60 s",
+          "rpe": "8-9",
+          "notes": "Round spine, ribs toward hips; add weight over time",
+          "swaps": [
+            "Weighted decline sit-up"
+          ],
+          "block": "core"
+        }
+      ],
+      "optionalExtras": [
+        {
+          "order": 1,
+          "name": "Hip abduction machine",
+          "sets": 2,
+          "reps": "15-20",
+          "rest": "45 s",
+          "rpe": "8-9",
+          "notes": "Only if glutes feel fresh; adds 2 glute sets",
+          "swaps": [
+            "Banded lateral walks"
+          ]
+        },
+        {
+          "order": 2,
+          "name": "Cable triceps pushdown",
+          "sets": 2,
+          "reps": "10-12",
+          "rest": "45 s",
+          "rpe": "8-9",
+          "notes": "Lockout strength for dips",
+          "swaps": [
+            "Overhead cable triceps extension"
+          ]
+        }
+      ],
+      "oneHourPlan": "Cardio 8-10 min, activation 3 min, skill 3 sets, hip thrust 3 sets, step-up 2 sets, bench press 2 sets, pulldown 2 sets. Skip dips, cable crunch and optional extras."
+    },
+    {
+      "day": "Day 4",
+      "name": "Light Glutes + Upper Body",
+      "gluteDayType": "light",
+      "muscleUpSkillDay": false,
+      "durationMin": "75-85",
+      "directGluteSets": 3,
+      "workingSets": 19,
+      "cardio": {
+        "durationMin": "10-15",
+        "intensity": "Easy to moderate (Zone 2): can talk in full sentences, RPE 3-4. It should warm her up, not tire her out.",
+        "options": [
+          "Cross-trainer",
+          "Incline treadmill walk",
+          "Stationary bike",
+          "Rower"
+        ],
+        "notes": "Pick one. Keep it conversational. No intervals or sprints before lifting."
+      },
+      "activation": {
+        "durationMin": "4-5",
+        "rounds": 1,
+        "exercises": [
+          {
+            "name": "Glute bridges",
+            "reps": "15",
+            "notes": "Squeeze at top"
+          },
+          {
+            "name": "Band pull-aparts",
+            "reps": "15",
+            "notes": "Light"
+          },
+          {
+            "name": "Dead bugs",
+            "reps": "6 each side",
+            "notes": "Lower back flat"
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "order": 1,
+          "name": "45-degree back extension (glute-biased)",
+          "sets": 3,
+          "reps": "12-15",
+          "rest": "60 s",
+          "rpe": "8",
+          "notes": "Light glute day. Slight upper-back round, squeeze glutes at top; hold a plate to progress",
+          "swaps": [
+            "Cable pull-through",
+            "Cable glute kickback"
+          ],
+          "block": "glute"
+        },
+        {
+          "order": 2,
+          "name": "Goblet squat or leg press (feet high and wide)",
+          "sets": 3,
+          "reps": "10-12",
+          "rest": "90 s",
+          "rpe": "8",
+          "notes": "Full depth, controlled",
+          "swaps": [
+            "Hack squat",
+            "Smith machine squat"
+          ],
+          "block": "lower"
+        },
+        {
+          "order": 3,
+          "name": "Pull-ups or lat pulldown (volume)",
+          "sets": 3,
+          "reps": "6-10",
+          "rest": "90 s",
+          "rpe": "8",
+          "notes": "Muscle-up support. Full range, controlled",
+          "swaps": [
+            "Neutral-grip pulldown",
+            "Band-assisted pull-up"
+          ],
+          "block": "muscle-up support"
+        },
+        {
+          "order": 4,
+          "name": "Incline dumbbell press",
+          "sets": 3,
+          "reps": "10-12",
+          "rest": "75 s",
+          "rpe": "8",
+          "notes": "Moderate load, full stretch",
+          "swaps": [
+            "Machine chest press",
+            "Ring push-up"
+          ],
+          "block": "upper"
+        },
+        {
+          "order": 5,
+          "name": "Seated cable row",
+          "sets": 3,
+          "reps": "10-12",
+          "rest": "75 s",
+          "rpe": "8",
+          "notes": "Squeeze shoulder blades, no swinging",
+          "swaps": [
+            "Gymnastic ring row",
+            "Chest-supported row"
+          ],
+          "block": "upper"
+        },
+        {
+          "order": 6,
+          "name": "Dumbbell lateral raise",
+          "sets": 2,
+          "reps": "12-15",
+          "rest": "45 s",
+          "rpe": "8-9",
+          "notes": "Lead with elbows, slight lean",
+          "swaps": [
+            "Cable lateral raise"
+          ],
+          "block": "upper"
+        },
+        {
+          "order": 7,
+          "name": "Hanging knee raise",
+          "sets": 2,
+          "reps": "12-15",
+          "rest": "60 s",
+          "rpe": "8-9",
+          "notes": "Curl pelvis up, controlled lower; progress to straight-leg raises",
+          "swaps": [
+            "Gymnastic ring knee-to-chest raise",
+            "Reverse crunch"
+          ],
+          "block": "core"
+        }
+      ],
+      "optionalExtras": [
+        {
+          "order": 1,
+          "name": "Dumbbell hammer curl + cable triceps pushdown superset",
+          "sets": 2,
+          "reps": "10-12 each",
+          "rest": "45 s",
+          "rpe": "8-9",
+          "notes": "Back-to-back arms",
+          "swaps": [
+            "EZ-bar curl + overhead cable triceps extension"
+          ]
+        },
+        {
+          "order": 2,
+          "name": "Face pull",
+          "sets": 2,
+          "reps": "15",
+          "rest": "45 s",
+          "rpe": "7-8",
+          "notes": "Shoulder health for high-volume pulling",
+          "swaps": [
+            "Band face pull",
+            "Rear delt fly"
+          ]
+        }
+      ],
+      "oneHourPlan": "Cardio 8-10 min, activation 3 min, back extension 2 sets, squat or leg press 2 sets, pull-ups 3 sets, incline press 2 sets, cable row 2 sets. Skip lateral raise, knee raise and optional extras."
+    },
+    {
+      "day": "Day 5",
+      "name": "Heavy Glutes + Muscle-Up Skill",
+      "gluteDayType": "heavy",
+      "muscleUpSkillDay": true,
+      "durationMin": "80-90",
+      "directGluteSets": 4,
+      "workingSets": 22,
+      "cardio": {
+        "durationMin": "10-15",
+        "intensity": "Easy to moderate (Zone 2): can talk in full sentences, RPE 3-4. It should warm her up, not tire her out.",
+        "options": [
+          "Incline treadmill walk",
+          "Stationary bike",
+          "Rower",
+          "Cross-trainer"
+        ],
+        "notes": "Pick one. Keep it conversational. No intervals or sprints before lifting."
+      },
+      "activation": {
+        "durationMin": "4-5",
+        "rounds": 1,
+        "exercises": [
+          {
+            "name": "Scapular pull-ups",
+            "reps": "8",
+            "notes": "Hang, pull shoulder blades down without bending elbows"
+          },
+          {
+            "name": "Band pull-aparts",
+            "reps": "15",
+            "notes": "Light, squeeze shoulder blades"
+          },
+          {
+            "name": "Glute bridges",
+            "reps": "12",
+            "notes": "Squeeze hard at the top"
+          },
+          {
+            "name": "Banded lateral walks",
+            "reps": "8 steps each way",
+            "notes": "Mini band above knees"
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Muscle-up skill: explosive high pull-ups + band-assisted muscle-up negatives",
+          "sets": 5,
+          "reps": "2-3 reps",
+          "rest": "2 min",
+          "rpe": "Fast and crisp, stop when speed or form drops",
+          "notes": "Skill block, done fresh. 3 sets of explosive high pull-ups, then 2 sets of band-assisted muscle-up negatives: from the top support, lower slowly through the transition (3-5 s) and down to a hang. Use a band until she has about 6 strict dips. Once negatives are controlled, swap them for band-assisted muscle-up attempts.",
+          "swaps": [
+            "Ring: ring high pulls and ring muscle-up negatives",
+            "Band-assisted bar muscle-up"
+          ],
+          "block": "skill"
+        },
+        {
+          "order": 2,
+          "name": "Barbell hip thrust",
+          "sets": 4,
+          "reps": "6-8",
+          "rest": "2 min",
+          "rpe": "7-8",
+          "notes": "Main glute lift. Pause 1 s at top, drive through heels",
+          "swaps": [
+            "Machine hip thrust",
+            "Smith machine hip thrust"
+          ],
+          "block": "glute"
+        },
+        {
+          "order": 3,
+          "name": "Walking lunge (long stride, glute bias)",
+          "sets": 2,
+          "reps": "10 each leg",
+          "rest": "90 s",
+          "rpe": "8",
+          "notes": "Long stride, slight forward lean, stay tall",
+          "swaps": [
+            "Reverse lunge",
+            "High step-up"
+          ],
+          "block": "glute-support"
+        },
+        {
+          "order": 4,
+          "name": "Band-assisted or assisted-machine dip + top-support hold",
+          "sets": 3,
+          "reps": "6-8 reps, then a 10-15 s hold",
+          "rest": "90 s",
+          "rpe": "7-8",
+          "notes": "Clean assisted dips, then hold the locked-out top position for 10-15 s with shoulders down. Reduce the help over time. Target: 8-10 strict dips.",
+          "swaps": [
+            "Straight bar top-support hold",
+            "Ring support hold"
+          ],
+          "block": "muscle-up support"
+        },
+        {
+          "order": 5,
+          "name": "Dumbbell push press or seated overhead press",
+          "sets": 3,
+          "reps": "8-10",
+          "rest": "90 s",
+          "rpe": "7-8",
+          "notes": "Strong overhead lockout, brace core",
+          "swaps": [
+            "Landmine press",
+            "Machine shoulder press"
+          ],
+          "block": "upper"
+        },
+        {
+          "order": 6,
+          "name": "Gymnastic ring row",
+          "sets": 3,
+          "reps": "10-12",
+          "rest": "75 s",
+          "rpe": "8",
+          "notes": "Body straight, pull chest to rings; lower the rings to progress",
+          "swaps": [
+            "Single-arm dumbbell row",
+            "Chest-supported row"
+          ],
+          "block": "upper"
+        },
+        {
+          "order": 7,
+          "name": "Cable Pallof press",
+          "sets": 2,
+          "reps": "10 each side",
+          "rest": "45 s",
+          "rpe": "8",
+          "notes": "Resist rotation, 1 s hold extended",
+          "swaps": [
+            "Side plank",
+            "Band Pallof press"
+          ],
+          "block": "core"
+        }
+      ],
+      "optionalExtras": [
+        {
+          "order": 1,
+          "name": "Cable glute kickback",
+          "sets": 2,
+          "reps": "12-15 each leg",
+          "rest": "45 s",
+          "rpe": "8-9",
+          "notes": "Only if glutes feel fresh; adds 2 glute sets",
+          "swaps": [
+            "Hip abduction machine"
+          ]
+        },
+        {
+          "order": 2,
+          "name": "Dumbbell hammer curl",
+          "sets": 2,
+          "reps": "10-12",
+          "rest": "45 s",
+          "rpe": "8-9",
+          "notes": "Grip and pulling support",
+          "swaps": [
+            "Cable curl"
+          ]
+        }
+      ],
+      "oneHourPlan": "Cardio 8-10 min, activation 3 min, skill 3 sets, hip thrust 3 sets, walking lunge 2 sets, assisted dips 2 sets, ring row 2 sets. Skip press, Pallof press and optional extras."
+    },
+    {
+      "day": "Day 6",
+      "name": "Light Glutes + Pump & Core",
+      "gluteDayType": "light",
+      "muscleUpSkillDay": false,
+      "durationMin": "75-85",
+      "directGluteSets": 3,
+      "workingSets": 18,
+      "cardio": {
+        "durationMin": "10-15",
+        "intensity": "Easy to moderate (Zone 2): can talk in full sentences, RPE 3-4. It should warm her up, not tire her out.",
+        "options": [
+          "Stationary bike",
+          "Incline treadmill walk",
+          "Rower",
+          "Cross-trainer"
+        ],
+        "notes": "Pick one. Keep it conversational. No intervals or sprints before lifting."
+      },
+      "activation": {
+        "durationMin": "4-5",
+        "rounds": 1,
+        "exercises": [
+          {
+            "name": "Glute bridges",
+            "reps": "15",
+            "notes": "Squeeze at top"
+          },
+          {
+            "name": "Band pull-aparts",
+            "reps": "15",
+            "notes": "Light"
+          },
+          {
+            "name": "Dead bugs",
+            "reps": "6 each side",
+            "notes": "Lower back flat"
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Hip abduction machine",
+          "sets": 3,
+          "reps": "15-20",
+          "rest": "60 s",
+          "rpe": "8-9",
+          "notes": "Light glute day. Pause 1 s open, slow return",
+          "swaps": [
+            "Banded lateral walks",
+            "Cable hip abduction"
+          ],
+          "block": "glute"
+        },
+        {
+          "order": 2,
+          "name": "Dumbbell Romanian deadlift",
+          "sets": 3,
+          "reps": "10-12",
+          "rest": "90 s",
+          "rpe": "7-8",
+          "notes": "Soft knees, hips back, hamstring stretch",
+          "swaps": [
+            "Barbell RDL",
+            "Single-leg dumbbell RDL"
+          ],
+          "block": "lower"
+        },
+        {
+          "order": 3,
+          "name": "Lat pulldown or assisted pull-up",
+          "sets": 3,
+          "reps": "10-12",
+          "rest": "75 s",
+          "rpe": "8",
+          "notes": "Full stretch at top, pull to upper chest",
+          "swaps": [
+            "Neutral-grip pulldown",
+            "Band-assisted pull-up"
+          ],
+          "block": "upper"
+        },
+        {
+          "order": 4,
+          "name": "Push-ups (or ring push-ups)",
+          "sets": 3,
+          "reps": "8-15",
+          "rest": "60 s",
+          "rpe": "8",
+          "notes": "Body straight; elevate hands if needed, add a weight vest if easy",
+          "swaps": [
+            "Machine chest press",
+            "Dumbbell bench press"
+          ],
+          "block": "upper"
+        },
+        {
+          "order": 5,
+          "name": "Seated or lying leg curl",
+          "sets": 2,
+          "reps": "12-15",
+          "rest": "60 s",
+          "rpe": "8-9",
+          "notes": "Slow negative",
+          "swaps": [
+            "Swiss ball hamstring curl"
+          ],
+          "block": "lower"
+        },
+        {
+          "order": 6,
+          "name": "Cable face pull",
+          "sets": 2,
+          "reps": "15",
+          "rest": "45 s",
+          "rpe": "7-8",
+          "notes": "Pull to forehead, rotate out at the end",
+          "swaps": [
+            "Band face pull",
+            "Rear delt fly"
+          ],
+          "block": "upper"
+        },
+        {
+          "order": 7,
+          "name": "Weighted cable crunch",
+          "sets": 2,
+          "reps": "12-15",
+          "rest": "60 s",
+          "rpe": "8-9",
+          "notes": "Round spine, ribs toward hips; add weight over time",
+          "swaps": [
+            "Weighted decline sit-up"
+          ],
+          "block": "core"
+        }
+      ],
+      "optionalExtras": [
+        {
+          "order": 1,
+          "name": "Side plank",
+          "sets": 2,
+          "reps": "30-40 s each side",
+          "rest": "45 s",
+          "rpe": "8",
+          "notes": "Hips high, straight line",
+          "swaps": [
+            "Pallof press"
+          ]
+        },
+        {
+          "order": 2,
+          "name": "Easy Zone 2 cardio",
+          "sets": 1,
+          "reps": "15-20 min",
+          "rest": "-",
+          "rpe": "3-4",
+          "notes": "Conversational pace, only if she wants the full 2 hours",
+          "swaps": [
+            "Brisk incline walk",
+            "Bike"
+          ]
+        }
+      ],
+      "oneHourPlan": "Cardio 8-10 min, activation 3 min, hip abduction 2 sets, RDL 2 sets, pulldown 2 sets, push-ups 2 sets, cable crunch 2 sets. Skip leg curl, face pull and optional extras."
+    }
+  ],
+  "muscleUpProgression": {
+    "goal": "First bar muscle-up",
+    "defaultTarget": "Bar muscle-up, with ring alternatives listed for each drill",
+    "startingPoint": "About 10 strict pull-ups; dips assumed at about 3 strict reps (not yet confirmed). Pulling is strong enough; dips, pressing and the transition are the main limiter.",
+    "skillDays": [
+      "Day 1",
+      "Day 3",
+      "Day 5"
+    ],
+    "placement": "Right after the cardio and activation, while fresh. 5 sets of 2-3 reps, 2 min rest, stop a set when speed or form drops.",
+    "levelTest": "In week 1, after the warm-up, confirm max strict dips and note the number. Pull-ups are about 10 strict.",
+    "currentLevelDrills": {
+      "pulling": [
+        "Explosive high pull-ups to the lower chest or sternum, Days 1 and 5 skill blocks",
+        "Lightly weighted strict pull-ups, Day 2 4 x 4-6"
+      ],
+      "dips": [
+        "Band-assisted or assisted-machine dips, Day 1 3 x 6-8",
+        "Slow dip negatives (3-5 s), Day 3 2 x 3",
+        "Band-assisted or assisted-machine dips + top-support hold, Day 5 3 x 6-8 with a 10-15 s hold",
+        "Target: 8-10 strict dips"
+      ],
+      "transition": [
+        "Low-bar transitions and band-assisted bar transitions, Day 3 skill block",
+        "Band-assisted muscle-up negatives, Day 5 skill block"
+      ],
+      "ringAlternative": [
+        "Explosive ring high pulls",
+        "False grip hangs and ring transition drills with feet on a box",
+        "Ring support holds",
+        "Ring dip negatives or assisted ring dips",
+        "Ring muscle-up negatives and band-assisted ring muscle-ups"
+      ]
+    },
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Dip strength + explosive high pull",
+        "goal": "From about 3 strict dips: assisted dips, slow negatives and top-support holds, while high pull-ups reach the sternum",
+        "moveOnWhen": "5-6 strict dips, a 20 s top-support hold, and 3 explosive high pull-ups to the sternum"
+      },
+      {
+        "stage": 2,
+        "name": "Transition practice",
+        "goal": "Low-bar transitions and band-assisted bar transitions, while dips build toward 8-10 strict",
+        "moveOnWhen": "Smooth transition over a low bar or with light band help"
+      },
+      {
+        "stage": 3,
+        "name": "Muscle-up negatives and assisted muscle-ups",
+        "goal": "Controlled negatives from the top support through the transition, plus band-assisted muscle-ups with less help over time",
+        "moveOnWhen": "Controls a 3-5 s negative through the transition, and about 8 strict dips"
+      },
+      {
+        "stage": 4,
+        "name": "First bar muscle-up",
+        "goal": "First unassisted bar muscle-up; a small kip is fine for the first rep, clean it up later",
+        "moveOnWhen": "First clean rep, then build reps"
+      }
+    ],
+    "stageNote": "Stages start from where she is now (about 10 strict pull-ups, about 3 dips) and are readiness-based: move up a stage when the moveOnWhen target is met, not by the calendar. A first muscle-up may take longer than one 8-week block. Ring muscle-up: follow the same stages using the ring alternatives.",
+    "supportWork": "Lightly weighted strict pull-ups on Day 2, pull-up or pulldown volume on Days 4 and 6, assisted dips on Day 1, slow dip negatives on Day 3, assisted dips with a top-support hold on Day 5."
+  },
+  "progression": {
+    "method": "Double progression",
+    "rule": "Add reps until every set reaches the top of the range at the target RPE, then add the smallest weight jump and start again at the bottom of the range.",
+    "weeklyOutline": [
+      {
+        "weeks": "1",
+        "focus": "Learn the movements, find loads at RPE 7, test strict pull-ups and dips"
+      },
+      {
+        "weeks": "2-3",
+        "focus": "Add reps within each range, RPE 7-8 on main lifts"
+      },
+      {
+        "weeks": "4-5",
+        "focus": "Add weight where the top of the range was reached; progress muscle-up drills by stage"
+      },
+      {
+        "weeks": "6-7",
+        "focus": "Hardest weeks: top of rep ranges, RPE 8 on main lifts, assisted muscle-up attempts if ready"
+      },
+      {
+        "weeks": "8",
+        "focus": "Deload"
+      }
+    ]
+  },
+  "deload": {
+    "week": 8,
+    "rule": "Cut working sets to 2 per exercise, about 10-15% lighter, RPE 5-6. Muscle-up skill: 3 easy technique sets, no max attempts or testing. Cardio stays 10 min easy. Optional extras off.",
+    "gluteSetsApprox": 10
+  },
+  "coreWork": {
+    "weeklySets": 12,
+    "note": "Modest progressive core work kept from the previous abs goal: hanging leg or knee raises, weighted cable crunch and Pallof press, 2 sets per day, progressed by reps then load.",
+    "byDay": {
+      "Day 1": "Hanging leg raise 2",
+      "Day 2": "Cable Pallof press 2",
+      "Day 3": "Weighted cable crunch 2",
+      "Day 4": "Hanging knee raise 2",
+      "Day 5": "Cable Pallof press 2",
+      "Day 6": "Weighted cable crunch 2"
+    }
+  },
+  "timeGuide": {
+    "coreSession": "75-90 min including cardio",
+    "oneHour": "Use the oneHourPlan on each day: cardio 8-10 min, short activation, keep the muscle-up skill (3 sets), the main glute lift and the main pull or push, and drop the last accessories, core and optional extras.",
+    "twoHours": "Add the 1-2 optional extras listed on each day, take full rests, and add mobility at the end if wanted."
+  },
+  "nutritionAndRecovery": {
+    "phase": "Body recomposition at maintenance calories (building muscle while holding weight steady), replacing the previous deficit",
+    "caloriesKcal": "2,350-2,550 kcal/day maintenance. Around 2,350 kcal on the rest day or 1-hour sessions; 2,500-2,550 kcal when sessions run closer to 2 hours. Estimated from the 13 Dec 2026 scan (BMR 1,565 kcal) with 6 training days a week of 1-2 hours.",
+    "proteinG": "130-150 g/day (about 1.9-2.2 g/kg)",
+    "adjustmentRule": "Weigh 3-4 mornings a week and keep the weekly average weight roughly stable. If the average drifts down or up by more than about 0.5 kg over 2 weeks, adjust by 100-150 kcal/day (add if it dropped, remove if it rose). Judge progress by strength, glute shape and progress photos rather than the scale.",
+    "stepsPerDay": "8,000-10,000",
+    "hydration": "2.5-3 L water/day",
+    "healthGuardrail": "If energy, sleep or menstrual cycle are affected, check she is eating enough (add 100-200 kcal/day if weight is flat or dropping) and reduce training volume for a week. Do not go back into a deficit while building muscle unless she chooses to."
+  }
+}
