@@ -84,51 +84,44 @@ const fullBodyClear = {
     "Dumbbell hammer curl": "hammer-curl",
     "Cable triceps pushdown": "triceps-pushdown",
     "Face pull": "face-pulls",
-    "Side plank": "side-plank"
+    "Side plank": "side-plank",
+    "Muscle-up skill: explosive high pull-ups": "explosive-high-pull-ups",
+    "Band-assisted or assisted-machine dip": "assisted-dip",
+    "Cable glute kickback": "cable-glute-kickback",
+    "Muscle-up skill: transition drills": "muscle-up-transition",
+    "Flat dumbbell bench press": "flat-dumbbell-bench-press",
+    "Slow dip negatives": "slow-dip-negatives",
+    "Seated dumbbell shoulder press": "seated-dumbbell-shoulder-press",
+    "Single-arm dumbbell row": "single-arm-dumbbell-row",
+    "Step-up (knee-height box, glute bias)": "step-up",
+    "Muscle-up skill: explosive high pull-ups + band-assisted muscle-up negatives": "band-assisted-muscle-up-negative",
+    "Band-assisted or assisted-machine dip + top-support hold": "assisted-dip",
+    "Push-ups (or ring push-ups)": "tempo-push-ups",
+    "Dumbbell hammer curl + cable triceps pushdown superset": "hammer-curl",
+    "Farmer carry": "farmer-carry",
+    "Easy Zone 2 cardio": "zone-2-cardio",
+    "Scapular pull-ups": "scapular-pull-ups"
 };
-
-const fullBodyNoVisual = [
-    "Muscle-up skill: explosive high pull-ups",
-    "Band-assisted or assisted-machine dip",
-    "Cable glute kickback",
-    "Muscle-up skill: transition drills",
-    "Flat dumbbell bench press",
-    "Slow dip negatives",
-    "Seated dumbbell shoulder press",
-    "Single-arm dumbbell row",
-    "Step-up (knee-height box, glute bias)",
-    "Muscle-up skill: explosive high pull-ups + band-assisted muscle-up negatives",
-    "Band-assisted or assisted-machine dip + top-support hold",
-    "Push-ups (or ring push-ups)",
-    "Dumbbell hammer curl + cable triceps pushdown superset",
-    "Farmer carry",
-    "Easy Zone 2 cardio",
-    "Scapular pull-ups"
-];
 
 const fullBody = JSON.parse(fs.readFileSync(path.join(root, "data", "muscle-mommy.json"), "utf8"));
 const fullBodyNames = [];
 (fullBody.days || []).forEach((day) => {
     (day.exercises || []).forEach((exercise) => fullBodyNames.push(exercise.name));
     (day.optionalExtras || []).forEach((exercise) => fullBodyNames.push(exercise.name));
+    (day.activation?.exercises || []).forEach((exercise) => {
+        if (exercise.name === "Scapular pull-ups") fullBodyNames.push(exercise.name);
+    });
 });
 assert.ok(fullBodyNames.length > 0, "muscle-mommy.json has no main exercises");
 fullBodyNames.forEach((name) => {
     const hit = visuals.lookup(name);
-    if (fullBodyClear[name]) {
-        assert.ok(hit, `clear match missing visual: ${name}`);
-        assert.equal(hit.slug, fullBodyClear[name], `${name} resolved to ${hit.slug}`);
-        assert.match(hit.src, /^assets\/exercises\/[a-z0-9-]+\.webp\?v=anime1$/);
-        assertWebp(path.basename(hit.src.split("?")[0]), name);
-        return;
-    }
-    assert.equal(hit, null, `${name} should not show a visual, got ${hit && hit.slug}`);
-    assert.ok(fullBodyNoVisual.includes(name), `unexpected unmatched exercise: ${name}`);
+    assert.ok(fullBodyClear[name], `unexpected Muscle Mommy exercise without a mapped visual: ${name}`);
+    assert.ok(hit, `clear match missing visual: ${name}`);
+    assert.equal(hit.slug, fullBodyClear[name], `${name} resolved to ${hit.slug}`);
+    assert.match(hit.src, /^assets\/exercises\/[a-z0-9-]+\.webp\?v=anime1$/);
+    assertWebp(path.basename(hit.src.split("?")[0]), name);
 });
-fullBodyNoVisual.forEach((name) => {
-    assert.equal(visuals.lookup(name), null, `${name} should stay without a visual`);
-});
-assert.equal(visuals.lookup("Scapular pull-ups"), null);
+assert.equal(visuals.lookup("Scapular pull-ups").slug, "scapular-pull-ups");
 assert.equal(visuals.lookup("Pull-ups").slug, "pull-ups");
 
 assert.equal(visuals.lookup("Barbell bench press").slug, "barbell-bench-press");

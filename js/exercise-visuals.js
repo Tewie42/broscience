@@ -106,7 +106,8 @@
             "aliases": [
                 "Hammer curl",
                 "Dumbbell hammer curls",
-                "Dumbbell hammer curl"
+                "Dumbbell hammer curl",
+                "Dumbbell hammer curl + cable triceps pushdown superset"
             ]
         },
         "hanging-knee-raise": {
@@ -346,7 +347,8 @@
             "file": "tempo-push-ups.webp",
             "label": "Tempo Push-ups",
             "aliases": [
-                "Tempo push-ups"
+                "Tempo push-ups",
+                "Push-ups (or ring push-ups)"
             ]
         },
         "trap-bar-deadlift": {
@@ -386,9 +388,117 @@
             "aliases": [
                 "Weighted cable crunch"
             ]
+        },
+        "assisted-dip": {
+            "file": "assisted-dip.webp",
+            "label": "Assisted Dip",
+            "aliases": [
+                "Band-assisted or assisted-machine dip",
+                "Band-assisted or assisted-machine dip + top-support hold"
+            ]
+        },
+        "band-assisted-muscle-up-negative": {
+            "file": "band-assisted-muscle-up-negative.webp",
+            "label": "Band-Assisted Muscle-Up Negative",
+            "aliases": [
+                "Muscle-up skill: explosive high pull-ups + band-assisted muscle-up negatives"
+            ]
+        },
+        "cable-glute-kickback": {
+            "file": "cable-glute-kickback.webp",
+            "label": "Cable Glute Kickback",
+            "aliases": [
+                "Cable glute kickback"
+            ]
+        },
+        "explosive-high-pull-ups": {
+            "file": "explosive-high-pull-ups.webp",
+            "label": "Explosive High Pull-ups",
+            "aliases": [
+                "Muscle-up skill: explosive high pull-ups"
+            ]
+        },
+        "farmer-carry": {
+            "file": "farmer-carry.webp",
+            "label": "Farmer Carry",
+            "aliases": [
+                "Farmer carry"
+            ]
+        },
+        "flat-dumbbell-bench-press": {
+            "file": "flat-dumbbell-bench-press.webp",
+            "label": "Flat Dumbbell Bench Press",
+            "aliases": [
+                "Flat dumbbell bench press"
+            ]
+        },
+        "muscle-up-transition": {
+            "file": "muscle-up-transition.webp",
+            "label": "Muscle-Up Transition",
+            "aliases": [
+                "Muscle-up skill: transition drills"
+            ]
+        },
+        "scapular-pull-ups": {
+            "file": "scapular-pull-ups.webp",
+            "label": "Scapular Pull-ups",
+            "aliases": [
+                "Scapular pull-ups"
+            ]
+        },
+        "seated-dumbbell-shoulder-press": {
+            "file": "seated-dumbbell-shoulder-press.webp",
+            "label": "Seated Dumbbell Shoulder Press",
+            "aliases": [
+                "Seated dumbbell shoulder press"
+            ]
+        },
+        "single-arm-dumbbell-row": {
+            "file": "single-arm-dumbbell-row.webp",
+            "label": "Single-Arm Dumbbell Row",
+            "aliases": [
+                "Single-arm dumbbell row"
+            ]
+        },
+        "slow-dip-negatives": {
+            "file": "slow-dip-negatives.webp",
+            "label": "Slow Dip Negatives",
+            "aliases": [
+                "Slow dip negatives"
+            ]
+        },
+        "step-up": {
+            "file": "step-up.webp",
+            "label": "Step-Up",
+            "aliases": [
+                "Step-up (knee-height box, glute bias)"
+            ]
+        },
+        "zone-2-cardio": {
+            "file": "zone-2-cardio.webp",
+            "label": "Zone 2 Cardio",
+            "aliases": [
+                "Easy Zone 2 cardio"
+            ]
         }
     },
     "byExactName": {
+        "band-assisted or assisted-machine dip": "assisted-dip.webp",
+        "band-assisted or assisted-machine dip + top-support hold": "assisted-dip.webp",
+        "cable glute kickback": "cable-glute-kickback.webp",
+        "dumbbell hammer curl + cable triceps pushdown superset": "hammer-curl.webp",
+        "easy zone 2 cardio": "zone-2-cardio.webp",
+        "farmer carry": "farmer-carry.webp",
+        "flat dumbbell bench press": "flat-dumbbell-bench-press.webp",
+        "muscle-up skill: explosive high pull-ups": "explosive-high-pull-ups.webp",
+        "muscle-up skill: explosive high pull-ups + band-assisted muscle-up negatives": "band-assisted-muscle-up-negative.webp",
+        "muscle-up skill: transition drills": "muscle-up-transition.webp",
+        "push-ups (or ring push-ups)": "tempo-push-ups.webp",
+        "scapular pull-ups": "scapular-pull-ups.webp",
+        "seated dumbbell shoulder press": "seated-dumbbell-shoulder-press.webp",
+        "single-arm dumbbell row": "single-arm-dumbbell-row.webp",
+        "slow dip negatives": "slow-dip-negatives.webp",
+        "step-up (knee-height box, glute bias)": "step-up.webp",
         "45-degree back extension (glute-biased)": "back-extension-45.webp",
         "8-minute quiet emom": "quiet-emom.webp",
         "back squat": "back-squat.webp",
@@ -541,13 +651,7 @@
         return null;
     }
 
-    const NO_VISUAL = new Set([
-        "scapular pull-ups",
-        "muscle-up skill: explosive high pull-ups",
-        "muscle-up skill: explosive high pull-ups + band-assisted muscle-up negatives",
-        "muscle-up skill: transition drills",
-        "dumbbell hammer curl + cable triceps pushdown superset"
-    ]);
+    const NO_VISUAL = new Set([]);
 
     function lookup(name) {
         const exact = byExact.get(exactKey(name));

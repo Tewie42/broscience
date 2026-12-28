@@ -3,6 +3,15 @@
   "scope": "Main workout exercises (day exercises + Tewie's evening abs circuit) across data/programme.json, data/hotel-programme.json, data/brodette-built.json, data/muscle-mommy.json. Warm-ups and swap alternatives not included.",
   "format": "800x450 WebP, 2-panel START | FINISH, anime style, black background",
   "exercises": {
+    "assisted-dip": {
+      "file": "assisted-dip.webp",
+      "label": "Assisted Dip",
+      "aliases": [
+        "Band-assisted or assisted-machine dip",
+        "Band-assisted or assisted-machine dip + top-support hold"
+      ],
+      "substitute": false
+    },
     "back-extension-45": {
       "file": "back-extension-45.webp",
       "label": "45-degree Back Extension",
@@ -28,6 +37,14 @@
       "sourceImages": [
         "Barbell_Squat/0.jpg",
         "Barbell_Squat/1.jpg"
+      ],
+      "substitute": false
+    },
+    "band-assisted-muscle-up-negative": {
+      "file": "band-assisted-muscle-up-negative.webp",
+      "label": "Band-Assisted Muscle-Up Negative",
+      "aliases": [
+        "Muscle-up skill: explosive high pull-ups + band-assisted muscle-up negatives"
       ],
       "substitute": false
     },
@@ -71,6 +88,14 @@
       "sourceImages": [
         "External_Rotation_with_Cable/0.jpg",
         "External_Rotation_with_Cable/1.jpg"
+      ],
+      "substitute": false
+    },
+    "cable-glute-kickback": {
+      "file": "cable-glute-kickback.webp",
+      "label": "Cable Glute Kickback",
+      "aliases": [
+        "Cable glute kickback"
       ],
       "substitute": false
     },
@@ -133,6 +158,14 @@
       ],
       "substitute": true
     },
+    "explosive-high-pull-ups": {
+      "file": "explosive-high-pull-ups.webp",
+      "label": "Explosive High Pull-ups",
+      "aliases": [
+        "Muscle-up skill: explosive high pull-ups"
+      ],
+      "substitute": false
+    },
     "ez-bar-curl": {
       "file": "ez-bar-curl.webp",
       "label": "EZ-bar Curl",
@@ -162,6 +195,22 @@
       ],
       "substitute": false
     },
+    "farmer-carry": {
+      "file": "farmer-carry.webp",
+      "label": "Farmer Carry",
+      "aliases": [
+        "Farmer carry"
+      ],
+      "substitute": false
+    },
+    "flat-dumbbell-bench-press": {
+      "file": "flat-dumbbell-bench-press.webp",
+      "label": "Flat Dumbbell Bench Press",
+      "aliases": [
+        "Flat dumbbell bench press"
+      ],
+      "substitute": false
+    },
     "goblet-squat": {
       "file": "goblet-squat.webp",
       "label": "Goblet Squat",
@@ -181,7 +230,8 @@
       "label": "Hammer Curl",
       "aliases": [
         "Hammer curl",
-        "Dumbbell hammer curls"
+        "Dumbbell hammer curls",
+        "Dumbbell hammer curl + cable triceps pushdown superset"
       ],
       "sourceId": "Hammer_Curls",
       "sourceName": "Hammer Curls",
@@ -378,6 +428,14 @@
       ],
       "substitute": false
     },
+    "muscle-up-transition": {
+      "file": "muscle-up-transition.webp",
+      "label": "Muscle-Up Transition",
+      "aliases": [
+        "Muscle-up skill: transition drills"
+      ],
+      "substitute": false
+    },
     "pallof-press": {
       "file": "pallof-press.webp",
       "label": "Pallof Press",
@@ -535,6 +593,14 @@
       ],
       "substitute": false
     },
+    "scapular-pull-ups": {
+      "file": "scapular-pull-ups.webp",
+      "label": "Scapular Pull-ups",
+      "aliases": [
+        "Scapular pull-ups"
+      ],
+      "substitute": false
+    },
     "seated-calf-raise": {
       "file": "seated-calf-raise.webp",
       "label": "Seated Calf Raise",
@@ -549,6 +615,14 @@
       ],
       "substitute": false
     },
+    "seated-dumbbell-shoulder-press": {
+      "file": "seated-dumbbell-shoulder-press.webp",
+      "label": "Seated Dumbbell Shoulder Press",
+      "aliases": [
+        "Seated dumbbell shoulder press"
+      ],
+      "substitute": false
+    },
     "side-plank": {
       "file": "side-plank.webp",
       "label": "Side Plank",
@@ -560,6 +634,14 @@
       "sourceImages": [
         "Side_Bridge/0.jpg",
         "Side_Bridge/1.jpg"
+      ],
+      "substitute": false
+    },
+    "single-arm-dumbbell-row": {
+      "file": "single-arm-dumbbell-row.webp",
+      "label": "Single-Arm Dumbbell Row",
+      "aliases": [
+        "Single-arm dumbbell row"
       ],
       "substitute": false
     },
@@ -591,6 +673,14 @@
       ],
       "substitute": false
     },
+    "slow-dip-negatives": {
+      "file": "slow-dip-negatives.webp",
+      "label": "Slow Dip Negatives",
+      "aliases": [
+        "Slow dip negatives"
+      ],
+      "substitute": false
+    },
     "slow-mountain-climbers": {
       "file": "slow-mountain-climbers.webp",
       "label": "Slow Mountain Climbers",
@@ -619,6 +709,14 @@
       ],
       "substitute": false
     },
+    "step-up": {
+      "file": "step-up.webp",
+      "label": "Step-Up",
+      "aliases": [
+        "Step-up (knee-height box, glute bias)"
+      ],
+      "substitute": false
+    },
     "tempo-air-squats": {
       "file": "tempo-air-squats.webp",
       "label": "Tempo Air Squats",
@@ -637,7 +735,8 @@
       "file": "tempo-push-ups.webp",
       "label": "Tempo Push-ups",
       "aliases": [
-        "Tempo push-ups"
+        "Tempo push-ups",
+        "Push-ups (or ring push-ups)"
       ],
       "sourceId": "Pushups",
       "sourceName": "Pushups",
@@ -718,31 +817,45 @@
         "Cable_Crunch/1.jpg"
       ],
       "substitute": false
+    },
+    "zone-2-cardio": {
+      "file": "zone-2-cardio.webp",
+      "label": "Zone 2 Cardio",
+      "aliases": [
+        "Easy Zone 2 cardio"
+      ],
+      "substitute": false
     }
   },
   "byExactName": {
     "45-degree back extension (glute-biased)": "back-extension-45.webp",
     "8-minute quiet emom": "quiet-emom.webp",
     "back squat": "back-squat.webp",
+    "band-assisted or assisted-machine dip": "assisted-dip.webp",
+    "band-assisted or assisted-machine dip + top-support hold": "assisted-dip.webp",
     "barbell bench press": "barbell-bench-press.webp",
     "barbell hip thrust": "hip-thrust.webp",
     "bulgarian split squat": "bulgarian-split-squat.webp",
     "bulgarian split squats": "bulgarian-split-squat.webp",
     "cable external rotation": "cable-external-rotation.webp",
     "cable face pulls": "face-pulls.webp",
+    "cable glute kickback": "cable-glute-kickback.webp",
     "cable pallof press": "pallof-press.webp",
     "cable triceps pushdown": "triceps-pushdown.webp",
     "chest-supported or barbell row": "chest-supported-row.webp",
     "chest-supported or seated cable row": "chest-supported-row.webp",
     "chest-supported row": "chest-supported-row.webp",
-    "seated cable row": "chest-supported-row.webp",
     "close-grip push-ups (or desk triceps extensions)": "close-grip-push-ups.webp",
     "dead bug or curl-up": "dead-bug.webp",
+    "dumbbell hammer curl + cable triceps pushdown superset": "hammer-curl.webp",
     "dumbbell hammer curls": "hammer-curl.webp",
     "dumbbell lateral raises": "lateral-raise.webp",
     "dumbbell push press (or seated overhead press)": "dumbbell-push-press.webp",
+    "easy zone 2 cardio": "zone-2-cardio.webp",
     "ez-bar curl": "ez-bar-curl.webp",
     "face pulls": "face-pulls.webp",
+    "farmer carry": "farmer-carry.webp",
+    "flat dumbbell bench press": "flat-dumbbell-bench-press.webp",
     "gymnastic ring rollouts": "ring-rollouts.webp",
     "gymnastic ring rows (or single-arm db row)": "ring-rows.webp",
     "hammer curl": "hammer-curl.webp",
@@ -761,6 +874,9 @@
     "leg extension": "leg-extension.webp",
     "lunge + squat complex": "lunge-squat-complex.webp",
     "machine chest press": "machine-chest-press.webp",
+    "muscle-up skill: explosive high pull-ups": "explosive-high-pull-ups.webp",
+    "muscle-up skill: explosive high pull-ups + band-assisted muscle-up negatives": "band-assisted-muscle-up-negative.webp",
+    "muscle-up skill: transition drills": "muscle-up-transition.webp",
     "neutral-grip lat pulldown": "lat-pulldown.webp",
     "pallof press or side plank": "pallof-press.webp",
     "pike push-ups": "pike-push-ups.webp",
@@ -769,17 +885,24 @@
     "pull-ups": "pull-ups.webp",
     "pull-ups (bodyweight or assisted)": "pull-ups.webp",
     "push-up to shoulder tap": "push-up-shoulder-tap.webp",
+    "push-ups (or ring push-ups)": "tempo-push-ups.webp",
     "quiet hotel finisher: wall sit + high-knee march": "wall-sit-high-knee-march.webp",
     "reverse lunges": "reverse-lunges.webp",
     "romanian deadlift": "romanian-deadlift.webp",
     "romanian deadlift (barbell or dumbbell)": "romanian-deadlift.webp",
+    "scapular pull-ups": "scapular-pull-ups.webp",
+    "seated cable row": "chest-supported-row.webp",
     "seated calf raise": "seated-calf-raise.webp",
+    "seated dumbbell shoulder press": "seated-dumbbell-shoulder-press.webp",
     "seated or lying leg curl": "leg-curl.webp",
     "side plank": "side-plank.webp",
+    "single-arm dumbbell row": "single-arm-dumbbell-row.webp",
     "single-leg calf raises": "single-leg-calf-raises.webp",
     "single-leg glute bridge (or bed hip thrust)": "single-leg-glute-bridge.webp",
+    "slow dip negatives": "slow-dip-negatives.webp",
     "slow mountain climbers": "slow-mountain-climbers.webp",
     "standing calf raise": "standing-calf-raise.webp",
+    "step-up (knee-height box, glute bias)": "step-up.webp",
     "tempo air squats": "tempo-air-squats.webp",
     "tempo push-ups": "tempo-push-ups.webp",
     "trap-bar deadlift": "trap-bar-deadlift.webp",
