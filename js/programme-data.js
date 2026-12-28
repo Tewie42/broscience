@@ -364,7 +364,7 @@ export async function builtinMuscleMommyProgramme() {
     const response = await fetch(new URL("../data/muscle-mommy.json", import.meta.url));
     if (!response.ok) throw new Error("load failed");
     const data = await response.json();
-    const duration = data.sessionDurationMin || data.durationMin || "75-90";
+    const duration = data.sessionDurationMin || data.durationMin || "75-95";
     return {
         id: MUSCLE_MOMMY_ID,
         name: MUSCLE_MOMMY_PROGRAMME_NAME,

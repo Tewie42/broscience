@@ -58,6 +58,7 @@ function mainExercises(file, kind) {
 
 const fullBodyClear = {
     "Barbell hip thrust": "hip-thrust",
+    "Back squat": "back-squat",
     "Bulgarian split squat (glute bias)": "bulgarian-split-squat",
     "Incline dumbbell press": "incline-dumbbell-press",
     "Chest-supported row": "chest-supported-row",
@@ -68,7 +69,6 @@ const fullBodyClear = {
     "Cable Pallof press": "pallof-press",
     "Lat pulldown": "lat-pulldown",
     "45-degree back extension (glute-biased)": "back-extension-45",
-    "Goblet squat or leg press (feet high and wide)": "goblet-squat",
     "Pull-ups or lat pulldown (volume)": "pull-ups",
     "Seated cable row": "chest-supported-row",
     "Dumbbell lateral raise": "lateral-raise",
