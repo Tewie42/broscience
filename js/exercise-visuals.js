@@ -567,7 +567,7 @@
 };
 
     const ASSET_DIR = "assets/exercises/";
-    const ASSET_VERSION = "anime1";
+    const ASSET_VERSION = "anime2";
 
     function exactKey(name) {
         return String(name || "").trim().toLowerCase();
