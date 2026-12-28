@@ -31,7 +31,8 @@
             "label": "Bulgarian Split Squat",
             "aliases": [
                 "Bulgarian split squat",
-                "Bulgarian split squats"
+                "Bulgarian split squats",
+                "Bulgarian split squat (glute bias)"
             ]
         },
         "cable-external-rotation": {
@@ -46,7 +47,9 @@
             "label": "Chest-Supported or Seated Cable Row",
             "aliases": [
                 "Chest-supported or seated cable row",
-                "Chest-supported or barbell row"
+                "Chest-supported or barbell row",
+                "Chest-supported row",
+                "Seated cable row"
             ]
         },
         "close-grip-push-ups": {
@@ -60,14 +63,16 @@
             "file": "dead-bug.webp",
             "label": "Dead Bug",
             "aliases": [
-                "Dead bug or curl-up"
+                "Dead bug or curl-up",
+                "Dead bugs"
             ]
         },
         "dumbbell-push-press": {
             "file": "dumbbell-push-press.webp",
             "label": "Dumbbell Push Press",
             "aliases": [
-                "Dumbbell push press (or seated overhead press)"
+                "Dumbbell push press (or seated overhead press)",
+                "Dumbbell push press or seated overhead press"
             ]
         },
         "ez-bar-curl": {
@@ -82,14 +87,17 @@
             "label": "Face Pulls",
             "aliases": [
                 "Face pulls",
-                "Cable face pulls"
+                "Cable face pulls",
+                "Face pull",
+                "Cable face pull"
             ]
         },
         "goblet-squat": {
             "file": "goblet-squat.webp",
             "label": "Goblet Squat",
             "aliases": [
-                "Kettlebell or dumbbell goblet squat"
+                "Kettlebell or dumbbell goblet squat",
+                "Goblet squat or leg press (feet high and wide)"
             ]
         },
         "hammer-curl": {
@@ -97,21 +105,25 @@
             "label": "Hammer Curl",
             "aliases": [
                 "Hammer curl",
-                "Dumbbell hammer curls"
+                "Dumbbell hammer curls",
+                "Dumbbell hammer curl",
+                "Dumbbell hammer curl + cable triceps pushdown superset"
             ]
         },
         "hanging-knee-raise": {
             "file": "hanging-knee-raise.webp",
             "label": "Hanging Knee Raise",
             "aliases": [
-                "Hanging knee raise or cable crunch"
+                "Hanging knee raise or cable crunch",
+                "Hanging knee raise"
             ]
         },
         "hanging-leg-raises": {
             "file": "hanging-leg-raises.webp",
             "label": "Hanging Leg Raises",
             "aliases": [
-                "Hanging leg raises"
+                "Hanging leg raises",
+                "Hanging leg raise"
             ]
         },
         "hip-abduction-machine": {
@@ -155,6 +167,7 @@
             "label": "Neutral-grip Lat Pulldown",
             "aliases": [
                 "Neutral-grip lat pulldown",
+                "Lat pulldown",
                 "Lat pulldown or assisted pull-up"
             ]
         },
@@ -164,6 +177,7 @@
             "aliases": [
                 "Lateral raise",
                 "Dumbbell lateral raises",
+                "Dumbbell lateral raise",
                 "Lateral raises + rear delt flyes"
             ]
         },
@@ -230,7 +244,9 @@
             "label": "Pull-ups",
             "aliases": [
                 "Pull-ups",
-                "Pull-ups (bodyweight or assisted)"
+                "Pull-ups (bodyweight or assisted)",
+                "Lightly weighted strict pull-ups",
+                "Pull-ups or lat pulldown (volume)"
             ]
         },
         "push-up-shoulder-tap": {
@@ -265,7 +281,8 @@
             "file": "ring-rows.webp",
             "label": "Gymnastic Ring Rows",
             "aliases": [
-                "Gymnastic ring rows (or single-arm DB row)"
+                "Gymnastic ring rows (or single-arm DB row)",
+                "Gymnastic ring row"
             ]
         },
         "romanian-deadlift": {
@@ -273,7 +290,8 @@
             "label": "Romanian Deadlift",
             "aliases": [
                 "Romanian deadlift",
-                "Romanian deadlift (barbell or dumbbell)"
+                "Romanian deadlift (barbell or dumbbell)",
+                "Dumbbell Romanian deadlift"
             ]
         },
         "seated-calf-raise": {
@@ -329,7 +347,8 @@
             "file": "tempo-push-ups.webp",
             "label": "Tempo Push-ups",
             "aliases": [
-                "Tempo push-ups"
+                "Tempo push-ups",
+                "Push-ups (or ring push-ups)"
             ]
         },
         "trap-bar-deadlift": {
@@ -352,7 +371,8 @@
             "label": "Walking Lunge",
             "aliases": [
                 "Walking lunge or leg press",
-                "Walking lunges"
+                "Walking lunges",
+                "Walking lunge (long stride, glute bias)"
             ]
         },
         "wall-sit-high-knee-march": {
@@ -368,9 +388,117 @@
             "aliases": [
                 "Weighted cable crunch"
             ]
+        },
+        "assisted-dip": {
+            "file": "assisted-dip.webp",
+            "label": "Assisted Dip",
+            "aliases": [
+                "Band-assisted or assisted-machine dip",
+                "Band-assisted or assisted-machine dip + top-support hold"
+            ]
+        },
+        "band-assisted-muscle-up-negative": {
+            "file": "band-assisted-muscle-up-negative.webp",
+            "label": "Band-Assisted Muscle-Up Negative",
+            "aliases": [
+                "Muscle-up skill: explosive high pull-ups + band-assisted muscle-up negatives"
+            ]
+        },
+        "cable-glute-kickback": {
+            "file": "cable-glute-kickback.webp",
+            "label": "Cable Glute Kickback",
+            "aliases": [
+                "Cable glute kickback"
+            ]
+        },
+        "explosive-high-pull-ups": {
+            "file": "explosive-high-pull-ups.webp",
+            "label": "Explosive High Pull-ups",
+            "aliases": [
+                "Muscle-up skill: explosive high pull-ups"
+            ]
+        },
+        "farmer-carry": {
+            "file": "farmer-carry.webp",
+            "label": "Farmer Carry",
+            "aliases": [
+                "Farmer carry"
+            ]
+        },
+        "flat-dumbbell-bench-press": {
+            "file": "flat-dumbbell-bench-press.webp",
+            "label": "Flat Dumbbell Bench Press",
+            "aliases": [
+                "Flat dumbbell bench press"
+            ]
+        },
+        "muscle-up-transition": {
+            "file": "muscle-up-transition.webp",
+            "label": "Muscle-Up Transition",
+            "aliases": [
+                "Muscle-up skill: transition drills"
+            ]
+        },
+        "scapular-pull-ups": {
+            "file": "scapular-pull-ups.webp",
+            "label": "Scapular Pull-ups",
+            "aliases": [
+                "Scapular pull-ups"
+            ]
+        },
+        "seated-dumbbell-shoulder-press": {
+            "file": "seated-dumbbell-shoulder-press.webp",
+            "label": "Seated Dumbbell Shoulder Press",
+            "aliases": [
+                "Seated dumbbell shoulder press"
+            ]
+        },
+        "single-arm-dumbbell-row": {
+            "file": "single-arm-dumbbell-row.webp",
+            "label": "Single-Arm Dumbbell Row",
+            "aliases": [
+                "Single-arm dumbbell row"
+            ]
+        },
+        "slow-dip-negatives": {
+            "file": "slow-dip-negatives.webp",
+            "label": "Slow Dip Negatives",
+            "aliases": [
+                "Slow dip negatives"
+            ]
+        },
+        "step-up": {
+            "file": "step-up.webp",
+            "label": "Step-Up",
+            "aliases": [
+                "Step-up (knee-height box, glute bias)"
+            ]
+        },
+        "zone-2-cardio": {
+            "file": "zone-2-cardio.webp",
+            "label": "Zone 2 Cardio",
+            "aliases": [
+                "Easy Zone 2 cardio"
+            ]
         }
     },
     "byExactName": {
+        "band-assisted or assisted-machine dip": "assisted-dip.webp",
+        "band-assisted or assisted-machine dip + top-support hold": "assisted-dip.webp",
+        "cable glute kickback": "cable-glute-kickback.webp",
+        "dumbbell hammer curl + cable triceps pushdown superset": "hammer-curl.webp",
+        "easy zone 2 cardio": "zone-2-cardio.webp",
+        "farmer carry": "farmer-carry.webp",
+        "flat dumbbell bench press": "flat-dumbbell-bench-press.webp",
+        "muscle-up skill: explosive high pull-ups": "explosive-high-pull-ups.webp",
+        "muscle-up skill: explosive high pull-ups + band-assisted muscle-up negatives": "band-assisted-muscle-up-negative.webp",
+        "muscle-up skill: transition drills": "muscle-up-transition.webp",
+        "push-ups (or ring push-ups)": "tempo-push-ups.webp",
+        "scapular pull-ups": "scapular-pull-ups.webp",
+        "seated dumbbell shoulder press": "seated-dumbbell-shoulder-press.webp",
+        "single-arm dumbbell row": "single-arm-dumbbell-row.webp",
+        "slow dip negatives": "slow-dip-negatives.webp",
+        "step-up (knee-height box, glute bias)": "step-up.webp",
         "45-degree back extension (glute-biased)": "back-extension-45.webp",
         "8-minute quiet emom": "quiet-emom.webp",
         "back squat": "back-squat.webp",
@@ -523,9 +651,12 @@
         return null;
     }
 
+    const NO_VISUAL = new Set([]);
+
     function lookup(name) {
         const exact = byExact.get(exactKey(name));
         if (exact) return { src: exact.src, label: exact.label, slug: exact.slug };
+        if (NO_VISUAL.has(exactKey(name))) return null;
         const stripped = exactKey(name).replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
         if (stripped && byExact.has(stripped)) {
             const hit = byExact.get(stripped);

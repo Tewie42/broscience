@@ -112,7 +112,7 @@ async function showDetail(root, id) {
         intensity.append(text);
         root.append(intensity);
     }
-    if (programme.warmUp) {
+    if (programme.warmUp && !programme.warmUp.cardio && !programme.warmUp.activation) {
         const warm = section(`Warm-up · ${programme.warmUp.durationMin || ""} min`.replace(" ·  min", ""));
         if (programme.warmUp.rounds) {
             const rounds = document.createElement("p");
@@ -127,9 +127,22 @@ async function showDetail(root, id) {
         });
         warm.append(list);
         root.append(warm);
+    } else if (programme.warmUp?.cardio || programme.warmUp?.activation) {
+        const warm = section("Warm-up");
+        if (programme.warmUp.notes) {
+            const notes = document.createElement("p");
+            notes.textContent = programme.warmUp.notes;
+            warm.append(notes);
+        }
+        root.append(warm);
     }
     if ((programme.weeklySchedule || []).length) {
         const week = section("Weekly schedule");
+        if (programme.scheduleNote) {
+            const note = document.createElement("p");
+            note.textContent = programme.scheduleNote;
+            week.append(note);
+        }
         const list = document.createElement("ul");
         programme.weeklySchedule.forEach((item) => {
             const row = document.createElement("li");
@@ -141,18 +154,160 @@ async function showDetail(root, id) {
         root.append(week);
     }
     (programme.days || []).forEach((day) => {
-        const block = section(day.suggestedDay ? `${day.name} · suggested ${day.suggestedDay}` : day.name);
+        const hideSuggested = !day.suggestedDay || /^Day\s+\d+$/i.test(day.day || "");
+        const block = section(!hideSuggested && day.suggestedDay ? `${day.name} · suggested ${day.suggestedDay}` : day.name);
         if (day.durationMin) {
             const duration = document.createElement("p");
             duration.className = "fine";
             duration.textContent = `${day.durationMin} min`;
             block.append(duration);
         }
+        if (day.cardio) {
+            const cardio = document.createElement("p");
+            const options = (day.cardio.options || []).join(", ");
+            cardio.textContent = `Cardio warm-up · ${day.cardio.durationMin} min. ${day.cardio.intensity || ""}${options ? ` Options: ${options}.` : ""} ${day.cardio.notes || ""}`.trim();
+            block.append(cardio);
+        }
+        if (day.activation) {
+            const activation = document.createElement("p");
+            activation.textContent = `Activation · ${day.activation.durationMin} min`;
+            block.append(activation);
+            const activationList = document.createElement("ul");
+            (day.activation.exercises || []).forEach((exercise) => {
+                const item = document.createElement("li");
+                item.textContent = `${exercise.name} · ${exercise.reps}${exercise.notes ? `. ${exercise.notes}` : ""}`;
+                activationList.append(item);
+            });
+            block.append(activationList);
+        }
+        if (day.muscleUpSkillDay) {
+            const skill = document.createElement("p");
+            skill.textContent = "Muscle-up skill block first, while fresh.";
+            block.append(skill);
+        }
         const list = document.createElement("ul");
         day.exercises.forEach((exercise) => list.append(exerciseLine(exercise)));
         block.append(list);
+        if ((day.optionalExtras || []).length) {
+            const extrasTitle = document.createElement("h3");
+            extrasTitle.textContent = "Optional extras";
+            const extras = document.createElement("ul");
+            day.optionalExtras.forEach((exercise) => extras.append(exerciseLine(exercise)));
+            block.append(extrasTitle, extras);
+        }
+        if (day.oneHourPlan) {
+            const hour = document.createElement("p");
+            hour.textContent = `One-hour plan: ${day.oneHourPlan}`;
+            block.append(hour);
+        }
         root.append(block);
     });
+    if ((programme.sessionStructure || []).length) {
+        const structure = section("Session structure");
+        const list = document.createElement("ol");
+        programme.sessionStructure.forEach((step) => {
+            const item = document.createElement("li");
+            item.textContent = `${step.name} · ${step.durationMin} min. ${step.notes || ""}`.trim();
+            list.append(item);
+        });
+        structure.append(list);
+        root.append(structure);
+    }
+    if (programme.progression?.phases || programme.progression?.weeklyOutline || programme.progression?.rule) {
+        const progression = section("Progression");
+        if (programme.progression.method) {
+            const method = document.createElement("p");
+            method.textContent = programme.progression.method;
+            progression.append(method);
+        }
+        if (programme.progression.rule) {
+            const rule = document.createElement("p");
+            rule.textContent = programme.progression.rule;
+            progression.append(rule);
+        }
+        (programme.progression.rules || []).forEach((ruleText) => {
+            const rule = document.createElement("p");
+            rule.textContent = ruleText;
+            progression.append(rule);
+        });
+        const phases = programme.progression.phases || (programme.progression.weeklyOutline || []).map((item) => ({
+            name: `Weeks ${item.weeks}`,
+            detail: item.focus
+        }));
+        if (phases.length) {
+            const list = document.createElement("ul");
+            phases.forEach((phase) => {
+                const item = document.createElement("li");
+                item.textContent = `${phase.name || `Weeks ${phase.weeks}`} — ${phase.detail || ""}`;
+                list.append(item);
+            });
+            progression.append(list);
+        }
+        root.append(progression);
+    }
+    if (programme.muscleUpProgression) {
+        const plan = programme.muscleUpProgression;
+        const muscle = section("Muscle-up progression");
+        [
+            plan.goal ? `Goal: ${plan.goal}` : "",
+            plan.startingPoint || "",
+            plan.placement || "",
+            plan.levelTest || "",
+            plan.stageNote || "",
+            plan.supportWork ? `Support work: ${plan.supportWork}` : ""
+        ].filter(Boolean).forEach((line) => {
+            const text = document.createElement("p");
+            text.textContent = line;
+            muscle.append(text);
+        });
+        if ((plan.stages || []).length) {
+            const heading = document.createElement("h3");
+            heading.textContent = "Stages";
+            const list = document.createElement("ol");
+            plan.stages.forEach((stage) => {
+                const item = document.createElement("li");
+                item.textContent = `Stage ${stage.stage} · ${stage.name}. ${stage.goal || ""} Move on when: ${stage.moveOnWhen || ""}`;
+                list.append(item);
+            });
+            muscle.append(heading, list);
+        }
+        const rings = plan.currentLevelDrills?.ringAlternative || [];
+        if (rings.length) {
+            const heading = document.createElement("h3");
+            heading.textContent = "Ring alternatives";
+            const list = document.createElement("ul");
+            rings.forEach((ring) => {
+                const item = document.createElement("li");
+                item.textContent = ring;
+                list.append(item);
+            });
+            muscle.append(heading, list);
+        }
+        root.append(muscle);
+    }
+    if (programme.deload) {
+        const deload = section("Deload");
+        const text = document.createElement("p");
+        text.textContent = `Week ${programme.deload.week}. ${programme.deload.rule || ""}`;
+        deload.append(text);
+        root.append(deload);
+    }
+    if (programme.timeGuide) {
+        const time = section("Time guide");
+        [
+            ["Core session", programme.timeGuide.coreSession],
+            ["One hour", programme.timeGuide.oneHour],
+            ["Up to two hours", programme.timeGuide.twoHours]
+        ].forEach(([label, value]) => {
+            if (!value) return;
+            const heading = document.createElement("h3");
+            heading.textContent = label;
+            const text = document.createElement("p");
+            text.textContent = value;
+            time.append(heading, text);
+        });
+        root.append(time);
+    }
     if ((programme.dailyTravelHabits || []).length) {
         const habits = section("Daily travel habits");
         const list = document.createElement("ul");
@@ -168,10 +323,12 @@ async function showDetail(root, id) {
         const food = programme.nutritionAndRecovery;
         const nutrition = section("Nutrition and recovery");
         const rows = [
+            ["Phase", food.phase || ""],
             ["Polish phase", food.polishPhaseWeeks ? `${food.polishPhaseWeeks} weeks` : ""],
             ["Calories", food.caloriesKcal || ""],
             ["Protein", food.proteinG || ""],
-            ["Steps", food.stepsPerDay ? `${food.stepsPerDay} steps/day` : ""],
+            ["Adjustment", food.adjustmentRule || ""],
+            ["Steps", food.stepsPerDay ? (/step/i.test(food.stepsPerDay) ? food.stepsPerDay : `${food.stepsPerDay} steps/day`) : ""],
             ["Hydration", food.hydration || ""]
         ];
         rows.forEach(([label, value]) => {

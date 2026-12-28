@@ -198,8 +198,30 @@ textarea {
 #nutrition,
 #habits,
 #cardio,
+#structure,
+#muscleup,
+#deload,
+#time,
+#volume,
 .lift {
     scroll-margin-top: calc(64px + env(safe-area-inset-top));
+}
+
+.skill-block,
+.optional-extras,
+.session-prep,
+.one-hour-plan {
+    max-width: 720px;
+}
+
+.skill-block {
+    border-left: 4px solid #00b33c;
+    padding-left: 10px;
+    margin: 14px 0;
+}
+
+.schedule-note {
+    max-width: 720px;
 }
 
 .disclaimer,
@@ -537,6 +559,11 @@ td {
     #nutrition,
     #habits,
     #cardio,
+    #structure,
+    #muscleup,
+    #deload,
+    #time,
+    #volume,
     .lift {
         scroll-margin-top: calc(168px + env(safe-area-inset-top));
     }
@@ -554,7 +581,12 @@ td {
     .chat-log,
     .meme-grid,
     .cut-plan,
-    .cardio-log {
+    .cardio-log,
+    .skill-block,
+    .optional-extras,
+    .session-prep,
+    .one-hour-plan,
+    .schedule-note {
         max-width: 100%;
     }
 
@@ -714,6 +746,10 @@ td {
 
 .visuals-off .lift-visual {
     display: none;
+}
+
+.session-prep .lift-visual {
+    margin-top: 8px;
 }
 
 .visual-lightbox {

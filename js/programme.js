@@ -284,13 +284,18 @@ function rampLine(day) {
     return match ? `${base} ${match[0]}` : base;
 }
 
-function renderWarmup(data, day) {
-    const warm = data.warmUp;
-    if (!warm) return "";
-    const moves = (warm.exercises || []).map((exercise) => {
+function renderMoveList(exercises) {
+    return (exercises || []).map((exercise) => {
         const dose = exercise.sets ? `${esc(exercise.sets)} × ${esc(exercise.reps)}` : esc(exercise.reps || "");
         return `<li><strong>${esc(exercise.name)}</strong> — ${dose}. ${esc(exercise.notes || "")}</li>`;
     }).join("");
+}
+
+function renderWarmup(data, day) {
+    const warm = data.warmUp;
+    if (!warm) return "";
+    if (warm.cardio || warm.activation) return "";
+    const moves = renderMoveList(warm.exercises);
     const title = warm.title || (data.logStyle === "tewie" ? "Shoulder warm-up" : "Warm-up");
     return `
         <section class="warmup">
@@ -299,6 +304,36 @@ function renderWarmup(data, day) {
             ${warm.rounds ? `<p>${esc(warm.rounds)} rounds</p>` : ""}
             <ol>${moves}</ol>
             ${data.logStyle === "tewie" ? `<p>${esc(rampLine(day))}</p>` : ""}
+        </section>
+    `;
+}
+
+function renderActivationList(exercises) {
+    return (exercises || []).map((exercise) => {
+        const dose = exercise.sets ? `${esc(exercise.sets)} × ${esc(exercise.reps)}` : esc(exercise.reps || "");
+        const visual = exercise.name === "Scapular pull-ups" ? renderVisual(exercise.name) : "";
+        return `<li><strong>${esc(exercise.name)}</strong> — ${dose}. ${esc(exercise.notes || "")}${visual}</li>`;
+    }).join("");
+}
+
+function renderSessionPrep(data, day) {
+    const cardio = day?.cardio || data.warmUp?.cardio;
+    const activation = day?.activation || data.warmUp?.activation;
+    if (!cardio && !activation) return renderWarmup(data, day);
+    const options = (cardio?.options || []).filter(Boolean);
+    return `
+        <section class="warmup session-prep">
+            ${cardio ? `
+                <h2>Cardio warm-up · ${esc(cardio.durationMin)} min</h2>
+                ${cardio.intensity ? `<p>${esc(cardio.intensity)}</p>` : ""}
+                ${options.length ? `<p>Pick one: ${esc(options.join(", "))}</p>` : ""}
+                ${cardio.notes ? `<p>${esc(cardio.notes)}</p>` : ""}
+            ` : ""}
+            ${activation ? `
+                <h2>Activation · ${esc(activation.durationMin)} min</h2>
+                ${activation.rounds ? `<p>${esc(activation.rounds)} short round</p>` : ""}
+                <ol>${renderActivationList(activation.exercises)}</ol>
+            ` : ""}
         </section>
     `;
 }
@@ -511,6 +546,7 @@ function sessionHeading(data, day, schedule, strength) {
     const label = DAY_LABEL[day] || day;
     const focus = schedule?.morning || schedule?.focus || (strength ? strength.name : "Rest");
     if (!focus || focus === label) return label;
+    if (String(focus).toLowerCase().startsWith(String(label).toLowerCase())) return focus;
     return `${label} · ${focus}`;
 }
 
@@ -530,8 +566,10 @@ function renderSession(data, day, week, store, date) {
         const cap = data.morningSessionMaxMin || strength.durationMin;
         if (cap && data.logStyle === "tewie") html += `<p>Keep the morning to ${esc(cap)} min. ${esc(strength.name)}.</p>`;
         else if (cap) html += `<p>Keep the session to ${esc(cap)} min. ${esc(strength.name)}.</p>`;
-        html += renderWarmup(data, strength);
-        html += renderGroups(strength.exercises, {
+        html += renderSessionPrep(data, strength);
+        const skill = (strength.exercises || []).filter((exercise) => exercise.block === "skill");
+        const main = (strength.exercises || []).filter((exercise) => exercise.block !== "skill");
+        const liftCtx = {
             day,
             week,
             date,
@@ -540,15 +578,26 @@ function renderSession(data, day, week, store, date) {
             data,
             store,
             pullUpNote: Boolean(strength.pullUpProgression)
-        });
+        };
+        if (skill.length) {
+            html += `<section class="skill-block"><h2>Muscle-up skill block</h2><p>Done fresh after cardio and activation. Fast and crisp, never to failure. Stop a set when speed or form drops.</p>${renderGroups(skill, liftCtx)}</section>`;
+        }
+        html += renderGroups(main, liftCtx);
+        if ((strength.optionalExtras || []).length) {
+            html += `<section class="optional-extras"><h2>Optional extras</h2><p>Use these only if you have time for a longer session, up to about 2 hours.</p>${renderGroups(strength.optionalExtras, { ...liftCtx, kind: "extra" })}</section>`;
+        }
+        if (strength.oneHourPlan) {
+            html += `<section class="panel one-hour-plan"><h2>One-hour plan</h2><p>${esc(strength.oneHourPlan)}</p></section>`;
+        }
         if (strength.pullUpProgression) {
             html += `<section class="panel"><h3>Pull-up progression</h3><ol>${strength.pullUpProgression.map((step) => `<li>${esc(step)}</li>`).join("")}</ol></section>`;
         }
     } else {
         const restCopy = schedule?.morning && schedule.morning !== "Rest"
             ? schedule.morning
-            : (schedule?.focus && schedule.focus !== "Rest" ? schedule.focus : "Morning is a rest. No lifting today.");
+            : (schedule?.focus && schedule.focus !== "Rest" ? schedule.focus : "Rest day. No lifting today.");
         html += `<p class="panel">${esc(restCopy)}</p>`;
+        if (data.scheduleNote) html += `<p class="schedule-note">${esc(data.scheduleNote)}</p>`;
     }
 
     const cardio = cardioPlan(data, day, week);
@@ -599,6 +648,7 @@ function renderOverview(data, today) {
     return `
         <section id="overview">
             <h2>Weekly overview</h2>
+            ${data.scheduleNote ? `<p class="schedule-note">${esc(data.scheduleNote)}</p>` : ""}
             ${data.evening?.rules ? `<p>${esc(data.evening.rules)}</p>` : ""}
             <div class="table-wrap">
                 <table class="stack">
@@ -645,15 +695,27 @@ function renderFood(data) {
     return `<section id="food"><h2>Food and steps</h2>${rows}</section>`;
 }
 
+function nutritionText(value) {
+    return String(value || "").trim();
+}
+
+function stepsText(value) {
+    const text = nutritionText(value);
+    if (!text) return "";
+    return /step/i.test(text) ? text : `${text} steps/day`;
+}
+
 function renderNutrition(data) {
     const food = data.nutritionAndRecovery;
     if (!food) return "";
     const rows = [
+        ["Phase", nutritionText(food.phase)],
         ["Polish phase", food.polishPhaseWeeks ? `${food.polishPhaseWeeks} weeks` : ""],
-        ["Calories", food.caloriesKcal || ""],
-        ["Protein", food.proteinG || ""],
-        ["Steps", food.stepsPerDay ? `${food.stepsPerDay} steps/day` : ""],
-        ["Hydration", food.hydration || ""]
+        ["Calories", nutritionText(food.caloriesKcal)],
+        ["Protein", nutritionText(food.proteinG)],
+        ["Adjustment", nutritionText(food.adjustmentRule)],
+        ["Steps", stepsText(food.stepsPerDay)],
+        ["Hydration", nutritionText(food.hydration)]
     ].filter(([, value]) => value)
         .map(([label, value]) => `<h3>${esc(label)}</h3><p>${esc(value)}</p>`)
         .join("");
@@ -667,6 +729,75 @@ function renderHabits(data) {
     const habits = data.dailyTravelHabits || [];
     if (!habits.length) return "";
     return `<section id="habits" class="panel"><h2>Daily travel habits</h2><ul>${habits.map((habit) => `<li>${esc(habit)}</li>`).join("")}</ul></section>`;
+}
+
+function renderSessionStructure(data) {
+    const steps = data.sessionStructure || [];
+    if (!steps.length) return "";
+    return `<section id="structure" class="panel"><h2>Session structure</h2><ol>${steps.map((step) => `<li><strong>${esc(step.name)}</strong> · ${esc(step.durationMin)} min. ${esc(step.notes || "")}</li>`).join("")}</ol></section>`;
+}
+
+function renderMuscleUp(data) {
+    const plan = data.muscleUpProgression;
+    if (!plan) return "";
+    const stages = (plan.stages || []).map((stage) => `
+        <li>
+            <strong>Stage ${esc(stage.stage)} · ${esc(stage.name)}</strong>
+            <p>${esc(stage.goal || "")}</p>
+            <p>Move on when: ${esc(stage.moveOnWhen || "")}</p>
+        </li>
+    `).join("");
+    const rings = (plan.currentLevelDrills?.ringAlternative || []).map((item) => `<li>${esc(item)}</li>`).join("");
+    return `
+        <section id="muscleup" class="panel">
+            <h2>Muscle-up progression</h2>
+            ${plan.goal ? `<p><strong>Goal:</strong> ${esc(plan.goal)}</p>` : ""}
+            ${plan.startingPoint ? `<p>${esc(plan.startingPoint)}</p>` : ""}
+            ${plan.placement ? `<p>${esc(plan.placement)}</p>` : ""}
+            ${plan.levelTest ? `<p>${esc(plan.levelTest)}</p>` : ""}
+            ${stages ? `<h3>Stages</h3><ol>${stages}</ol>` : ""}
+            ${plan.stageNote ? `<p>${esc(plan.stageNote)}</p>` : ""}
+            ${rings ? `<h3>Ring alternatives</h3><ul>${rings}</ul>` : ""}
+            ${plan.supportWork ? `<h3>Support work</h3><p>${esc(plan.supportWork)}</p>` : ""}
+        </section>
+    `;
+}
+
+function renderDeloadGuide(data) {
+    const deload = data.deload;
+    if (!deload) return "";
+    return `<section id="deload" class="panel"><h2>Deload</h2><p>Week ${esc(deload.week)}. ${esc(deload.rule || "")}</p>${deload.gluteSetsApprox ? `<p>Direct glute sets drop to about ${esc(deload.gluteSetsApprox)}.</p>` : ""}</section>`;
+}
+
+function renderTimeGuide(data) {
+    const guide = data.timeGuide;
+    if (!guide) return "";
+    return `<section id="time" class="panel"><h2>Time guide</h2>
+        ${guide.coreSession ? `<h3>Core session</h3><p>${esc(guide.coreSession)}</p>` : ""}
+        ${guide.oneHour ? `<h3>One hour</h3><p>${esc(guide.oneHour)}</p>` : ""}
+        ${guide.twoHours ? `<h3>Up to two hours</h3><p>${esc(guide.twoHours)}</p>` : ""}
+    </section>`;
+}
+
+function renderGluteAndCore(data) {
+    const glute = data.gluteVolume;
+    const core = data.coreWork;
+    if (!glute && !core) return "";
+    const byDay = glute?.byDay
+        ? `<ul>${Object.entries(glute.byDay).map(([day, sets]) => `<li>${esc(day)} · ${esc(sets)} direct glute sets</li>`).join("")}</ul>`
+        : "";
+    const coreDays = core?.byDay
+        ? `<ul>${Object.entries(core.byDay).map(([day, work]) => `<li>${esc(day)} · ${esc(work)}</li>`).join("")}</ul>`
+        : "";
+    return `<section id="volume" class="panel"><h2>Glute and core volume</h2>
+        ${glute?.directGluteSetsPerWeek ? `<p>${esc(glute.directGluteSetsPerWeek)} direct glute sets per week.</p>` : ""}
+        ${glute?.counting ? `<p>${esc(glute.counting)}</p>` : ""}
+        ${glute?.pattern ? `<p>${esc(glute.pattern)}</p>` : ""}
+        ${glute?.optionalNote ? `<p>${esc(glute.optionalNote)}</p>` : ""}
+        ${byDay}
+        ${core?.note ? `<h3>Core work</h3><p>${esc(core.note)}</p>` : ""}
+        ${coreDays}
+    </section>`;
 }
 
 function renderLinks() {
@@ -847,7 +978,7 @@ function pageHtml(data, state) {
     const dayButtons = days.map((day) => {
         const pressed = day === state.day ? "true" : "false";
         const today = day === state.today ? " today" : "";
-        return `<button type="button" class="chip${today}" data-day="${esc(day)}" aria-pressed="${pressed}" aria-label="${esc(DAY_LABEL[day] || day)}${day === state.today ? ", today" : ""}">${esc(dayChipLabel(day))}</button>`;
+        return `<button type="button" class="chip${today}" data-day="${esc(day)}" aria-pressed="${pressed}" aria-label="${esc(DAY_LABEL[day] || day)}${day === state.today && state.today ? ", today" : ""}">${esc(dayChipLabel(day))}</button>`;
     }).join("");
     const disclaimer = data.foodAndSteps?.disclaimer || "A starting plan, not medical advice.";
     const sharedNote = data.source === "shared"
@@ -880,12 +1011,20 @@ function pageHtml(data, state) {
             ${data.cutPlan ? `<a class="chip" href="#cut">Cut plan</a>` : ""}
             ${(data.weeklySchedule || []).length ? `<a class="chip" href="#overview">Week</a>` : ""}
             ${data.progression || data.intensityRules ? `<a class="chip" href="#progression">Progression</a>` : ""}
+            ${data.muscleUpProgression ? `<a class="chip" href="#muscleup">Muscle-up</a>` : ""}
+            ${data.deload ? `<a class="chip" href="#deload">Deload</a>` : ""}
+            ${data.timeGuide ? `<a class="chip" href="#time">Time</a>` : ""}
             ${data.foodAndSteps ? `<a class="chip" href="#food">Food and steps</a>` : ""}
             ${data.nutritionAndRecovery ? `<a class="chip" href="#nutrition">Nutrition</a>` : ""}
             ${(data.dailyTravelHabits || []).length ? `<a class="chip" href="#habits">Habits</a>` : ""}
         </nav>
         ${renderOverview(data, state.today)}
+        ${renderSessionStructure(data)}
         ${renderProgression(data, state.week)}
+        ${renderMuscleUp(data)}
+        ${renderDeloadGuide(data)}
+        ${renderTimeGuide(data)}
+        ${renderGluteAndCore(data)}
         ${renderFood(data)}
         ${renderNutrition(data)}
         ${renderHabits(data)}
@@ -1289,11 +1428,15 @@ async function loadTewieTemplate() {
     return markTewieTemplate(await response.json());
 }
 
+function weekdaySchedule(data) {
+    return (data.weeklySchedule || []).some((item) => DAY_LABEL[item.day]);
+}
+
 function defaultDay(data, today) {
     const days = (data.weeklySchedule || []).map((item) => item.day);
-    if (days.includes(today)) return today;
+    if (weekdaySchedule(data) && days.includes(today)) return today;
     const training = (data.strengthDays || [])[0]?.day;
-    return training || days[0] || today;
+    return training || days.find((day) => day !== "Rest") || days[0] || today;
 }
 
 async function loadActiveTemplate() {
@@ -1322,7 +1465,7 @@ async function init() {
     try {
         const data = await loadActiveTemplate();
         const maxWeek = Number(data.blockWeeks) || 8;
-        const today = weekdayKey(new Date());
+        const today = weekdaySchedule(data) ? weekdayKey(new Date()) : "";
         const state = {
             data,
             today,

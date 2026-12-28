@@ -5,11 +5,15 @@ const DEMO_KEY = "broscience.programmeDemo";
 const BUILTIN_ID = "builtin";
 const HOTEL_ID = "builtin-hotel";
 const BRODETTE_ID = "builtin-brodette";
+const MUSCLE_MOMMY_ID = "muscle-mommy";
 const TEMPLATE_NAME = "Tewie's program";
 const HOTEL_NAME = "Bros on the Move — Hotel Room Bodyweight";
 const HOTEL_CREDIT = "Tewie / Coach";
 const BRODETTE_NAME = "Brodette Built — 4-Day Athletic Strength & Core Sculpt";
 const BRODETTE_CREDIT = "Brodette / Coach";
+export const MUSCLE_MOMMY_PROGRAMME_NAME = "Muscle Mommy — 6-Day Full Body Glute & Muscle-Up";
+export const MUSCLE_MOMMY_PROGRAMME_ID = MUSCLE_MOMMY_ID;
+const MUSCLE_MOMMY_CREDIT = "Coach";
 
 export function sameProgrammeName(left, right) {
     const normal = (value) => String(value || "").trim().toLowerCase().replace(/[’‘—–]/g, (ch) => (ch === "—" || ch === "–" ? "-" : "'"));
@@ -24,8 +28,12 @@ export function isBrodetteProgrammeName(name) {
     return sameProgrammeName(name, BRODETTE_NAME) || sameProgrammeName(name, `${BRODETTE_NAME} copy`);
 }
 
+export function isMuscleMommyProgrammeName(name) {
+    return sameProgrammeName(name, MUSCLE_MOMMY_PROGRAMME_NAME) || sameProgrammeName(name, `${MUSCLE_MOMMY_PROGRAMME_NAME} copy`);
+}
+
 export function isFeaturedBuiltinName(name) {
-    return isHotelProgrammeName(name) || isBrodetteProgrammeName(name);
+    return isHotelProgrammeName(name) || isBrodetteProgrammeName(name) || isMuscleMommyProgrammeName(name);
 }
 
 function storeReps(reps) {
@@ -102,7 +110,7 @@ function summary(programme) {
         featured: Boolean(programme.featured) || isFeaturedBuiltinName(programme.name),
         featuredLabel: programme.featuredLabel
             || (isHotelProgrammeName(programme.name) ? "Featured travel programme" : "")
-            || (isBrodetteProgrammeName(programme.name) ? "Featured programme" : "")
+            || (isBrodetteProgrammeName(programme.name) || isMuscleMommyProgrammeName(programme.name) ? "Featured programme" : "")
     };
 }
 
@@ -320,8 +328,163 @@ async function withBrodetteDetails(programme) {
     };
 }
 
+function mapLoggedExercise(programmeId, dayKey, exercise, exerciseIndex, prefix = "") {
+    const id = `${programmeId}-${dayKey}-${prefix}${exerciseIndex}`;
+    return {
+        id,
+        name: exercise.name,
+        sets: Number(exercise.sets) || 3,
+        reps: exercise.reps || "",
+        storeReps: storeReps(exercise.reps),
+        notes: exercise.notes || "",
+        rest: exercise.rest || "",
+        rpe: exercise.rpe || "",
+        swaps: exercise.swaps || [],
+        superset: exercise.superset || null,
+        block: exercise.block || "",
+        order: exercise.order || exerciseIndex + 1,
+        position: exerciseIndex
+    };
+}
+
+function muscleMommyProgression(data) {
+    const outline = data.progression?.weeklyOutline || [];
+    return {
+        method: data.progression?.method || "Double progression",
+        rules: [data.progression?.rule].filter(Boolean),
+        phases: outline.map((item) => ({
+            weeks: item.weeks,
+            name: String(item.weeks) === "8" || /deload/i.test(item.focus || "") ? "Deload" : `Weeks ${item.weeks}`,
+            detail: (String(item.weeks) === "8" && data.deload?.rule) ? data.deload.rule : (item.focus || "")
+        }))
+    };
+}
+
+export async function builtinMuscleMommyProgramme() {
+    const response = await fetch(new URL("../data/muscle-mommy.json", import.meta.url));
+    if (!response.ok) throw new Error("load failed");
+    const data = await response.json();
+    const duration = data.sessionDurationMin || data.durationMin || "75-95";
+    return {
+        id: MUSCLE_MOMMY_ID,
+        name: MUSCLE_MOMMY_PROGRAMME_NAME,
+        description: `Full-body glute and muscle-up plan. ${data.daysPerWeek || 6} days, ${duration} min.`,
+        author: MUSCLE_MOMMY_CREDIT,
+        credit: MUSCLE_MOMMY_CREDIT,
+        audience: data.audience || "",
+        blockWeeks: data.blockWeeks || 8,
+        durationMin: duration,
+        sessionDurationMin: duration,
+        sessionDurationRangeMin: data.sessionDurationRangeMin || "",
+        daysPerWeek: data.daysPerWeek || 6,
+        equipment: data.equipment || [],
+        intensityRules: data.intensityRules || "",
+        warmUp: data.warmUp || null,
+        weeklySchedule: data.weeklySchedule || [],
+        scheduleNote: data.scheduleNote || "",
+        sessionStructure: data.sessionStructure || [],
+        gluteVolume: data.gluteVolume || null,
+        muscleUpProgression: data.muscleUpProgression || null,
+        progression: muscleMommyProgression(data),
+        deload: data.deload || null,
+        coreWork: data.coreWork || null,
+        timeGuide: data.timeGuide || null,
+        nutritionAndRecovery: data.nutritionAndRecovery || null,
+        shared: true,
+        builtin: true,
+        featured: true,
+        featuredLabel: "Featured programme",
+        isActive: false,
+        days: (data.days || []).map((day, dayIndex) => ({
+            id: `${MUSCLE_MOMMY_ID}-${day.day}`,
+            day: day.day,
+            name: `${day.day} · ${day.name}`,
+            suggestedDay: "",
+            durationMin: day.durationMin || "",
+            gluteDayType: day.gluteDayType || "",
+            muscleUpSkillDay: Boolean(day.muscleUpSkillDay),
+            directGluteSets: day.directGluteSets || "",
+            workingSets: day.workingSets || "",
+            cardio: day.cardio || null,
+            activation: day.activation || null,
+            optionalExtras: (day.optionalExtras || []).map((exercise, exerciseIndex) => (
+                mapLoggedExercise(MUSCLE_MOMMY_ID, day.day, exercise, exerciseIndex, "extra-")
+            )),
+            oneHourPlan: day.oneHourPlan || "",
+            position: dayIndex,
+            exercises: (day.exercises || []).map((exercise, exerciseIndex) => (
+                mapLoggedExercise(MUSCLE_MOMMY_ID, day.day, exercise, exerciseIndex)
+            ))
+        }))
+    };
+}
+
+async function withMuscleMommyDetails(programme) {
+    if (!programme || !isMuscleMommyProgrammeName(programme.name)) return programme;
+    const muscleMommy = await builtinMuscleMommyProgramme();
+    const days = (programme.days || []).map((day, dayIndex) => {
+        const source = muscleMommy.days[dayIndex];
+        return {
+            ...day,
+            day: day.day || source?.day || "",
+            suggestedDay: "",
+            durationMin: day.durationMin || source?.durationMin || "",
+            gluteDayType: day.gluteDayType || source?.gluteDayType || "",
+            muscleUpSkillDay: day.muscleUpSkillDay ?? source?.muscleUpSkillDay ?? false,
+            directGluteSets: day.directGluteSets || source?.directGluteSets || "",
+            workingSets: day.workingSets || source?.workingSets || "",
+            cardio: day.cardio || source?.cardio || null,
+            activation: day.activation || source?.activation || null,
+            optionalExtras: (day.optionalExtras && day.optionalExtras.length) ? day.optionalExtras : (source?.optionalExtras || []),
+            oneHourPlan: day.oneHourPlan || source?.oneHourPlan || "",
+            exercises: (day.exercises || []).map((exercise, exerciseIndex) => {
+                const match = (source?.exercises || []).find((item) => item.name === exercise.name)
+                    || source?.exercises?.[exerciseIndex];
+                if (!match) return exercise;
+                return {
+                    ...exercise,
+                    reps: match.reps || exercise.reps,
+                    notes: match.notes || exercise.notes,
+                    rest: exercise.rest || match.rest,
+                    rpe: exercise.rpe || match.rpe,
+                    swaps: (exercise.swaps && exercise.swaps.length) ? exercise.swaps : match.swaps,
+                    superset: exercise.superset || match.superset,
+                    block: exercise.block || match.block
+                };
+            })
+        };
+    });
+    return {
+        ...programme,
+        author: MUSCLE_MOMMY_CREDIT,
+        credit: muscleMommy.credit,
+        audience: programme.audience || muscleMommy.audience,
+        blockWeeks: programme.blockWeeks || muscleMommy.blockWeeks,
+        durationMin: programme.durationMin || muscleMommy.durationMin,
+        sessionDurationMin: programme.sessionDurationMin || muscleMommy.sessionDurationMin,
+        sessionDurationRangeMin: programme.sessionDurationRangeMin || muscleMommy.sessionDurationRangeMin,
+        daysPerWeek: programme.daysPerWeek || muscleMommy.daysPerWeek,
+        equipment: programme.equipment?.length ? programme.equipment : muscleMommy.equipment,
+        intensityRules: programme.intensityRules || muscleMommy.intensityRules,
+        warmUp: programme.warmUp || muscleMommy.warmUp,
+        weeklySchedule: programme.weeklySchedule?.length ? programme.weeklySchedule : muscleMommy.weeklySchedule,
+        scheduleNote: programme.scheduleNote || muscleMommy.scheduleNote,
+        sessionStructure: programme.sessionStructure?.length ? programme.sessionStructure : muscleMommy.sessionStructure,
+        gluteVolume: programme.gluteVolume || muscleMommy.gluteVolume,
+        muscleUpProgression: programme.muscleUpProgression || muscleMommy.muscleUpProgression,
+        progression: programme.progression || muscleMommy.progression,
+        deload: programme.deload || muscleMommy.deload,
+        coreWork: programme.coreWork || muscleMommy.coreWork,
+        timeGuide: programme.timeGuide || muscleMommy.timeGuide,
+        nutritionAndRecovery: programme.nutritionAndRecovery || muscleMommy.nutritionAndRecovery,
+        featured: true,
+        featuredLabel: "Featured programme",
+        days
+    };
+}
+
 async function withBuiltinDetails(programme) {
-    return withBrodetteDetails(await withHotelDetails(programme));
+    return withMuscleMommyDetails(await withBrodetteDetails(await withHotelDetails(programme)));
 }
 
 async function currentOwner() {
@@ -364,7 +527,9 @@ function fromRows(row) {
             ? HOTEL_CREDIT
             : sameProgrammeName(row.name, BRODETTE_NAME)
                 ? BRODETTE_CREDIT
-                : (profile.display_name || profile.username || (sameProgrammeName(row.name, TEMPLATE_NAME) ? "Tewie" : "Member")),
+                : isMuscleMommyProgrammeName(row.name)
+                    ? MUSCLE_MOMMY_CREDIT
+                    : (profile.display_name || profile.username || (sameProgrammeName(row.name, TEMPLATE_NAME) ? "Tewie" : "Member")),
         builtin: false,
         days: (row.programme_days || []).map((day) => ({
             id: day.id,
@@ -525,7 +690,8 @@ async function builtinSummaries() {
     return [
         summary(await builtinProgramme()),
         summary(await builtinHotelProgramme()),
-        summary(await builtinBrodetteProgramme())
+        summary(await builtinBrodetteProgramme()),
+        summary(await builtinMuscleMommyProgramme())
     ];
 }
 
@@ -552,6 +718,7 @@ export async function getProgramme(id) {
     if (id === BUILTIN_ID) return builtinProgramme();
     if (id === HOTEL_ID) return builtinHotelProgramme();
     if (id === BRODETTE_ID) return builtinBrodetteProgramme();
+    if (id === MUSCLE_MOMMY_ID) return builtinMuscleMommyProgramme();
     const where = await backend();
     if (where === "local") {
         const found = readLocal().programmes.find((item) => item.id === id);
